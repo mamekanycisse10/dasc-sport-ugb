@@ -1,0 +1,800 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.salle:backend-salle-sport >--------------------
+[INFO] Building backend-salle-sport 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.4.5:run (default-cli) > test-compile @ backend-salle-sport >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend-salle-sport ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ backend-salle-sport ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend-salle-sport ---
+[INFO] skip non existing resourceDirectory c:\Users\mamek\Desktop\salle\salle\backend-salle-sport\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ backend-salle-sport ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.4.5:run (default-cli) < test-compile @ backend-salle-sport <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.4.5:run (default-cli) @ backend-salle-sport ---
+[INFO] Attaching agents: []
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-09-20T14:39:33.533Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] c.s.b.BackendSalleSportApplication       : Starting BackendSalleSportApplication using Java 25.0.2 with PID 2580 (c:\Users\mamek\Desktop\salle\salle\backend-salle-sport\target\classes started by mamek in c:\Users\mamek\Desktop\salle\salle\backend-salle-sport)
+2026-09-20T14:39:33.536Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] c.s.b.BackendSalleSportApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-09-20T14:39:33.636Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-09-20T14:39:33.637Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-09-20T14:39:34.837Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-09-20T14:39:34.952Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 106 ms. Found 18 JPA repository interfaces.
+2026-09-20T14:39:35.892Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-09-20T14:39:35.917Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-09-20T14:39:35.917Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.40]
+2026-09-20T14:39:35.972Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-09-20T14:39:35.972Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2334 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-09-20T14:39:36.157Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-09-20T14:39:36.253Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-09-20T14:39:36.300Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-09-20T14:39:36.682Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-09-20T14:39:36.733Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-09-20T14:39:36.936Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6f15003b
+2026-09-20T14:39:36.939Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-09-20T14:39:36.989Z  WARN 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.dialect.Dialect            : HHH000511: The 5.5.5 version for [org.hibernate.dialect.MySQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 8.0.0. Check the community dialects project for available legacy versions.
+2026-09-20T14:39:36.994Z  WARN 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-09-20T14:39:37.018Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 5.5.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-09-20T14:39:38.774Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-09-20T14:39:39.034Z DEBUG 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.SQL                        : 
+    alter table utilisateurs 
+       modify column provider VARCHAR(50) NOT NULL DEFAULT 'LOCAL' not null
+Hibernate: 
+    alter table utilisateurs 
+       modify column provider VARCHAR(50) NOT NULL DEFAULT 'LOCAL' not null
+2026-09-20T14:39:39.132Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-09-20T14:39:39.734Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-09-20T14:39:40.318Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-09-20T14:39:40.320Z  WARN 2580 --- [backend-salle-sport] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-09-20T14:39:40.390Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] c.s.b.service.GoogleAuthService          : GoogleIdTokenVerifier initialisé avec 1 audience(s) : [541615514738-9fbs8lv1h2aots71ojdhctnk1d6l11ig.apps.googleusercontent.com]
+2026-09-20T14:39:41.122Z  WARN 2580 --- [backend-salle-sport] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-09-20T14:39:42.232Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-09-20T14:39:42.294Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-09-20T14:39:42.308Z  INFO 2580 --- [backend-salle-sport] [  restartedMain] c.s.b.BackendSalleSportApplication       : Started BackendSalleSportApplication in 9.503 seconds (process running for 10.21)
+2026-09-20T14:39:42.413Z DEBUG 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.actif,
+        u1_0.created_at,
+        u1_0.derniere_activite,
+        u1_0.derniere_connexion,
+        u1_0.email,
+        u1_0.google_id,
+        u1_0.login_count,
+        u1_0.password,
+        u1_0.provider,
+        u1_0.role,
+        u1_0.type_pratiquant 
+    from
+        utilisateurs u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.actif,
+        u1_0.created_at,
+        u1_0.derniere_activite,
+        u1_0.derniere_connexion,
+        u1_0.email,
+        u1_0.google_id,
+        u1_0.login_count,
+        u1_0.password,
+        u1_0.provider,
+        u1_0.role,
+        u1_0.type_pratiquant 
+    from
+        utilisateurs u1_0 
+    where
+        u1_0.email=?
+2026-09-20T14:39:42.464Z DEBUG 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        coachs c1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        coachs c1_0
+2026-09-20T14:39:42.470Z DEBUG 2580 --- [backend-salle-sport] [  restartedMain] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        annonces a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        annonces a1_0
+2026-09-20T14:40:07.352Z  INFO 2580 --- [backend-salle-sport] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-09-20T14:40:07.352Z  INFO 2580 --- [backend-salle-sport] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-09-20T14:40:07.354Z  INFO 2580 --- [backend-salle-sport] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-09-20T14:40:07.436Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:41:07.228Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:42:07.238Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:43:07.235Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:43:44.125Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:43:53.578Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:44:24.222Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:44:54.231Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:45:55.229Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:46:56.230Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:50:03.632Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T14:50:24.665Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m46s995ms12µs500ns).
+2026-09-20T14:50:41.659Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+Hibernate: 
+    select
+        ec1_0.id,
+        ec1_0.categorie,
+        ec1_0.created_at,
+        ec1_0.date,
+        ec1_0.description,
+        ec1_0.heure_debut,
+        ec1_0.heure_fin,
+        ec1_0.image_url,
+        ec1_0.inscription_requise,
+        ec1_0.lieu,
+        ec1_0.max_places,
+        ec1_0.organisateur,
+        ec1_0.prix,
+        ec1_0.publie,
+        ec1_0.titre 
+    from
+        evenements_culturels ec1_0 
+    where
+        ec1_0.publie 
+        and ec1_0.created_at>? 
+    order by
+        ec1_0.created_at desc
+2026-09-20T15:00:12.791Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m17s972ms44µs).
+2026-09-20T15:07:35.959Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=53s77ms793µs700ns).
+2026-09-20T15:13:11.481Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m35s512ms993µs).
+2026-09-20T15:30:27.668Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m46s131ms475µs300ns).
+2026-09-20T15:32:55.192Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=57s453ms271µs200ns).
+2026-09-20T15:50:33.047Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m7s665ms488µs).
+2026-09-20T16:13:46.701Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m43s435ms102µs600ns).
+2026-09-20T16:19:37.934Z  WARN 2580 --- [backend-salle-sport] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m21s229ms367µs900ns).
+2026-09-20T16:26:09.058Z DEBUG 2580 --- [backend-salle-sport] [nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.actif,
+        u1_0.created_at,
+        u1_0.derniere_activite,
+        u1_0.derniere_connexion,
+        u1_0.email,
+        u1_0.google_id,
+        u1_0.login_count,
+        u1_0.password,
+        u1_0.provider,
+        u1_0.role,
+        u1_0.type_pratiquant 
+    from
+        utilisateurs u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.actif,
+        u1_0.created_at,
+        u1_0.derniere_activite,
+        u1_0.derniere_connexion,
+        u1_0.email,
+        u1_0.google_id,
+        u1_0.login_count,
+        u1_0.password,
+        u1_0.provider,
+        u1_0.role,
+        u1_0.type_pratiquant 
+    from
+        utilisateurs u1_0 
+    where
+        u1_0.email=?
+2026-09-20T16:26:10.962Z DEBUG 2580 --- [backend-salle-sport] [io-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.actif,
+        u1_0.created_at,
+        u1_0.derniere_activite,
+        u1_0.derniere_connexion,
+        u1_0.email,
+        u1_0.google_id,
+        u1_0.login_count,
+        u1_0.password,
+        u1_0.provider,
+        u1_0.role,
+        u1_0.type_pratiquant 
+    from
+        utilisateurs u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.actif,
+        u1_0.created_at,
+        u1_0.derniere_activite,
+        u1_0.derniere_connexion,
+        u1_0.email,
+        u1_0.google_id,
+        u1_0.login_count,
+        u1_0.password,
+        u1_0.provider,
+        u1_0.role,
+        u1_0.type_pratiquant 
+    from
+        utilisateurs u1_0 
+    where
+        u1_0.email=?
