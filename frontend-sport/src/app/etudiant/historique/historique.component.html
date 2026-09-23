@@ -1,0 +1,60 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ lang.t('historique.title') }}</h1>
+    <p class="page-subtitle">{{ lang.t('historique.sub') }}</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="timeline">
+    @for (i of [1,2,3,4,5]; track i) {
+      <div class="timeline-item">
+        <div class="timeline-dot skeleton"></div>
+        <div class="timeline-content">
+          <div class="skeleton skeleton-text" style="width:60%;"></div>
+          <div class="skeleton skeleton-text" style="width:40%;margin-top:6px;"></div>
+        </div>
+      </div>
+    }
+  </div>
+} @else if (sorted().length === 0) {
+  <div class="empty-state">
+    <span class="empty-state-icon">📜</span>
+    <p>{{ lang.t('historique.empty') }}</p>
+    <p style="font-size:0.85rem;">{{ lang.t('historique.empty_sub') }}</p>
+  </div>
+} @else {
+  <div class="timeline-container">
+    <div class="timeline">
+      @for (res of sortedForDisplay(); track res.id) {
+        <div class="timeline-item">
+          <div class="timeline-dot" [ngClass]="getTimelineColor(res.statut || '')">
+            <span class="timeline-icon">{{ getTimelineIcon(res.statut || '') }}</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <p class="timeline-description">{{ getDescription(res) }}</p>
+              <span class="badge" [ngClass]="getStatutClass(res.statut || '')">{{ getStatutLabel(res.statut || '') }}</span>
+            </div>
+            @if (res.dateReservation) {
+              <span class="timeline-date">📅 {{ res.dateReservation | date:'dd/MM/yyyy à HH:mm' }}</span>
+            }
+            @if (res.activite) {
+              <div class="timeline-details">
+                @if (res.activite.coach) {
+                  <span>👤 {{ res.activite.coach.prenom }} {{ res.activite.coach.nom }}</span>
+                }
+                @if (res.activite.horaire) {
+                  <span>🕐 {{ res.activite['_horaire'] }}</span>
+                }
+                @if (res.activite.prix) {
+                  <span>💰 {{ res.activite.prix }} FCFA</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

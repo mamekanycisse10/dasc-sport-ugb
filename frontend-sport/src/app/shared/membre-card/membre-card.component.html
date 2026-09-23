@@ -1,0 +1,134 @@
+<div class="card-container">
+
+  <!-- ══ SCÈNE 3D ══ -->
+  <div class="card-scene">
+    <div class="card-flipper" [class.flipped]="flipped()">
+
+      <!-- ═══════════ RECTO ═══════════ -->
+      <div [class]="'card-face card-recto card-recto--' + theme">
+
+        <!-- En-tête coloré -->
+        <div class="recto-header">
+          <div class="recto-logo-area">
+            <img src="logo-ugb.png" alt="UGB" class="logo-ugb"
+                 (error)="$any($event.target).style.display='none'">
+            <div class="recto-org">
+              <p class="recto-org-name">{{ lang.t('card.org_name') }}</p>
+              <p class="recto-org-sub">{{ lang.t('card.org_sub') }}</p>
+            </div>
+          </div>
+          <p class="recto-carte-label">{{ lang.t('card.carte_label_line1') }}<br>{{ lang.t('card.carte_label_line2') }}</p>
+        </div>
+
+        <!-- Corps -->
+        <div class="recto-body">
+
+          <!-- Colonne photo -->
+          <div class="photo-col">
+            <div class="photo-wrap">
+              @if (photoSrc) {
+                <img [src]="photoSrc" [alt]="carte.prenom" class="photo-img"
+                     (error)="$any($event.target).style.display='none'">
+              } @else {
+                <span class="photo-initials">{{ initials }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Colonne infos -->
+          <div class="info-col">
+            <p class="member-name">{{ carte.prenom }} {{ carte.nom }}</p>
+            <p class="member-numero">{{ carte.numeroMembre }}</p>
+            <span class="member-badge">{{ carte.typePratiquant || 'Membre' }}</span>
+
+            @if (carte.activitePrincipale) {
+              <div class="info-row">
+                <span class="info-icon">🏋</span>
+                <span class="info-text">{{ carte.activitePrincipale }}</span>
+              </div>
+            }
+            @if (carte.faculte) {
+              <div class="info-row">
+                <span class="info-icon">🎓</span>
+                <span class="info-text">{{ carte.faculte }}</span>
+              </div>
+            }
+            @if (carte.matricule) {
+              <div class="info-row">
+                <span class="info-icon">🪪</span>
+                <span class="info-text mono">{{ carte.matricule }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Pied recto : statut -->
+        <div [class]="'recto-footer recto-footer--' + carte.validite">
+          <span class="statut-dot">{{ validiteIcon }}</span>
+          <span class="statut-label">{{ validiteLabel }}</span>
+          @if (mensuLabel) {
+            <span class="mensu-label">{{ mensuLabel }}</span>
+          }
+        </div>
+
+      </div><!-- /recto -->
+
+      <!-- ═══════════ VERSO ═══════════ -->
+      <div [class]="'card-face card-verso card-verso--' + theme">
+
+        <!-- En-tête -->
+        <div class="verso-header">
+          <p class="verso-org">{{ lang.t('card.verso_org') }}</p>
+          <p class="verso-org-sub">{{ lang.t('card.verso_org_sub') }}</p>
+        </div>
+
+        <!-- QR Code central -->
+        <div class="verso-qr-area">
+          @if (carte.qrCodeImage) {
+            <img [src]="carte.qrCodeImage" alt="QR Code" class="qr-img">
+          } @else {
+            <div class="qr-placeholder">QR</div>
+          }
+          <p class="qr-hint">{{ lang.t('card.qr_hint') }}</p>
+        </div>
+
+        <!-- Informations de vérification -->
+        <div class="verso-info">
+          @if (carte.dateInscription) {
+            <div class="verso-field">
+              <span class="verso-field-label">{{ lang.t('card.membre_depuis') }}</span>
+              <span class="verso-field-val">{{ carte.dateInscription | date:'dd/MM/yyyy' }}</span>
+            </div>
+          }
+          <div class="verso-field">
+            <span class="verso-field-label">{{ lang.t('card.statut') }}</span>
+            <span class="verso-field-val">{{ validiteIcon }} {{ validiteLabel }}</span>
+          </div>
+          @if (mensuLabel) {
+            <div class="verso-field">
+              <span class="verso-field-label">{{ lang.t('card.mensualite') }}</span>
+              <span class="verso-field-val">{{ mensuLabel }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Pied verso -->
+        <div class="verso-footer">
+          <p class="verso-disclaimer">{{ lang.t('card.disclaimer') }}</p>
+          <p class="verso-contact">{{ lang.t('card.contact') }}</p>
+        </div>
+
+      </div><!-- /verso -->
+
+    </div><!-- /flipper -->
+  </div><!-- /scene -->
+
+  <!-- ══ CONTRÔLES (cachés à l'impression) ══ -->
+  <div class="card-controls no-print">
+    <button class="btn-flip" (click)="flip()">
+      {{ flipped() ? lang.t('card.btn_flip_recto') : lang.t('card.btn_flip_verso') }}
+    </button>
+    <button class="btn-print" (click)="print()">{{ lang.t('card.btn_print') }}</button>
+  </div>
+
+</div><!-- /card-container -->

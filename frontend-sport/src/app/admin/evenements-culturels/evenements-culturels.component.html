@@ -1,0 +1,268 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ lang.t('culture.adm.title') }}</h1>
+      <p class="page-subtitle">{{ lang.t('culture.adm.subtitle') }}</p>
+    </div>
+    <button class="btn btn-primary" (click)="openAdd()">
+      + {{ lang.t('culture.adm.btn_add') }}
+    </button>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" [placeholder]="lang.t('culture.search_ph')"
+        [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
+    </div>
+    <select class="filter-select" [value]="filterCategorie()" (change)="filterCategorie.set($any($event.target).value)">
+      <option value="">{{ lang.t('culture.all_categories') }}</option>
+      @for (cat of categories(); track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+    <span class="results-count">{{ filtered().length }} {{ lang.t('culture.results') }}</span>
+  </div>
+
+  <!-- Tableau -->
+  @if (loading()) {
+    <div class="loading-state"><div class="spinner"></div></div>
+  } @else if (filtered().length === 0) {
+    <div class="empty-state">
+      <span class="empty-state-icon">🎭</span>
+      <h3>{{ lang.t('culture.adm.none') }}</h3>
+      <button class="btn btn-primary" (click)="openAdd()">{{ lang.t('culture.adm.btn_add') }}</button>
+    </div>
+  } @else {
+    <div class="ugb-table-wrapper">
+      <table class="ugb-table">
+        <thead>
+          <tr>
+            <th>{{ lang.t('culture.adm.col_titre') }}</th>
+            <th>{{ lang.t('culture.adm.col_categorie') }}</th>
+            <th>{{ lang.t('culture.adm.col_date') }}</th>
+            <th>{{ lang.t('culture.adm.col_lieu') }}</th>
+            <th>{{ lang.t('culture.adm.col_places') }}</th>
+            <th>{{ lang.t('culture.adm.col_prix') }}</th>
+            <th>{{ lang.t('culture.adm.col_statut') }}</th>
+            <th>{{ lang.t('adm.col.actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ev of filtered(); track ev.id) {
+            <tr>
+              <td>
+                <strong>{{ ev.titre }}</strong>
+                @if (ev.inscriptionRequise) {
+                  <span class="badge badge-info" style="margin-left:6px;font-size:0.7rem;">{{ lang.t('culture.adm.inscription_requise') }}</span>
+                }
+              </td>
+              <td>{{ ev.categorie || '—' }}</td>
+              <td>{{ ev.date ? (ev.date | date:'dd/MM/yyyy') : '—' }}</td>
+              <td>{{ ev.lieu || '—' }}</td>
+              <td>
+                @if (ev.maxPlaces != null) {
+                  <span>{{ ev.placesDisponibles ?? ev.maxPlaces }} / {{ ev.maxPlaces }}</span>
+                } @else {
+                  —
+                }
+              </td>
+              <td>
+                @if (ev.prix && ev.prix > 0) {
+                  {{ ev.prix | number:'1.0-0' }} FCFA
+                } @else {
+                  <span class="gratuit-text">{{ lang.t('culture.gratuit') }}</span>
+                }
+              </td>
+              <td>
+                <button class="toggle-pub-btn"
+                        [class.publie]="ev.publie"
+                        [disabled]="publishingId() === ev.id"
+                        (click)="togglePublication(ev)">
+                  {{ ev.publie ? lang.t('culture.adm.publie') : lang.t('culture.adm.non_publie') }}
+                </button>
+              </td>
+              <td>
+                <div class="action-btns">
+                  @if (ev.inscriptionRequise) {
+                    <button class="btn-icon" title="{{ lang.t('culture.adm.btn_inscriptions') }}" (click)="openInscriptions(ev)">👥</button>
+                  }
+                  <button class="btn-icon" title="{{ lang.t('adm.edit') }}" (click)="openEdit(ev)">✏️</button>
+                  <button class="btn-icon btn-icon-danger" title="{{ lang.t('adm.delete') }}" (click)="askDelete(ev)">🗑️</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- Modal création / édition -->
+@if (showModal()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing() ? lang.t('culture.adm.modal_edit_title') : lang.t('culture.adm.modal_add_title') }}</h3>
+        <button class="btn-close" (click)="closeModal()">✕</button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal-body">
+          <div class="form-grid">
+            <!-- Titre -->
+            <div class="form-group form-full">
+              <label class="form-label">{{ lang.t('culture.adm.field_titre') }} *</label>
+              <input class="form-control" formControlName="titre" [class.is-invalid]="form.controls.titre.invalid && form.controls.titre.touched">
+            </div>
+            <!-- Catégorie -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_categorie') }}</label>
+              <input class="form-control" formControlName="categorie" [placeholder]="lang.t('culture.adm.categorie_ph')">
+            </div>
+            <!-- Date -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_date') }}</label>
+              <input class="form-control" type="date" formControlName="date">
+            </div>
+            <!-- Heure début -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_heure_debut') }}</label>
+              <input class="form-control" type="time" formControlName="heureDebut">
+            </div>
+            <!-- Heure fin -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_heure_fin') }}</label>
+              <input class="form-control" type="time" formControlName="heureFin">
+            </div>
+            <!-- Lieu -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_lieu') }}</label>
+              <input class="form-control" formControlName="lieu">
+            </div>
+            <!-- Organisateur -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_organisateur') }}</label>
+              <input class="form-control" formControlName="organisateur">
+            </div>
+            <!-- Prix -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_prix') }}</label>
+              <input class="form-control" type="number" min="0" formControlName="prix" [placeholder]="lang.t('culture.adm.prix_ph')">
+            </div>
+            <!-- Max places -->
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('culture.adm.field_max_places') }}</label>
+              <input class="form-control" type="number" min="1" formControlName="maxPlaces">
+            </div>
+            <!-- Image URL -->
+            <div class="form-group form-full">
+              <label class="form-label">{{ lang.t('culture.adm.field_image_url') }}</label>
+              <input class="form-control" formControlName="imageUrl" [placeholder]="lang.t('culture.adm.image_url_ph')">
+            </div>
+            <!-- Description -->
+            <div class="form-group form-full">
+              <label class="form-label">{{ lang.t('culture.adm.field_description') }}</label>
+              <textarea class="form-control" rows="3" formControlName="description"></textarea>
+            </div>
+            <!-- Checkboxes -->
+            <div class="form-group form-full form-checks">
+              <label class="form-check">
+                <input type="checkbox" formControlName="inscriptionRequise">
+                <span>{{ lang.t('culture.adm.field_inscription_requise') }}</span>
+              </label>
+              <label class="form-check">
+                <input type="checkbox" formControlName="publie">
+                <span>{{ lang.t('culture.adm.field_publie') }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">{{ lang.t('adm.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || submitting()">
+            {{ submitting() ? lang.t('adm.saving') : (isEditing() ? lang.t('adm.save') : lang.t('culture.adm.btn_create')) }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Modal inscriptions -->
+@if (showInscriptions()) {
+  <div class="modal-overlay" (click)="closeInscriptions()">
+    <div class="modal modal-xl" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ lang.t('culture.adm.inscriptions_title') }} — {{ inscriptionEvenement()?.titre }}</h3>
+        <button class="btn-close" (click)="closeInscriptions()">✕</button>
+      </div>
+      <div class="modal-body">
+        @if (loadingInscriptions()) {
+          <div class="loading-state"><div class="spinner"></div></div>
+        } @else if (inscriptions().length === 0) {
+          <div class="empty-state" style="padding: 32px 0;">
+            <span class="empty-state-icon">📋</span>
+            <h3>{{ lang.t('culture.adm.no_inscriptions') }}</h3>
+          </div>
+        } @else {
+          <div class="ugb-table-wrapper">
+            <table class="ugb-table">
+              <thead>
+                <tr>
+                  <th>{{ lang.t('culture.adm.insc_col_etudiant') }}</th>
+                  <th>{{ lang.t('culture.adm.insc_col_email') }}</th>
+                  <th>{{ lang.t('culture.adm.insc_col_places') }}</th>
+                  <th>{{ lang.t('culture.adm.insc_col_date') }}</th>
+                  <th>{{ lang.t('culture.adm.insc_col_statut') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (insc of inscriptions(); track insc.id) {
+                  <tr>
+                    <td>{{ insc.etudiantPrenom }} {{ insc.etudiantNom }}</td>
+                    <td>{{ insc.etudiantEmail }}</td>
+                    <td>{{ insc.nbPlaces }}</td>
+                    <td>{{ insc.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>
+                      <select class="statut-select" [ngClass]="getStatutClass(insc.statut)" [value]="insc.statut"
+                              (change)="updateStatut(insc, $any($event.target).value)">
+                        <option value="EN_ATTENTE">{{ lang.t('culture.statut.EN_ATTENTE') }}</option>
+                        <option value="VALIDEE">{{ lang.t('culture.statut.VALIDEE') }}</option>
+                        <option value="REFUSEE">{{ lang.t('culture.statut.REFUSEE') }}</option>
+                        <option value="ANNULEE">{{ lang.t('culture.statut.ANNULEE') }}</option>
+                      </select>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal confirmation suppression -->
+@if (showDeleteConfirm()) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal" style="max-width:480px;" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ lang.t('adm.delete') }}</h3>
+        <button class="btn-close" (click)="cancelDelete()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>{{ lang.t('culture.adm.delete_confirm_msg') }} <strong>{{ deleteTarget()?.titre }}</strong> ?</p>
+        <p class="text-danger" style="font-size:0.875rem;">{{ lang.t('adm.irreversible') }}</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="cancelDelete()">{{ lang.t('adm.cancel') }}</button>
+        <button class="btn btn-danger" [disabled]="deleting()" (click)="confirmDelete()">
+          {{ deleting() ? lang.t('culture.adm.deleting') : lang.t('adm.delete') }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

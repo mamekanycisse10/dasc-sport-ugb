@@ -1,0 +1,126 @@
+<div class="page-wrapper">
+
+  <!-- ── HEADER ── -->
+  <div class="page-header">
+    <button class="btn-retour" (click)="retour()">{{ lang.t('etu.payer.back') }}</button>
+    <div class="header-text">
+      <h1>{{ lang.t('etu.payer.title') }}</h1>
+      @if (moisConcerne()) {
+        <p class="mois-badge">{{ lang.t('etu.payer.mois') }} <strong>{{ getMoisLabel() }}</strong></p>
+      }
+    </div>
+  </div>
+
+  <!-- ── BARRE WAVE ── -->
+  @if (waveConfig()?.numeroWave) {
+    <div class="wave-bar">
+      <span class="wave-icon">📱</span>
+      <span>{{ lang.t('etu.payer.wave_num') }}&nbsp;<strong>{{ waveConfig()!.numeroWave }}</strong></span>
+      @if (waveConfig()!.beneficiaire) {
+        <span class="wave-sep">—</span>
+        <span class="wave-ben">{{ waveConfig()!.beneficiaire }}</span>
+      }
+    </div>
+  }
+
+  <!-- ── INSTRUCTION ── -->
+  @if (!loading() && !erreur()) {
+    <p class="page-intro">{{ lang.t('etu.payer.intro') }}</p>
+  }
+
+  <!-- ── CHARGEMENT ── -->
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>{{ lang.t('etu.payer.loading') }}</p>
+    </div>
+  }
+
+  <!-- ── ERREUR ── -->
+  @if (!loading() && erreur()) {
+    <div class="erreur-card">
+      <span class="err-icon">⚠️</span>
+      <div>
+        <strong>{{ lang.t('etu.payer.error_title') }}</strong>
+        <p>{{ erreur() }}</p>
+      </div>
+      <button class="btn-retry" (click)="charger()">{{ lang.t('etu.payer.retry') }}</button>
+    </div>
+  }
+
+  <!-- ── GRILLE DES QR ── -->
+  @if (!loading() && !erreur()) {
+    @if (qrCodes().length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon">📷</span>
+        <p>{{ lang.t('etu.payer.empty') }}<br>{{ lang.t('etu.payer.empty_contact') }}</p>
+      </div>
+    } @else {
+      <div class="qr-grid">
+        @for (qr of qrCodes(); track qr.id) {
+          <div class="qr-card">
+
+            <!-- Montant -->
+            <div class="qr-montant-header">
+              <span class="montant-icon">💰</span>
+              <span class="montant-val">{{ qr.montant | number:'1.0-0' }} FCFA</span>
+            </div>
+
+            <!-- Image QR -->
+            <div class="qr-img-zone">
+              @if (qr.image) {
+                <img [src]="qr.image" [alt]="'QR Wave ' + qr.montant + ' FCFA'" class="qr-img" />
+              } @else {
+                <div class="qr-vide">
+                  <span>📷</span>
+                  <p>{{ lang.t('etu.payer.qr_unavailable') }}</p>
+                </div>
+              }
+            </div>
+
+            <!-- Instruction scan -->
+            <p class="scan-instruction">{{ lang.t('etu.payer.scan') }}</p>
+            @if (waveConfig()?.numeroWave) {
+              <p class="wave-num-display">📱 {{ waveConfig()!.numeroWave }}</p>
+            }
+
+            <!-- Formulaire de confirmation (si contexte mois disponible) -->
+            @if (moisConcerne()) {
+              <div class="confirm-zone">
+                <div class="confirm-divider"></div>
+                <p class="confirm-title">{{ lang.t('etu.payer.ref_prompt') }}</p>
+                <input
+                  type="text"
+                  class="confirm-input"
+                  placeholder="Ex : WV-2026XXXXXXX"
+                  [(ngModel)]="references[qr.id!]"
+                  [disabled]="submitting() === qr.id" />
+                <button
+                  class="btn-confirm"
+                  (click)="confirmer(qr)"
+                  [disabled]="submitting() === qr.id || !references[qr.id!]?.trim()">
+                  @if (submitting() === qr.id) {
+                    <span class="btn-spin"></span>
+                    {{ lang.t('etu.payer.submitting') }}
+                  } @else {
+                    {{ lang.t('etu.payer.confirm') }} — {{ qr.montant | number:'1.0-0' }} FCFA
+                  }
+                </button>
+              </div>
+            }
+
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Message si pas de contexte mois -->
+    @if (!moisConcerne()) {
+      <div class="no-mois-hint">
+        <p>{{ lang.t('etu.payer.go_payments') }}</p>
+        <button class="btn-link" (click)="retour()">{{ lang.t('etu.payer.go_payments') }}</button>
+      </div>
+    }
+  }
+
+</div>

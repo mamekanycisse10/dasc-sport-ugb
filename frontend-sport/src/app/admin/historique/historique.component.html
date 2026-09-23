@@ -1,0 +1,71 @@
+<!-- Bannière ardoise -->
+<div class="hist-banner">
+  <div>
+    <h1 class="hist-title">📋 {{ lang.t('adm.hist.title') }}</h1>
+    <p class="hist-sub">{{ historique().length }} {{ lang.t('adm.hist.found') }}</p>
+  </div>
+  <button class="hist-refresh-btn" (click)="load()">🔄 {{ lang.t('adm.hist.refresh') }}</button>
+</div>
+
+<div class="toolbar">
+  <div class="form-group" style="margin:0;">
+    <input class="form-control" type="date" [value]="filterDate()" (change)="filterDate.set($any($event.target).value); page.set(1)" [placeholder]="lang.t('adm.hist.date_filter_ph')">
+  </div>
+  @if (filterDate()) {
+    <button class="btn btn-outline btn-sm" (click)="filterDate.set(''); page.set(1)">{{ lang.t('adm.hist.clear') }}</button>
+  }
+</div>
+
+<div class="ugb-table-wrapper">
+  <table class="ugb-table">
+    <thead>
+      <tr>
+        <th>{{ lang.t('adm.hist.col_date') }}</th>
+        <th>{{ lang.t('adm.hist.col_user') }}</th>
+        <th>{{ lang.t('adm.hist.col_action') }}</th>
+        <th>{{ lang.t('adm.hist.col_entity') }}</th>
+        <th>{{ lang.t('adm.hist.col_details') }}</th>
+        <th>{{ lang.t('adm.hist.col_actions') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        @for (i of [1,2,3,4,5]; track i) {
+          <tr><td colspan="6"><div class="skeleton" style="height:40px;"></div></td></tr>
+        }
+      } @else if (paginated().length === 0) {
+        <tr><td colspan="6" class="empty-state"><span class="empty-state-icon">📜</span><p>{{ lang.t('adm.hist.empty') }}</p></td></tr>
+      } @else {
+        @for (h of paginated(); track h.id) {
+          <tr>
+            <td>{{ h.dateAction | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ h.utilisateur || '—' }}</td>
+            <td><span class="badge" [ngClass]="getActionClass(h.action || '')">{{ h.action }}</span></td>
+            <td>{{ h.entite || '—' }}</td>
+            <td>
+              <span class="details-text" title="{{ h.details }}">
+                {{ (h.details || '').length > 50 ? (h.details!.slice(0, 50) + '...') : (h.details || '—') }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-danger btn-sm" (click)="delete(h.id!)">🗑️</button>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      <span class="pagination-info">{{ (page()-1)*pageSize + 1 }}–{{ page()*pageSize > filtered().length ? filtered().length : page()*pageSize }} {{ lang.t('adm.of') }} {{ filtered().length }}</span>
+      <div class="pagination-buttons">
+        <button class="page-btn" [disabled]="page() === 1" (click)="goPage(page()-1)">‹</button>
+        @for (p of pages(); track p) {
+          <button class="page-btn" [ngClass]="{ active: page() === p }" (click)="goPage(p)">{{ p }}</button>
+        }
+        <button class="page-btn" [disabled]="page() === totalPages()" (click)="goPage(page()+1)">›</button>
+      </div>
+    </div>
+  }
+</div>

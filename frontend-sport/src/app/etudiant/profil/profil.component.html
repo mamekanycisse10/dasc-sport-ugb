@@ -1,0 +1,149 @@
+<div class="page-header">
+  <h1 class="page-title">{{ lang.t('profil.title') }}</h1>
+  @if (!editMode()) {
+    <button class="btn btn-primary" (click)="editMode.set(true)">{{ lang.t('profil.edit') }}</button>
+  }
+</div>
+
+@if (loading()) {
+  <div class="profil-card">
+    <div class="profil-top">
+      <div class="skeleton skeleton-circle" style="width:100px;height:100px;"></div>
+      <div style="flex:1;">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text"></div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="profil-card">
+    <div class="profil-top">
+      <div class="profil-avatar-wrap">
+        @if (photoUrl()) {
+          <img class="profil-avatar-img" [src]="photoUrl()!" alt="" (error)="onPhotoError()">
+        } @else {
+          <div class="profil-avatar">{{ getInitials() }}</div>
+        }
+        <div class="profil-avatar-overlay">
+          <label class="photo-overlay-btn" [class.photo-loading]="uploading()" [title]="lang.t('profil.change_photo_title')">
+            @if (uploading()) { ⏳ } @else { 📷 }
+            <input type="file" accept="image/*" style="display:none" (change)="onPhotoSelected($event)" [disabled]="uploading() || deleting()">
+          </label>
+          @if (photoUrl()) {
+            <button class="photo-overlay-btn photo-delete-btn" (click)="removePhoto()" [disabled]="deleting() || uploading()">
+              @if (deleting()) { ⏳ } @else { 🗑️ }
+            </button>
+          }
+        </div>
+      </div>
+      <div class="profil-info">
+        <h2>{{ authService.currentUser()?.prenom }} {{ authService.currentUser()?.nom }}</h2>
+        <p>{{ authService.currentUser()?.email }}</p>
+        <span class="badge badge-success">{{ lang.t('profil.student') }}</span>
+      </div>
+    </div>
+
+    @if (!editMode()) {
+      <div class="profil-details">
+        <div class="detail-row">
+          <div class="detail-item">
+            <label>{{ lang.t('profil.phone') }}</label>
+            <span>{{ etudiant()?.telephone || '—' }}</span>
+          </div>
+          <div class="detail-item">
+            <label>{{ lang.t('profil.gender') }}</label>
+            <span>{{ etudiant()?.sexe === 'M' ? lang.t('profil.male') : etudiant()?.sexe === 'F' ? lang.t('profil.female') : '—' }}</span>
+          </div>
+        </div>
+        <!-- Informations académiques — affichées uniquement si renseignées -->
+        @if (etudiant()?.matricule || etudiant()?.faculte || etudiant()?.niveau) {
+          <div class="profil-section-label">{{ lang.t('profil.academic_section') }}</div>
+          <div class="detail-row">
+            @if (etudiant()?.matricule) {
+              <div class="detail-item">
+                <label>{{ lang.t('profil.matricule') }}</label>
+                <span>{{ etudiant()?.matricule }}</span>
+              </div>
+            }
+            @if (etudiant()?.faculte) {
+              <div class="detail-item">
+                <label>{{ lang.t('profil.faculty') }}</label>
+                <span>{{ etudiant()?.faculte }}</span>
+              </div>
+            }
+            @if (etudiant()?.departement) {
+              <div class="detail-item">
+                <label>{{ lang.t('profil.dept') }}</label>
+                <span>{{ etudiant()?.departement }}</span>
+              </div>
+            }
+            @if (etudiant()?.niveau) {
+              <div class="detail-item">
+                <label>{{ lang.t('profil.level') }}</label>
+                <span>{{ etudiant()?.niveau }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="saveProfile()" class="profil-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('profil.nom') }} *</label>
+            <input class="form-control" formControlName="nom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('profil.prenom') }} *</label>
+            <input class="form-control" formControlName="prenom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('profil.email') }} *</label>
+            <input class="form-control" formControlName="email" type="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('profil.phone') }}</label>
+            <input class="form-control" formControlName="telephone">
+          </div>
+        </div>
+        <!-- Section académique : visible uniquement si déjà renseignée, ou pour les étudiants -->
+        @if (etudiant()?.matricule || etudiant()?.faculte || etudiant()?.niveau) {
+          <div class="profil-section-label">{{ lang.t('profil.academic_section') }}</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('profil.matricule') }}</label>
+              <input class="form-control" formControlName="matricule">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('profil.faculty') }}</label>
+              <input class="form-control" formControlName="faculte">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('profil.dept') }}</label>
+              <input class="form-control" formControlName="departement">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('profil.level') }}</label>
+              <select class="form-control" formControlName="niveau">
+                <option value="">{{ lang.t('profil.select') }}</option>
+                <option value="L1">L1</option>
+                <option value="L2">L2</option>
+                <option value="L3">L3</option>
+                <option value="M1">M1</option>
+                <option value="M2">M2</option>
+                <option value="Doctorat">{{ lang.t('profil.doctorat') }}</option>
+              </select>
+            </div>
+          </div>
+        }
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" (click)="editMode.set(false)">{{ lang.t('profil.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            {{ saving() ? lang.t('profil.saving') : lang.t('profil.save') }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+}

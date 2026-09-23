@@ -1,0 +1,167 @@
+/* ═══ ANNONCES ═══ */
+
+/* Bannière */
+.ann-banner {
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(30,58,95,.3);
+}
+
+.ann-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.ann-sub { font-size: .9rem; color: rgba(255, 255, 255, .8); margin: 0; }
+
+.ann-add-btn {
+  background: rgba(255, 255, 255, .15);
+  border: 1.5px solid rgba(255, 255, 255, .35);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.ann-add-btn:hover { background: rgba(255, 255, 255, .28); }
+
+/* Grille */
+.ann-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Carte annonce */
+.ann-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .25s, transform .25s;
+}
+
+.ann-card:hover {
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .1);
+  transform: translateY(-3px);
+}
+
+/* Variantes de couleur par type */
+.ann-card.ann-type-urgent .ann-card-head   { background: linear-gradient(135deg, #991b1b, #dc2626); }
+.ann-card.ann-type-info .ann-card-head     { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+.ann-card.ann-type-evenement .ann-card-head { background: linear-gradient(135deg, #14532d, #16a34a); }
+.ann-card.ann-type-general .ann-card-head  { background: linear-gradient(135deg, #374151, #6b7280); }
+
+/* En-tête */
+.ann-card-head {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #1E3A5F, #2563EB); /* fallback */
+}
+
+.ann-type-badge {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+
+.ann-toggle { flex-shrink: 0; }
+
+/* Corps */
+.ann-card-body {
+  padding: 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ann-titre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.ann-contenu {
+  font-size: .85rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Pied */
+.ann-card-foot {
+  padding: 12px 18px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ann-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: .75rem;
+  color: #94a3b8;
+}
+
+.ann-exp { color: #1E3A5F; font-weight: 600; }
+
+.ann-actions { display: flex; gap: 6px; }
+
+.ann-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .2s;
+}
+.ann-btn:hover { opacity: .7; }
+.ann-btn.edit { background: #dbeafe; }
+.ann-btn.del  { background: #fee2e2; }
+
+/* Squelettes */
+.ann-skel { height: 200px; border-radius: 14px; }
+
+/* Vide */
+.ann-empty { text-align: center; padding: 60px 20px; color: #94a3b8; }
+.ann-empty span { font-size: 3rem; margin-bottom: 12px; display: block; }
+
+@media (max-width: 640px) {
+  .ann-banner { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ann-grid { grid-template-columns: 1fr; }
+}

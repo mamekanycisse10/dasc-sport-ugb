@@ -1,0 +1,86 @@
+<!-- Bannière indigo -->
+<div class="msg-banner">
+  <div class="msg-banner-left">
+    <h1 class="msg-title">💬 {{ lang.t('adm.msg.title') }}</h1>
+    <p class="msg-sub">{{ messages().length }} {{ lang.t('adm.msg.found') }} · {{ nonLusCount() }} {{ lang.t('adm.msg.unread') }}</p>
+  </div>
+  <div class="msg-kpi-inline">
+    <div class="msg-kpi-chip msg-chip-total">
+      <span class="msg-kpi-num">{{ messages().length }}</span>
+      <span class="msg-kpi-txt">{{ lang.t('adm.msg.total') }}</span>
+    </div>
+    <div class="msg-kpi-chip msg-chip-nonlu">
+      <span class="msg-kpi-num">{{ nonLusCount() }}</span>
+      <span class="msg-kpi-txt">{{ lang.t('adm.msg.unread') }}</span>
+    </div>
+    <button class="msg-refresh-btn" (click)="load()">🔄</button>
+  </div>
+</div>
+
+<div class="messages-layout">
+  <!-- Messages List -->
+  <div class="messages-list">
+    @if (loading()) {
+      @for (i of [1,2,3,4]; track i) {
+        <div class="skeleton" style="height:80px;margin-bottom:8px;border-radius:8px;"></div>
+      }
+    } @else if (messages().length === 0) {
+      <div class="empty-state"><span class="empty-state-icon">💬</span><p>{{ lang.t('adm.msg.empty_list') }}</p></div>
+    } @else {
+      @for (m of messagesForDisplay(); track m.id) {
+        <div class="message-item" [ngClass]="{ selected: selected()?.id === m.id, unread: !m.lu }" (click)="selectMessage(m)">
+          <div class="message-item-header">
+            <span class="message-sender">{{ m.nomExpediteur || lang.t('adm.msg.anonymous') }}</span>
+            <span class="message-date">{{ m.dateEnvoi | date:'dd/MM' }}</span>
+          </div>
+          <div class="message-subject">{{ m._sujet }}</div>
+          <div class="message-preview">{{ m._contenu | slice:0:60 }}...</div>
+          @if (!m.lu) { <div class="unread-dot"></div> }
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Message Detail -->
+  <div class="message-detail">
+    @if (!selectedForDisplay()) {
+      <div class="no-selection">
+        <div class="no-selection-icon">💬</div>
+        <p>{{ lang.t('adm.msg.select') }}</p>
+      </div>
+    } @else {
+      <div class="detail-header">
+        <div>
+          <h3>{{ selectedForDisplay()!._sujet }}</h3>
+          <div class="detail-meta">
+            {{ lang.t('adm.msg.from') }} <strong>{{ selectedForDisplay()!.nomExpediteur || lang.t('adm.msg.anonymous') }}</strong>
+            @if (selectedForDisplay()!.emailExpediteur) { · {{ selectedForDisplay()!.emailExpediteur }} }
+            @if (selectedForDisplay()!.matricule) { · {{ lang.t('adm.msg.matricule') }} <strong>{{ selectedForDisplay()!.matricule }}</strong> }
+            · {{ selectedForDisplay()!.dateEnvoi | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+        </div>
+        <button class="btn btn-danger btn-sm" (click)="delete(selected()!.id!)">{{ lang.t('adm.msg.delete') }}</button>
+      </div>
+      <div class="detail-body">
+        <p>{{ selectedForDisplay()!._contenu }}</p>
+      </div>
+      @if (selectedForDisplay()!.reponse) {
+        <div class="reply-sent">
+          <div class="reply-label">{{ lang.t('adm.msg.replied') }}</div>
+          <p>{{ selectedForDisplay()!._reponse }}</p>
+          <div class="reply-date">{{ selectedForDisplay()!.dateReponse | date:'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+      } @else {
+        <div class="reply-form">
+          <h4>{{ lang.t('adm.msg.reply') }}</h4>
+          <textarea class="form-control" [value]="reponse()" (input)="reponse.set($any($event.target).value)" rows="4" [placeholder]="lang.t('adm.msg.reply_ph')"></textarea>
+          <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" (click)="sendReponse()" [disabled]="sending() || !reponse().trim()">
+              {{ sending() ? lang.t('adm.msg.sending') : lang.t('adm.msg.send') }}
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

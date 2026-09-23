@@ -1,0 +1,162 @@
+<div class="admin-layout">
+  <!-- Sidebar Overlay (mobile) -->
+  @if (sidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+  }
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" [ngClass]="{ 'open': sidebarOpen() }">
+    <div class="sidebar-logo" (click)="reloadPage()" style="cursor:pointer">
+      <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
+      <div class="sidebar-logo-text">
+        <h4>Salle de Sport DASC</h4>
+      </div>
+    </div>
+
+    <div class="sidebar-user" (click)="reloadPage()" style="cursor:pointer">
+      <div class="avatar" style="background:rgba(37,99,235,0.3);color:#93C5FD;flex-shrink:0;">
+        {{ getInitials() }}
+      </div>
+      <div class="sidebar-user-info">
+        <p>{{ getFullName() }}</p>
+        <span>{{ lang.t('admin.role') }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📊</span>
+        <span>{{ lang.t('admin.nav.dashboard') }}</span>
+      </a>
+      <a routerLink="/admin/etudiants" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">👥</span>
+        <span>{{ lang.t('admin.nav.students') }}</span>
+      </a>
+      <a routerLink="/admin/activites" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🏋</span>
+        <span>{{ lang.t('admin.nav.activities') }}</span>
+      </a>
+      <a routerLink="/admin/inscriptions-activites" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📋</span>
+        <span>{{ lang.t('admin.nav.inscriptions') }}</span>
+        @if (inscriptionsEnAttente() > 0) {
+          <span class="sidebar-nav-badge">{{ inscriptionsEnAttente() > 9 ? '9+' : inscriptionsEnAttente() }}</span>
+        }
+      </a>
+      <a routerLink="/admin/coachs" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🏆</span>
+        <span>{{ lang.t('admin.nav.coaches') }}</span>
+      </a>
+      <a routerLink="/admin/reservations" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📅</span>
+        <span>{{ lang.t('admin.nav.reservations') }}</span>
+      </a>
+      <a routerLink="/admin/mensualites" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">💰</span>
+        <span>{{ lang.t('admin.nav.mensualites') }}</span>
+      </a>
+      <a routerLink="/admin/messages" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">💬</span>
+        <span>{{ lang.t('admin.nav.messages') }}</span>
+        @if (messagesNonLus() > 0) {
+          <span class="sidebar-nav-badge">{{ messagesNonLus() }}</span>
+        }
+      </a>
+      <a routerLink="/admin/annonces" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📢</span>
+        <span>{{ lang.t('admin.nav.announcements') }}</span>
+      </a>
+      <a routerLink="/admin/temoignages" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">⭐</span>
+        <span>{{ lang.t('admin.nav.temoignages') }}</span>
+      </a>
+      <div class="sidebar-section-label">🎭 {{ lang.t('admin.nav.culture_section') }}</div>
+      <a routerLink="/admin/evenements-culturels" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🎭</span>
+        <span>{{ lang.t('admin.nav.evenements_culturels') }}</span>
+      </a>
+      <a routerLink="/admin/verification-carte" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🪪</span>
+        <span>{{ lang.t('admin.nav.verification_carte') }}</span>
+      </a>
+      <a routerLink="/admin/historique" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📜</span>
+        <span>{{ lang.t('admin.nav.history') }}</span>
+      </a>
+      <a routerLink="/admin/utilisateurs" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">👤</span>
+        <span>{{ lang.t('admin.nav.users') }}</span>
+      </a>
+      <div class="sidebar-divider"></div>
+      <a routerLink="/home" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🏠</span>
+        <span>{{ lang.t('admin.nav.back_site') }}</span>
+      </a>
+      <button class="sidebar-nav-item logout-btn" (click)="logout()">
+        <span class="nav-icon">🚪</span>
+        <span>{{ lang.t('admin.nav.logout') }}</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button class="hamburger-btn" (click)="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" [placeholder]="lang.t('admin.search_ph')">
+      </div>
+      <div class="topbar-right">
+
+
+        <!-- Cloche notifications -->
+        <div class="notif-wrapper">
+          <button class="notif-btn" (click)="toggleNotif()">
+            🔔
+            @if (notifCount() > 0) {
+              <span class="notif-badge">{{ notifCount() > 9 ? '9+' : notifCount() }}</span>
+            }
+          </button>
+
+          @if (notifOpen()) {
+            <div class="notif-dropdown">
+              <div class="notif-header">
+                <span>{{ lang.t('admin.notif.title') }}</span>
+                <span class="notif-count-label">{{ notifCount() }} {{ lang.t('admin.notif.new') }}</span>
+                @if (notifCount() > 0) {
+                  <button class="notif-mark-all" (click)="toutMarquerCommeLu()">{{ lang.t('admin.notif.mark_all') }}</button>
+                }
+              </div>
+              <div class="notif-list">
+                @if (notifNonLues().length === 0) {
+                  <div class="notif-empty">{{ lang.t('admin.notif.empty') }}</div>
+                }
+                @for (n of notifNonLues(); track n.id) {
+                  <div class="notif-item" [ngClass]="{ 'notif-item-unread': !n.lu }" (click)="ouvrirNotification(n)">
+                    <span class="notif-icon">{{ getNotifIcon(n.type) }}</span>
+                    <div class="notif-content">
+                      <p class="notif-message">{{ n.message }}</p>
+                      <span class="notif-date">{{ n.date | date:'dd/MM/yyyy HH:mm' }}</span>
+                    </div>
+                    @if (!n.lu) { <span class="notif-dot"></span> }
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="topbar-avatar" (click)="reloadPage()" style="cursor:pointer">{{ getInitials() }}</div>
+        <div class="topbar-info" (click)="reloadPage()" style="cursor:pointer">
+          <span class="topbar-name">{{ getFullName() }}</span>
+        </div>
+      </div>
+    </header>
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

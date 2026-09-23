@@ -1,0 +1,205 @@
+<!-- Bannière violette -->
+<div class="act-banner">
+  <div>
+    <h1 class="act-title">🏋 {{ lang.t('adm.act.title') }}</h1>
+    <p class="act-sub">{{ filtered().length }} {{ lang.t('adm.act.found') }}</p>
+  </div>
+  <button class="act-add-btn" (click)="openAdd()">{{ lang.t('adm.act.add') }}</button>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row">
+  <div class="kpi-card kpi-navy">
+    <div class="kpi-icon">🏋</div>
+    <div>
+      <div class="kpi-value">{{ activites().length }}</div>
+      <div class="kpi-label">{{ lang.t('adm.act.total') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-blue">
+    <div class="kpi-icon">🏆</div>
+    <div>
+      <div class="kpi-value">{{ coachs().length }}</div>
+      <div class="kpi-label">{{ lang.t('adm.act.coaches') }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Recherche -->
+<div class="toolbar">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" [placeholder]="lang.t('adm.act.search')"
+      [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
+  </div>
+</div>
+
+<!-- Grille d'activités -->
+@if (loading()) {
+  <div class="act-grid">
+    @for (i of [1,2,3,4]; track i) {
+      <div class="act-skel skeleton"></div>
+    }
+  </div>
+} @else if (filtered().length === 0) {
+  <div class="act-empty">
+    <span>🏋</span>
+    <p>{{ lang.t('adm.act.empty') }}</p>
+  </div>
+} @else {
+  <div class="act-grid">
+    @for (a of filteredForDisplay(); track a.id) {
+      <div class="act-card">
+        <div class="act-color-bar"></div>
+        <div class="act-card-body">
+          <div class="act-card-top">
+            <h3 class="act-nom">{{ a.nom }}</h3>
+            <div class="act-card-actions">
+              <button class="act-btn edit" (click)="openEdit(a)" title="Modifier">✏️</button>
+              <button class="act-btn del" (click)="openDeleteConfirm(a)" title="Supprimer">🗑️</button>
+            </div>
+          </div>
+
+          @if (a.description) {
+            <p class="act-desc">{{ truncate(a.description, 90) }}</p>
+          }
+
+          <div class="act-badges">
+            @if (a.niveau) {
+              <span class="act-badge-level">{{ getNiveauLabel(a.niveau) }}</span>
+            }
+            @if (a.salle) {
+              <span class="act-badge-salle">📍 {{ a.salle }}</span>
+            }
+          </div>
+
+          <div class="act-info-row">
+            @if (a.prix) {
+              <span class="act-chip act-chip-prix">{{ a.prix | number }} FCFA</span>
+            }
+          </div>
+
+          @if (a.coach) {
+            <div class="act-coach">
+              <div class="act-coach-avatar">{{ (a.coach.prenom || '?').charAt(0) }}</div>
+              <span>{{ a.coach.prenom }} {{ a.coach.nom }}</span>
+            </div>
+          }
+
+          @if (a.horaire) {
+            <div class="act-horaire">🕐 {{ truncate(a._horaire, 60) }}</div>
+          }
+        </div>
+        <!-- Pied de carte : publication -->
+        <div class="act-card-foot">
+          <span class="foot-pub-label">{{ lang.t('adm.act.publish_label') }}</span>
+          <div class="foot-pub-ctrl">
+            <label class="tog" [class.tog--loading]="isPublishing(a.id!)"
+                   [title]="isPubliee(a) ? lang.t('adm.act.click_hide') : lang.t('adm.act.click_publish')">
+              <input type="checkbox" [checked]="isPubliee(a)"
+                     (change)="togglePublication(a)"
+                     [disabled]="isPublishing(a.id!)">
+              <span class="tog-track"><span class="tog-thumb"></span></span>
+            </label>
+            <span class="foot-pub-state" [class.state--on]="isPubliee(a)" [class.state--off]="!isPubliee(a)">
+              @if (isPublishing(a.id!)) { <span class="pub-dots">···</span> }
+              @else { {{ isPubliee(a) ? lang.t('adm.act.published') : lang.t('adm.act.hidden') }} }
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<!-- MODAL SUPPRESSION -->
+@if (showDeleteConfirm()) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="confirm-modal" (click)="$event.stopPropagation()">
+      <div class="confirm-icon">⚠️</div>
+      <h3 class="confirm-title">{{ lang.t('adm.act.delete_title') }}</h3>
+      <p class="confirm-msg">
+        {{ lang.t('adm.coach.delete_msg') }}<br>
+        <strong>{{ deleteTarget()?.nom }}</strong>.<br>
+        {{ lang.t('adm.irreversible') }}
+      </p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" (click)="cancelDelete()">{{ lang.t('adm.cancel') }}</button>
+        <button class="btn btn-danger" (click)="confirmDelete()">{{ lang.t('adm.delete') }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL EDITION -->
+@if (showModal()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing() ? lang.t('adm.act.modal_edit') : lang.t('adm.act.modal_add') }}</h3>
+        <button class="btn-close" (click)="closeModal()">✕</button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('adm.act.form.name') }}</label>
+            <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" formControlName="nom" [placeholder]="lang.t('adm.act.form.name_ph')">
+            @if (f('nom').touched && f('nom').errors?.['required']) { <span class="form-error">{{ lang.t('adm.required') }}</span> }
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('adm.act.form.desc') }}</label>
+            <textarea class="form-control" formControlName="description" rows="3" [placeholder]="lang.t('adm.act.form.desc_ph')"></textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.act.form.level') }}</label>
+              <select class="form-control" formControlName="niveau">
+                @for (n of niveaux; track n.value) {
+                  <option [value]="n.value">{{ lang.t('niveau.' + n.value) }}</option>
+                }
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.act.form.coach') }}</label>
+              <select class="form-control" formControlName="coachId">
+                <option [value]="null">{{ lang.t('adm.act.form.coach_none') }}</option>
+                @for (c of coachs(); track c.id) {
+                  <option [value]="c.id">{{ c.prenom }} {{ c.nom }}</option>
+                }
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.act.form.room') }}</label>
+              <input class="form-control" formControlName="salle" [placeholder]="lang.t('adm.act.form.room_ph')">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.act.form.price') }}</label>
+              <input class="form-control" formControlName="prix" type="number" min="0" [placeholder]="lang.t('adm.act.form.price_ph')">
+            </div>
+          </div>
+          <div class="form-group" [formGroup]="horaireForm">
+            <label class="form-label">{{ lang.t('adm.act.form.schedule') }}</label>
+            <div class="planning-grid">
+              <div class="planning-row planning-row-header">
+                <div class="planning-day">{{ lang.t('adm.act.form.day') }}</div>
+                <div>{{ lang.t('adm.act.form.hour') }}</div>
+              </div>
+              @for (j of jours; track j.key) {
+                <div class="planning-row">
+                  <div class="planning-day">{{ lang.t('day.' + j.key) }}</div>
+                  <input class="form-control" [formControlName]="j.key" [placeholder]="lang.t('adm.act.form.hour_ph')">
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">{{ lang.t('adm.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{ submitting() ? lang.t('adm.saving') : (isEditing() ? lang.t('adm.edit') : lang.t('adm.add')) }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

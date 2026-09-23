@@ -1,0 +1,217 @@
+/* ═══ STATS GRID ═══ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.1);
+}
+
+.stat-blue   { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
+.stat-green  { background: linear-gradient(135deg, #15803D, #22C55E); }
+.stat-red    { background: linear-gradient(135deg, #B91C1C, #EF4444); }
+.stat-teal   { background: linear-gradient(135deg, #0F766E, #14B8A6); }
+.stat-orange { background: linear-gradient(135deg, #B45309, #F59E0B); }
+.stat-purple { background: linear-gradient(135deg, #6D28D9, #A78BFA); }
+
+.stat-icon  { font-size: 1.8rem; flex-shrink: 0; }
+.stat-label { font-size: .76rem; opacity: .85; margin: 0 0 4px; }
+.stat-value { font-size: 1.45rem; font-weight: 800; margin: 0; line-height: 1; }
+
+/* ═══ EN-TÊTE ═══ */
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.filter-select-sm {
+  padding: 8px 12px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: .875rem;
+  background: var(--white);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ═══ GÉNÉRATION ═══ */
+
+.btn-sm { padding: 8px 16px; font-size: .85rem; }
+
+/* ═══ QR CODE DU MOIS ═══ */
+.qr-mois-section {
+  margin-bottom: 24px;
+  background: var(--white, #fff);
+  border: 1px solid var(--gray-200, #e2e8f0);
+  border-radius: 14px;
+  padding: 20px;
+  border-top: 3px solid #2563EB;
+}
+
+.qr-mois-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-800, #1e293b);
+  margin: 0 0 6px;
+}
+
+.qr-mois-desc {
+  font-size: .83rem;
+  color: var(--gray-500, #64748b);
+  margin: 0 0 16px;
+  max-width: 600px;
+}
+
+.qr-mois-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.qr-mois-result {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.qr-mois-img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border: 2px solid var(--gray-200, #e2e8f0);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.qr-mois-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.qr-mois-hint {
+  font-size: .83rem;
+  color: var(--gray-600, #475569);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ═══ SECTION WAVE PLIABLE ═══ */
+.wave-section {
+  border: 1px solid var(--gray-200, #e2e8f0);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white, #fff);
+}
+
+.wave-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border: none;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--gray-700, #334155);
+  transition: background .15s;
+}
+.wave-toggle:hover { background: #f1f5f9; }
+
+.wave-chevron { font-size: 1.1rem; transition: transform .2s; }
+.wave-chevron.open { transform: rotate(180deg); }
+
+.wave-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1px solid var(--gray-200, #e2e8f0);
+}
+
+.wave-block { display: flex; flex-direction: column; gap: 12px; }
+
+.wave-block-title {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--gray-800, #1e293b);
+  margin: 0;
+}
+
+.wave-block-sub {
+  font-size: .83rem;
+  color: var(--gray-500, #64748b);
+  margin: 0;
+}
+
+.wave-num-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+/* ═══ QR CODES ═══ */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.qr-card {
+  border: 1px solid var(--gray-200, #e2e8f0);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  background: var(--white, #fff);
+}
+
+.qr-card img {
+  width: 100%;
+  max-width: 110px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.qr-montant { font-weight: 700; font-size: .9rem; color: var(--gray-800, #1e293b); }
+.qr-btn { width: 100%; justify-content: center; }
+
+.qr-del {
+  width: 100%;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 5px;
+  font-size: .8rem;
+}
+.qr-del:hover { background: #fecaca; }
+
+.qr-add { border-style: dashed; justify-content: center; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  .gen-section-inner { flex-direction: column; align-items: flex-start; }
+  .wave-num-grid { grid-template-columns: 1fr; }
+}

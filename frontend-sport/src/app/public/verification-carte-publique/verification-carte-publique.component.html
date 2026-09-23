@@ -1,0 +1,148 @@
+<div class="verif-pub-page">
+
+  <!-- Logo / En-tête -->
+  <div class="verif-pub-header">
+    <div class="verif-pub-logo">🏋</div>
+    <div>
+      <h1 class="verif-pub-title">{{ lang.t('verif.pub.title') }}</h1>
+      <p class="verif-pub-sub">{{ lang.t('verif.pub.sub') }}</p>
+    </div>
+  </div>
+
+  <!-- ══ CHARGEMENT ══ -->
+  @if (etat() === 'chargement') {
+    <div class="verif-pub-card center-card">
+      <div class="pub-spinner"></div>
+      <p class="pub-loading-text">{{ lang.t('verif.pub.loading') }}</p>
+      <p class="pub-loading-sub">{{ lang.t('verif.pub.loading_sub') }}</p>
+    </div>
+  }
+
+  <!-- ══ TOKEN MANQUANT ══ -->
+  @if (etat() === 'token_manquant') {
+    <div class="verif-pub-card center-card">
+      <div class="pub-icon-big">⚠️</div>
+      <h2 class="pub-titre invalide">{{ lang.t('verif.pub.invalid_qr') }}</h2>
+      <p class="pub-motif">{{ lang.t('verif.pub.invalid_qr_sub') }}</p>
+      <p class="pub-hint">{{ lang.t('verif.pub.scan_again') }}</p>
+    </div>
+  }
+
+  <!-- ══ ERREUR RÉSEAU ══ -->
+  @if (etat() === 'erreur_reseau') {
+    <div class="verif-pub-card center-card">
+      <div class="pub-icon-big">📡</div>
+      <h2 class="pub-titre reseau">{{ lang.t('verif.pub.server_down') }}</h2>
+      <p class="pub-motif">{{ erreurMessage() }}</p>
+      <button class="pub-btn-retry" (click)="retenter()">{{ lang.t('verif.pub.retry') }}</button>
+    </div>
+  }
+
+  <!-- ══ CARTE VALIDE ══ -->
+  @if (etat() === 'valide') {
+    @let r = resultat();
+    <div class="verif-pub-card" [ngClass]="bannerClass">
+      <div class="pub-banner-top">
+        <span class="pub-badge-icon">🟢</span>
+        <div>
+          <div class="pub-banner-titre">{{ lang.t('verif.pub.valid_banner') }}</div>
+          <div class="pub-banner-sub">{{ lang.t('verif.pub.valid_access') }}</div>
+        </div>
+      </div>
+
+      <div class="pub-fiche">
+        <!-- Photo -->
+        <div class="pub-photo-wrap">
+          @if (photoUrl) {
+            <img [src]="photoUrl" class="pub-photo-img" alt="Photo membre"
+                 (error)="$any($event.target).style.display='none'">
+          }
+          <div class="pub-initiales pub-initiales-valide"
+               [style.display]="photoUrl ? 'none' : 'flex'">
+            {{ initiales }}
+          </div>
+        </div>
+
+        <!-- Infos -->
+        <div class="pub-infos">
+          @if (r) {
+            <h2 class="pub-nom">{{ r.prenom }} {{ r.nom }}</h2>
+            <p class="pub-numero">{{ r.numeroMembre }}</p>
+            @if (r.typePratiquant) {
+              <p class="pub-type">{{ r.typePratiquant }}</p>
+            }
+            <div class="pub-badges">
+              <span class="pub-badge pub-badge-success">{{ r.statut }}</span>
+              <span class="pub-badge pub-badge-success">Carte {{ r.validiteCarte }}</span>
+            </div>
+            @if (r.faculte) {
+              <div class="pub-detail">
+                <span class="pub-label">{{ lang.t('verif.pub.ufr') }}</span>
+                <span>{{ r.faculte }}{{ r.niveau ? ' — ' + r.niveau : '' }}</span>
+              </div>
+            }
+            <div class="pub-detail pub-date-verif">
+              <span class="pub-label">{{ lang.t('verif.pub.verified_at') }}</span>
+              <span>{{ r.dateVerification }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ══ CARTE INVALIDE ══ -->
+  @if (etat() === 'invalide') {
+    @let r = resultat();
+    <div class="verif-pub-card" [ngClass]="bannerClass">
+      <div class="pub-banner-top">
+        <span class="pub-badge-icon">🔴</span>
+        <div>
+          <div class="pub-banner-titre">{{ lang.t('verif.pub.invalid_banner') }}</div>
+          @if (r?.motifInvalidite) {
+            <div class="pub-banner-sub">{{ r?.motifInvalidite }}</div>
+          }
+        </div>
+      </div>
+
+      @if (r && (r.nom || r.prenom)) {
+        <div class="pub-fiche">
+          <div class="pub-photo-wrap">
+            @if (photoUrl) {
+              <img [src]="photoUrl" class="pub-photo-img" alt="Photo membre"
+                   (error)="$any($event.target).style.display='none'">
+            }
+            <div class="pub-initiales pub-initiales-invalide"
+                 [style.display]="photoUrl ? 'none' : 'flex'">
+              {{ initiales }}
+            </div>
+          </div>
+          <div class="pub-infos">
+            <h2 class="pub-nom">{{ r.prenom }} {{ r.nom }}</h2>
+            <p class="pub-numero">{{ r.numeroMembre }}</p>
+            <div class="pub-badges">
+              <span class="pub-badge pub-badge-danger">{{ r.statut }}</span>
+              <span class="pub-badge pub-badge-danger">Carte {{ r.validiteCarte }}</span>
+            </div>
+            <div class="pub-detail pub-date-verif">
+              <span class="pub-label">{{ lang.t('verif.pub.verified_at') }}</span>
+              <span>{{ r.dateVerification }}</span>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <!-- QR inconnu — aucun membre associé -->
+        <div class="pub-inconnu">
+          <p>{{ lang.t('verif.pub.no_profile') }}</p>
+          <p class="pub-hint">{{ lang.t('verif.pub.no_profile_sub') }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Pied de page -->
+  <div class="verif-pub-footer">
+    <p>{{ lang.t('verif.pub.footer') }}</p>
+  </div>
+
+</div>

@@ -1,0 +1,88 @@
+@if (loading()) {
+  <div class="detail-skeleton">
+    <div class="skeleton" style="height:280px; border-radius:16px;"></div>
+    <div class="skeleton skeleton-title" style="width:40%; margin-top:24px;"></div>
+    <div class="skeleton skeleton-text"></div>
+    <div class="skeleton skeleton-text" style="width:70%;"></div>
+  </div>
+} @else if (notFound() || !activite()) {
+  <div class="empty-state">
+    <span class="empty-state-icon">🏋</span>
+    <p>{{ lang.t('act.not_found') }}</p>
+    <button class="btn btn-primary" (click)="retour()">{{ lang.t('act.back') }}</button>
+  </div>
+} @else {
+  <div class="activite-detail">
+
+    <!-- HERO -->
+    <div class="detail-hero" [style.background-image]="'url(' + photo() + ')'">
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-content">
+        <span class="badge" [ngClass]="getNiveauClass(activite()!.niveau)">{{ getNiveauLabel(activite()!.niveau) }}</span>
+        <h1 class="detail-hero-title">{{ activite()!.nom }}</h1>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <!-- DESCRIPTION -->
+      <section class="detail-section">
+        <h2 class="detail-section-title">{{ lang.t('act.description') }}</h2>
+        <p class="detail-description">{{ description() }}</p>
+      </section>
+
+      <!-- INFOS PRINCIPALES -->
+      <section class="detail-section">
+        <h2 class="detail-section-title">{{ lang.t('act.info') }}</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-card-icon">🏆</span>
+            <div>
+              <div class="info-card-label">{{ lang.t('act.coach') }}</div>
+              <div class="info-card-value">{{ activite()!.coachNom || '—' }}</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-card-icon">📍</span>
+            <div>
+              <div class="info-card-label">{{ lang.t('act.location') }}</div>
+              <div class="info-card-value">{{ activite()!.salle || '—' }}</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-card-icon">🎯</span>
+            <div>
+              <div class="info-card-label">{{ lang.t('act.level') }}</div>
+              <div class="info-card-value">{{ getNiveauLabel(activite()!.niveau) }}</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-card-icon">💰</span>
+            <div>
+              <div class="info-card-label">{{ lang.t('act.price') }}</div>
+              <div class="info-card-value">{{ activite()!.prix ? (activite()!.prix | number) + ' FCFA' : lang.t('act.free') }}</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-card-icon">✅</span>
+            <div>
+              <div class="info-card-label">{{ lang.t('act.status') }}</div>
+              <div class="info-card-value"><span class="badge" [ngClass]="statutClass()">{{ statutLabel() }}</span></div>
+            </div>
+          </div>
+          <div class="info-card info-card-full">
+            <span class="info-card-icon">🕐</span>
+            <div>
+              <div class="info-card-label">{{ lang.t('act.schedule') }}</div>
+              <div class="info-card-value" style="white-space:pre-line;">{{ displayHoraire() || '—' }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIONS -->
+      <div class="detail-actions">
+        <button class="btn btn-outline" (click)="retour()">{{ lang.t('act.back') }}</button>
+      </div>
+    </div>
+  </div>
+}

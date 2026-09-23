@@ -1,0 +1,344 @@
+/* ═══ ACTIVITÉS ═══ */
+
+/* Bannière */
+.act-banner {
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(30,58,95,.3);
+}
+
+.act-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.act-sub { font-size: .9rem; color: rgba(255, 255, 255, .8); margin: 0; }
+
+.act-add-btn {
+  background: rgba(255, 255, 255, .15);
+  border: 1.5px solid rgba(255, 255, 255, .35);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.act-add-btn:hover { background: rgba(255, 255, 255, .28); }
+
+/* Grille */
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Carte activité */
+.act-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow .25s, transform .25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.act-card:hover {
+  box-shadow: 0 10px 32px rgba(30,58,95,.12);
+  transform: translateY(-4px);
+}
+
+/* Barre d'accent en haut (couleur unique : palette principale) */
+.act-color-bar {
+  height: 5px;
+  width: 100%;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+}
+
+.act-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.act-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.act-nom {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  flex: 1;
+}
+
+.act-card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+.act-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .2s;
+}
+.act-btn:hover { opacity: .7; }
+.act-btn.edit { background: #dbeafe; }
+.act-btn.del  { background: #fee2e2; }
+
+.act-desc {
+  font-size: .82rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Badges niveau + salle */
+.act-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.act-badge-level {
+  background: #dbeafe;
+  color: #1E3A5F;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.act-badge-salle {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+/* Chips durée / prix */
+.act-info-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.act-chip {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: .8rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.act-chip-prix {
+  background: var(--primary-bg);
+  border-color: var(--primary-100);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Coach */
+.act-coach {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  color: #475569;
+}
+
+.act-coach-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Horaire */
+.act-horaire {
+  font-size: .8rem;
+  color: #475569;
+  background: #fafafa;
+  border-left: 3px solid #2563EB;
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
+  white-space: pre-line;
+}
+
+/* Squelettes */
+.act-skel { height: 240px; border-radius: 14px; }
+
+/* Vide */
+.act-empty { text-align: center; padding: 60px 20px; color: #94a3b8; }
+.act-empty span { font-size: 3rem; margin-bottom: 12px; display: block; }
+
+/* Planning dans le modal */
+.planning-grid {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.planning-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: center;
+  border-top: 1px solid #e2e8f0;
+}
+
+.planning-row:first-child { border-top: none; }
+
+.planning-row-header { background: #1e293b; color: #fff; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; padding: 8px 12px; }
+
+.planning-day { padding: 8px 12px; font-weight: 600; font-size: 13px; }
+
+.planning-row:not(.planning-row-header) .planning-day { background: #f8fafc; }
+
+.planning-row input.form-control { border: none; border-radius: 0; border-left: 1px solid #e2e8f0; }
+.planning-row input.form-control:focus { box-shadow: none; outline: 2px solid #2563EB; outline-offset: -2px; }
+
+@media (max-width: 640px) {
+  .act-banner { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .act-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══ Pied de carte publication ═══ */
+.act-card-foot {
+  padding: 10px 18px 14px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.foot-pub-label {
+  font-size: .7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.foot-pub-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── Toggle switch ─── */
+.tog {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tog input { opacity: 0; width: 0; height: 0; position: absolute; }
+.tog-track {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 20px;
+  transition: background .25s;
+}
+.tog-thumb {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .25s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+.tog input:checked + .tog-track { background: #22C55E; }
+.tog input:checked + .tog-track .tog-thumb { transform: translateX(16px); }
+.tog--loading { opacity: .5; pointer-events: none; }
+
+.foot-pub-state {
+  font-size: .8rem;
+  font-weight: 600;
+  min-width: 54px;
+  text-align: left;
+}
+.state--on  { color: #15803D; }
+.state--off { color: #94a3b8; }
+
+.pub-dots {
+  display: inline-block;
+  animation: blink 1.2s infinite;
+  letter-spacing: 2px;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
+}
+
+/* ─── Modal confirmation suppression ─── */
+.confirm-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 28px 28px;
+  max-width: 380px;
+  width: calc(100% - 40px);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.22);
+  animation: modal-in .2s ease;
+}
+.confirm-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+.confirm-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 10px;
+  font-family: 'Poppins', sans-serif;
+}
+.confirm-msg {
+  font-size: .88rem;
+  color: #64748b;
+  margin: 0 0 24px;
+  line-height: 1.7;
+}
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.confirm-actions .btn { min-width: 110px; }
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(.9) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}

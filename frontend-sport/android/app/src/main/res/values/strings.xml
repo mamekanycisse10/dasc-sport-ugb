@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DASC</string>
+    <string name="title_activity_main">DASC</string>
+    <string name="package_name">sn.dasc.application</string>
+    <string name="custom_url_scheme">sn.dasc.application</string>
+</resources>

@@ -1,0 +1,159 @@
+<!-- ── EN-TÊTE ── -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ lang.t('adm.mens.title') }}</h1>
+    <p class="page-subtitle">{{ lang.t('adm.mens.sub') }}</p>
+  </div>
+</div>
+
+<!-- ── STATISTIQUES DU MOIS COURANT ── -->
+@if (stats()) {
+  <div class="stats-grid">
+    <div class="stat-card stat-blue">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <p class="stat-label">{{ lang.t('adm.mens.stat_members') }}</p>
+        <h3 class="stat-value">{{ stats()!.totalMembres }}</h3>
+      </div>
+    </div>
+    <div class="stat-card stat-green">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <p class="stat-label">{{ lang.t('adm.mens.stat_paid') }}</p>
+        <h3 class="stat-value">{{ stats()!.payesCount }}</h3>
+      </div>
+    </div>
+    <div class="stat-card stat-red">
+      <div class="stat-icon">❌</div>
+      <div class="stat-info">
+        <p class="stat-label">{{ lang.t('adm.mens.stat_unpaid') }}</p>
+        <h3 class="stat-value">{{ stats()!.impayesCount }}</h3>
+      </div>
+    </div>
+    <div class="stat-card stat-teal">
+      <div class="stat-icon">💵</div>
+      <div class="stat-info">
+        <p class="stat-label">{{ lang.t('adm.mens.stat_collected') }}</p>
+        <h3 class="stat-value">{{ stats()!.montantEncaisse | number:'1.0-0' }} F</h3>
+      </div>
+    </div>
+    <div class="stat-card stat-orange">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-info">
+        <p class="stat-label">{{ lang.t('adm.mens.stat_remaining') }}</p>
+        <h3 class="stat-value">{{ stats()!.montantRestant | number:'1.0-0' }} F</h3>
+      </div>
+    </div>
+    <div class="stat-card stat-purple">
+      <div class="stat-icon">📈</div>
+      <div class="stat-info">
+        <p class="stat-label">{{ lang.t('adm.mens.stat_rate') }}</p>
+        <h3 class="stat-value">{{ stats()!.tauxPaiement | number:'1.0-1' }}%</h3>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ── QR CODE DU MOIS ── -->
+<div class="qr-mois-section">
+  <h3 class="qr-mois-title">{{ lang.t('adm.mens.qr_section_title') }}</h3>
+  <p class="qr-mois-desc">{{ lang.t('adm.mens.qr_section_desc') }}</p>
+
+  <div class="qr-mois-toolbar">
+    <div class="form-group" style="margin:0; flex:1; max-width:200px;">
+      <label class="form-label">{{ lang.t('adm.mens.qr_month_label') }}</label>
+      <input class="form-control" type="month"
+        [value]="qrMoisCible()"
+        (change)="qrMoisCible.set($any($event.target).value); qrMoisImage.set('')">
+    </div>
+    <button class="btn btn-primary btn-sm" [disabled]="loadingQrMois()" (click)="genererQrMois()">
+      {{ loadingQrMois() ? lang.t('adm.mens.qr_generating') : lang.t('adm.mens.qr_generate') }}
+    </button>
+  </div>
+
+  @if (qrMoisImage()) {
+    <div class="qr-mois-result">
+      <img [src]="qrMoisImage()" alt="QR Code mensualité {{ qrMoisCible() }}" class="qr-mois-img">
+      <div class="qr-mois-actions">
+        <p class="qr-mois-hint">
+          {{ lang.t('adm.mens.qr_scan_hint') }} <strong>{{ qrMoisCible() }}</strong>.
+        </p>
+        <p class="qr-mois-hint">{{ lang.t('adm.mens.qr_section_desc') }}</p>
+        <button class="btn btn-outline btn-sm" (click)="telechargerQrMois()">{{ lang.t('adm.mens.qr_download') }}</button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- ── CONFIGURATION WAVE (pliable) ── -->
+<div class="wave-section">
+  <button class="wave-toggle" (click)="waveOpen.set(!waveOpen())">
+    <span>{{ lang.t('adm.pay.wave_config') }}</span>
+    <span class="wave-chevron" [class.open]="waveOpen()">▾</span>
+  </button>
+
+  @if (waveOpen()) {
+    <div class="wave-body">
+
+      <!-- Numéro Wave -->
+      <div class="wave-block">
+        <h4 class="wave-block-title">{{ lang.t('adm.pay.wave_num_label') }}</h4>
+        <p class="wave-block-sub">{{ lang.t('adm.pay.wave_desc') }}</p>
+        <div class="wave-num-grid">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">{{ lang.t('adm.pay.wave_num_field') }}</label>
+            <input class="form-control" [value]="numeroWaveEdit()"
+              (input)="numeroWaveEdit.set($any($event.target).value)"
+              [placeholder]="lang.t('adm.pay.wave_num_ph')">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">{{ lang.t('adm.pay.beneficiary') }}</label>
+            <input class="form-control" [value]="beneficiaireEdit()"
+              (input)="beneficiaireEdit.set($any($event.target).value)"
+              [placeholder]="lang.t('adm.pay.beneficiary_ph')">
+          </div>
+          <button class="btn btn-primary" style="align-self:flex-end;" [disabled]="savingWaveConfig()" (click)="enregistrerWaveConfig()">
+            {{ savingWaveConfig() ? lang.t('adm.saving') : lang.t('adm.save') }}
+          </button>
+        </div>
+      </div>
+
+      <!-- QR Codes Wave (1 000 / 2 500 / 5 000 / 10 000 FCFA) -->
+      <div class="wave-block">
+        <h4 class="wave-block-title">{{ lang.t('adm.pay.qr_codes') }}</h4>
+        <p class="wave-block-sub">{{ lang.t('adm.pay.qr_desc') }}</p>
+        <div class="qr-grid">
+          @for (qr of qrCodesWave(); track qr.id) {
+            <div class="qr-card">
+              <img [src]="qr.image" alt="QR {{ qr.montant }} FCFA">
+              <div class="qr-montant">{{ qr.montant | number }} FCFA</div>
+              <label class="btn btn-outline btn-sm qr-btn">
+                {{ qrReplacingId() === qr.id ? lang.t('adm.pay.qr_sending') : lang.t('adm.pay.qr_replace') }}
+                <input type="file" accept="image/*" style="display:none;"
+                  [disabled]="qrReplacingId() === qr.id"
+                  (change)="remplacerQrFichier(qr, $event)">
+              </label>
+              <button class="btn btn-sm qr-del" (click)="supprimerQrCode(qr)">{{ lang.t('adm.pay.qr_delete') }}</button>
+            </div>
+          }
+
+          <!-- Ajouter un QR -->
+          <div class="qr-card qr-add">
+            <span style="font-size:2rem;">📱</span>
+            <input class="form-control" type="number" min="1"
+              [placeholder]="lang.t('adm.pay.qr_amount_ph')"
+              [value]="nouveauQrMontant()"
+              (input)="nouveauQrMontant.set($any($event.target).value ? +$any($event.target).value : null)">
+            <label class="btn btn-outline btn-sm qr-btn">
+              {{ qrCodeUploading() ? lang.t('adm.pay.qr_sending') : lang.t('adm.pay.qr_import') }}
+              <input type="file" accept="image/*" style="display:none;"
+                [disabled]="qrCodeUploading()"
+                (change)="onQrCodeFileSelected($event)">
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

@@ -1,0 +1,140 @@
+<div class="auth-page">
+  <div class="auth-bg"></div>
+  <div class="auth-container register-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
+        <div>
+          <h2>Salle de Sport DASC</h2>
+          <p>Université Gaston Berger</p>
+        </div>
+      </div>
+
+      <h1 class="auth-title">{{ lang.t('register.title') }}</h1>
+      <p class="auth-subtitle">{{ lang.t('register.sub') }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+
+        <!-- SÉLECTEUR DE TYPE -->
+        <div class="form-group">
+          <label class="form-label">{{ lang.t('register.type') }} *</label>
+          <div class="type-cards">
+            @for (t of types; track t.value) {
+              <div class="type-card" [class.selected]="typeActuel() === t.value" (click)="setType(t.value)">
+                <span class="type-card-icon">{{ t.icon }}</span>
+                <div class="type-card-info">
+                  <span class="type-card-title">{{ lang.t(t.labelKey) }}</span>
+                  <span class="type-card-desc">{{ lang.t(t.descKey) }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- INFORMATIONS GÉNÉRALES -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.nom') }} *</label>
+            <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" type="text" formControlName="nom" placeholder="Diallo">
+            @if (f('nom').touched && f('nom').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.prenom') }} *</label>
+            <input class="form-control" [class.error]="f('prenom').touched && f('prenom').invalid" type="text" formControlName="prenom" placeholder="Mamadou">
+            @if (f('prenom').touched && f('prenom').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ lang.t('register.email') }} *</label>
+          <input class="form-control" [class.error]="f('email').touched && f('email').invalid" type="email" formControlName="email" placeholder="mamadou@ugb.edu.sn">
+          @if (f('email').touched && f('email').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.email_req') }}</span> }
+          @if (f('email').touched && f('email').errors?.['email']) { <span class="form-error">⚠ {{ lang.t('register.email_invalid') }}</span> }
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.phone') }} *</label>
+            <input class="form-control" [class.error]="f('telephone').touched && f('telephone').invalid" type="tel" formControlName="telephone" placeholder="+221 77 000 00 00">
+            @if (f('telephone').touched && f('telephone').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.sexe') }} *</label>
+            <select class="form-control" [class.error]="f('sexe').touched && f('sexe').invalid" formControlName="sexe">
+              <option value="">{{ lang.t('register.sexe_select') }}</option>
+              @for (s of sexes; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+            </select>
+            @if (f('sexe').touched && f('sexe').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+          </div>
+        </div>
+
+        <!-- SECTION ACADÉMIQUE (uniquement pour les étudiants) -->
+        @if (typeActuel() === 'ETUDIANT') {
+          <div class="section-divider">{{ lang.t('register.student_section') }}</div>
+
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.matricule') }} *</label>
+            <input class="form-control" [class.error]="f('matricule').touched && f('matricule').invalid" type="text" formControlName="matricule" placeholder="UGB2024001">
+            @if (f('matricule').touched && f('matricule').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('register.faculty') }} *</label>
+              <input class="form-control" [class.error]="f('faculte').touched && f('faculte').invalid" type="text" formControlName="faculte" placeholder="UFR Sciences Appliquées">
+              @if (f('faculte').touched && f('faculte').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('register.dept') }} *</label>
+              <input class="form-control" [class.error]="f('departement').touched && f('departement').invalid" type="text" formControlName="departement" placeholder="Informatique">
+              @if (f('departement').touched && f('departement').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.level') }} *</label>
+            <select class="form-control" [class.error]="f('niveau').touched && f('niveau').invalid" formControlName="niveau">
+              <option value="">{{ lang.t('register.level_select') }}</option>
+              @for (n of niveaux; track n) { <option [value]="n">{{ n }}</option> }
+            </select>
+            @if (f('niveau').touched && f('niveau').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+          </div>
+        }
+
+        <!-- MOT DE PASSE -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.password') }} *</label>
+            <div class="password-input">
+              <input class="form-control" [class.error]="f('password').touched && f('password').invalid" [type]="showPassword() ? 'text' : 'password'" formControlName="password" placeholder="••••••••">
+              <button type="button" class="password-toggle" (click)="showPassword.update(v => !v)">{{ showPassword() ? '🙈' : '👁' }}</button>
+            </div>
+            @if (f('password').touched && f('password').errors?.['minlength']) { <span class="form-error">⚠ {{ lang.t('register.pwd_min') }}</span> }
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('register.confirm') }} *</label>
+            <div class="password-input">
+              <input class="form-control" [class.error]="f('confirmPassword').touched && f('confirmPassword').invalid" [type]="showConfirm() ? 'text' : 'password'" formControlName="confirmPassword" placeholder="••••••••">
+              <button type="button" class="password-toggle" (click)="showConfirm.update(v => !v)">{{ showConfirm() ? '🙈' : '👁' }}</button>
+            </div>
+            @if (f('confirmPassword').touched && f('confirmPassword').errors?.['passwordMismatch']) { <span class="form-error">⚠ {{ lang.t('register.pwd_mismatch') }}</span> }
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-secondary btn-lg w-full auth-btn" [disabled]="loading()">
+          @if (loading()) {
+            <div class="spinner" style="width:18px;height:18px;border-width:2px;"></div>
+            {{ lang.t('register.loading') }}
+          } @else {
+            {{ lang.t('register.btn') }}
+          }
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>{{ lang.t('register.have_account') }} <a routerLink="/auth/login" class="auth-link">{{ lang.t('register.login') }}</a></p>
+        <a routerLink="/home" class="back-home">{{ lang.t('register.back') }}</a>
+      </div>
+    </div>
+  </div>
+</div>

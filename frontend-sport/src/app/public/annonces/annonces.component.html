@@ -1,0 +1,126 @@
+<app-navbar></app-navbar>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-label">{{ lang.t('pub.annonces.hero_label') }}</div>
+    <h1 class="page-hero-title">{{ lang.t('pub.annonces.hero_title') }}</h1>
+    <p class="page-hero-subtitle">{{ lang.t('pub.annonces.hero_sub') }}</p>
+  </div>
+</section>
+
+<section class="annonces-main">
+  <div class="container">
+    @if (loading()) {
+      <div class="annonces-list">
+        @for (i of [1,2,3,4]; track i) {
+          <div class="annonce-card skeleton-card">
+            <div style="padding:24px;">
+              <div class="skeleton skeleton-text" style="width:100px;"></div>
+              <div class="skeleton skeleton-title" style="margin-top:12px;"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text" style="width:80%;"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (items().length === 0) {
+      <div class="empty-state">
+        <span class="empty-state-icon">📢</span>
+        <h3>{{ lang.t('pub.annonces.empty') }}</h3>
+        <p>{{ lang.t('pub.annonces.empty_sub') }}</p>
+      </div>
+    } @else {
+      <div class="annonces-list">
+        @for (item of items(); track item.kind + '-' + (item.data.id ?? 0)) {
+
+          @if (item.kind === 'annonce') {
+            @let a = $any(item.data);
+            <div class="annonce-card" [class.expanded]="isExpanded(a.id!)">
+              <div class="annonce-card-header">
+                <div class="annonce-meta">
+                  @if (a.type) {
+                    <span class="badge" [ngClass]="getTypeClass(a.type)">{{ getTypeLabel(a.type) }}</span>
+                  }
+                  @if (a.datePublication || a.dateCreation) {
+                    <span class="annonce-date">📅 {{ (a.datePublication || a.dateCreation) | date:'dd/MM/yyyy' }}</span>
+                  }
+                </div>
+              </div>
+              <div class="annonce-card-body">
+                <h3 class="annonce-title">{{ a.titre }}</h3>
+                <p class="annonce-excerpt">
+                  @if (isExpanded(a.id!)) {
+                    {{ a.contenu }}
+                  } @else {
+                    {{ a.contenu | slice:0:150 }}{{ (a.contenu?.length || 0) > 150 ? '...' : '' }}
+                  }
+                </p>
+                @if ((a.contenu?.length || 0) > 150) {
+                  <button class="btn-expand" (click)="toggleExpand(a.id!)">
+                    {{ isExpanded(a.id!) ? lang.t('pub.annonces.see_less') : lang.t('pub.annonces.see_more') }}
+                  </button>
+                }
+              </div>
+              @if (a.dateExpiration) {
+                <div class="annonce-card-footer">
+                  <span class="expiration">{{ lang.t('pub.annonces.expire') }} {{ a.dateExpiration | date:'dd/MM/yyyy' }}</span>
+                </div>
+              }
+            </div>
+
+          } @else {
+            @let e = $any(item.data);
+            <div class="annonce-card annonce-card--evenement">
+              <div class="annonce-card-header">
+                <div class="annonce-meta">
+                  <span class="badge badge-purple">🎭 {{ e.categorie || 'Événement culturel' }}</span>
+                  @if (e.date) {
+                    <span class="annonce-date">📅 {{ e.date | date:'dd/MM/yyyy' }}</span>
+                  }
+                </div>
+              </div>
+              <div class="annonce-card-body">
+                <h3 class="annonce-title">{{ e.titre }}</h3>
+                @if (e.heureDebut || e.lieu) {
+                  <div class="evenement-meta-row">
+                    @if (e.heureDebut) {
+                      <span class="evenement-meta-chip">⏰ {{ e.heureDebut }}{{ e.heureFin ? ' – ' + e.heureFin : '' }}</span>
+                    }
+                    @if (e.lieu) {
+                      <span class="evenement-meta-chip">📍 {{ e.lieu }}</span>
+                    }
+                    @if (e.organisateur) {
+                      <span class="evenement-meta-chip">👤 {{ e.organisateur }}</span>
+                    }
+                  </div>
+                }
+                @if (e.description) {
+                  <p class="annonce-excerpt">
+                    {{ e.description | slice:0:200 }}{{ (e.description?.length || 0) > 200 ? '...' : '' }}
+                  </p>
+                }
+                @if (e.prix != null && e.prix > 0) {
+                  <p class="evenement-prix">Prix : <strong>{{ e.prix | number:'1.0-0' }} FCFA</strong></p>
+                } @else if (e.prix === 0) {
+                  <p class="evenement-prix evenement-prix--gratuit"><strong>Entrée gratuite</strong></p>
+                }
+              </div>
+              <div class="annonce-card-footer evenement-footer">
+                <a [routerLink]="['/culture']" class="btn-voir-culture">Voir tous les événements culturels →</a>
+              </div>
+            </div>
+          }
+
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>{{ lang.t('footer.rights') }}</p>
+    </div>
+  </div>
+</footer>

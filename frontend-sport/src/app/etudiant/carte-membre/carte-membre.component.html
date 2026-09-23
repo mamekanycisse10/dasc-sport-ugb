@@ -1,0 +1,30 @@
+<div class="carte-page">
+
+  <div class="carte-page-header">
+    <h1 class="carte-page-title">{{ lang.t('carte.page_title') }}</h1>
+    <p class="carte-page-sub">{{ lang.t('carte.page_sub') }}</p>
+  </div>
+
+  @if (loading()) {
+    <div class="carte-loading">
+      <div class="spinner"></div>
+      <p>{{ lang.t('carte.loading') }}</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="carte-error">{{ error() }}</div>
+  }
+
+  @if (!loading() && !error() && carte()) {
+    <div class="carte-wrapper">
+      <app-membre-card [carte]="carte()!" />
+
+      <p class="carte-notice">
+        {{ lang.t('carte.notice_pre') }} <strong>« {{ lang.t('carte.notice_link') }} »</strong>
+        {{ lang.t('carte.notice_post') }}
+      </p>
+    </div>
+  }
+
+</div>

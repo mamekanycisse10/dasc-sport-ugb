@@ -1,0 +1,76 @@
+/* ===== ANNONCES LIST ===== */
+.annonces-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== ANNONCE CARD ===== */
+.annonce-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  border-left: 4px solid var(--primary);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.annonce-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.annonce-card.expanded {
+  border-left-color: var(--secondary);
+}
+
+.annonce-card-header {
+  padding: 16px 20px 0;
+}
+
+.annonce-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.annonce-date {
+  font-size: 0.78rem;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+.annonce-card-body {
+  padding: 10px 20px 18px;
+}
+
+.annonce-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.annonce-content {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+.btn-expand {
+  background: none;
+  border: none;
+  color: var(--primary-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0 0;
+  transition: var(--transition);
+}
+
+.btn-expand:hover {
+  color: var(--primary);
+}

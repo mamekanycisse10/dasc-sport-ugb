@@ -1,0 +1,355 @@
+<!-- EN-TÊTE -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ lang.t('adm.pay.title') }}</h1>
+    <p class="page-subtitle">{{ lang.t('adm.pay.sub') }}</p>
+  </div>
+  <button class="btn btn-primary" (click)="openAdd()">{{ lang.t('adm.pay.add') }}</button>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row">
+  <div class="kpi-card kpi-green">
+    <div class="kpi-icon">💰</div>
+    <div>
+      <div class="kpi-value">{{ totalRevenus() | number }} FCFA</div>
+      <div class="kpi-label">{{ lang.t('adm.pay.total') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-orange">
+    <div class="kpi-icon">⏳</div>
+    <div>
+      <div class="kpi-value">{{ countByStatut('EN_ATTENTE') }}</div>
+      <div class="kpi-label">{{ lang.t('adm.pay.pending') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-blue">
+    <div class="kpi-icon">✅</div>
+    <div>
+      <div class="kpi-value">{{ countByStatut('PAYE') }}</div>
+      <div class="kpi-label">{{ lang.t('adm.pay.paid') }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS + RECHERCHE -->
+<div class="toolbar-row">
+  <div class="tabs">
+    @for (tab of tabs; track tab.key) {
+      <button class="tab-btn" [class.active]="activeTab() === tab.key" (click)="setTab(tab.key)">
+        {{ tab.label }}
+        @if (tab.key !== 'TOUTES') {
+          <span class="tab-badge" [ngClass]="getStatutClass(tab.key)">{{ countByStatut(tab.key) }}</span>
+        }
+      </button>
+    }
+  </div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" [placeholder]="lang.t('adm.pay.search')"
+      [value]="searchTerm()" (input)="setSearch($any($event.target).value)">
+  </div>
+</div>
+
+<!-- TABLEAU -->
+<div class="table-card">
+  <div class="table-scroll">
+    <table class="pay-table">
+      <thead>
+        <tr>
+          <th>{{ lang.t('adm.col.student') }}</th>
+          <th>{{ lang.t('adm.col.activity') }}</th>
+          <th>{{ lang.t('adm.col.amount') }}</th>
+          <th>{{ lang.t('adm.col.date') }}</th>
+          <th>{{ lang.t('adm.col.status') }}</th>
+          <th>{{ lang.t('adm.col.actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          @for (i of [1,2,3,4,5]; track i) {
+            <tr><td colspan="6"><div class="skeleton" style="height:36px;border-radius:6px;"></div></td></tr>
+          }
+        } @else if (paginated().length === 0) {
+          <tr>
+            <td colspan="6" class="empty-cell">
+              <span style="font-size:2rem;">💳</span>
+              <p>{{ lang.t('adm.pay.empty') }}</p>
+            </td>
+          </tr>
+        } @else {
+          @for (p of paginated(); track p.id) {
+            <tr class="pay-row">
+              <td>
+                <div class="student-cell">
+                  <div class="avatar">{{ initiales(p.etudiantPrenom, p.etudiantNom) }}</div>
+                  <span>{{ p.etudiantPrenom }} {{ p.etudiantNom || '—' }}</span>
+                </div>
+              </td>
+              <td>{{ p.activiteNom || getTypeLabel(p.typePaiement) }}</td>
+              <td><strong>{{ p.montant | number }} FCFA</strong></td>
+              <td>{{ p.createdAt ? (p.createdAt | date:'dd/MM/yyyy') : '—' }}</td>
+              <td><span class="badge" [ngClass]="getStatutClass(p.statut)">{{ getStatutLabel(p.statut) }}</span></td>
+              <td>
+                <div class="row-actions">
+                  <button class="icon-btn blue" (click)="openDetail(p)" title="Voir le détail">👁</button>
+                  <button class="icon-btn red" (click)="requestDelete(p)" title="Supprimer">🗑</button>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (!loading() && filtered().length > pageSize) {
+    <div class="pagination">
+      <span class="pag-info">{{ (page()-1)*pageSize + 1 }}–{{ page()*pageSize > filtered().length ? filtered().length : page()*pageSize }} {{ lang.t('adm.of') }} {{ filtered().length }}</span>
+      <div class="pag-btns">
+        <button class="pag-btn" [disabled]="page() === 1" (click)="goPage(page()-1)">‹</button>
+        @for (p of pages(); track p) {
+          <button class="pag-btn" [class.active]="page() === p" (click)="goPage(p)">{{ p }}</button>
+        }
+        <button class="pag-btn" [disabled]="page() === totalPages()" (click)="goPage(page()+1)">›</button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- CONFIGURATION WAVE (pliable) -->
+<div class="wave-section">
+  <button class="wave-toggle" (click)="waveOpen.set(!waveOpen())">
+    <span>{{ lang.t('adm.pay.wave_config') }}</span>
+    <span class="wave-chevron" [class.open]="waveOpen()">▾</span>
+  </button>
+
+  @if (waveOpen()) {
+    <div class="wave-body">
+
+      <!-- Numéro Wave -->
+      <div class="wave-block">
+        <h4 class="wave-block-title">{{ lang.t('adm.pay.wave_num_label') }}</h4>
+        <p class="wave-block-sub">{{ lang.t('adm.pay.wave_desc') }}</p>
+        <div class="wave-num-grid">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">{{ lang.t('adm.pay.wave_num_field') }}</label>
+            <input class="form-control" [value]="numeroWaveEdit()" (input)="numeroWaveEdit.set($any($event.target).value)" [placeholder]="lang.t('adm.pay.wave_num_ph')">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">{{ lang.t('adm.pay.beneficiary') }}</label>
+            <input class="form-control" [value]="beneficiaireEdit()" (input)="beneficiaireEdit.set($any($event.target).value)" [placeholder]="lang.t('adm.pay.beneficiary_ph')">
+          </div>
+          <button class="btn btn-primary" style="align-self:flex-end;" [disabled]="savingWaveConfig()" (click)="enregistrerWaveConfig()">
+            {{ savingWaveConfig() ? lang.t('adm.saving') : lang.t('adm.save') }}
+          </button>
+        </div>
+      </div>
+
+      <!-- QR Codes -->
+      <div class="wave-block">
+        <h4 class="wave-block-title">{{ lang.t('adm.pay.qr_codes') }}</h4>
+        <p class="wave-block-sub">{{ lang.t('adm.pay.qr_desc') }}</p>
+        <div class="qr-grid">
+          @for (qr of qrCodesWave(); track qr.id) {
+            <div class="qr-card">
+              <img [src]="qr.image" alt="QR {{ qr.montant }} FCFA">
+              <div class="qr-montant">{{ qr.montant | number }} FCFA</div>
+              <label class="btn btn-outline btn-sm qr-btn">
+                {{ qrReplacingId() === qr.id ? lang.t('adm.pay.qr_sending') : lang.t('adm.pay.qr_replace') }}
+                <input type="file" accept="image/*" style="display:none;" [disabled]="qrReplacingId() === qr.id" (change)="remplacerQrFichier(qr, $event)">
+              </label>
+              <button class="btn btn-sm qr-del" (click)="supprimerQrCode(qr)">{{ lang.t('adm.pay.qr_delete') }}</button>
+            </div>
+          }
+
+          <!-- Ajouter un QR -->
+          <div class="qr-card qr-add">
+            <span style="font-size:2rem;">📱</span>
+            <input class="form-control" type="number" min="1" [placeholder]="lang.t('adm.pay.qr_amount_ph')"
+              [value]="nouveauQrMontant()" (input)="nouveauQrMontant.set($any($event.target).value ? +$any($event.target).value : null)">
+            <label class="btn btn-outline btn-sm qr-btn">
+              {{ qrCodeUploading() ? lang.t('adm.pay.qr_sending') : lang.t('adm.pay.qr_import') }}
+              <input type="file" accept="image/*" style="display:none;" [disabled]="qrCodeUploading()" (change)="onQrCodeFileSelected($event)">
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>
+
+<!-- MODAL : NOUVEAU PAIEMENT -->
+@if (showModal()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ lang.t('adm.pay.new_title') }}</h3>
+        <button class="btn-close" (click)="closeModal()">✕</button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal-body">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.type') }}</label>
+              <select class="form-control" formControlName="typePaiement">
+                @for (t of typesPaiement; track t.value) {
+                  <option [value]="t.value">{{ t.label }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.student') }}</label>
+              <select class="form-control" formControlName="etudiantId">
+                <option [value]="null">{{ lang.t('adm.select') }}</option>
+                @for (e of etudiants(); track e.id) {
+                  <option [value]="e.id">{{ e.prenom }} {{ e.nom }} ({{ e.matricule }})</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.activity') }}</label>
+              <select class="form-control" formControlName="activiteId" (change)="onActiviteChange()">
+                <option [value]="null">{{ lang.t('adm.none') }}</option>
+                @for (a of activites(); track a.id) {
+                  <option [value]="a.id">{{ a.nom }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.month') }}</label>
+              <input class="form-control" formControlName="moisConcerne" type="month">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.amount') }}</label>
+              <input class="form-control" formControlName="montant" type="number" min="0">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.deadline') }}</label>
+              <input class="form-control" formControlName="dateLimiteDate" type="date">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.mode') }}</label>
+              <select class="form-control" formControlName="modePaiement">
+                <option value="">—</option>
+                @for (m of modesPaiement; track m) { <option [value]="m">{{ m }}</option> }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.pay.form.status') }}</label>
+              <select class="form-control" formControlName="statut">
+                <option value="EN_ATTENTE">{{ lang.t('adm.pay.form.pending') }}</option>
+                <option value="PAYE">{{ lang.t('adm.pay.form.paid') }}</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">{{ lang.t('adm.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{ submitting() ? lang.t('adm.saving') : lang.t('adm.add') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- MODAL : DÉTAIL -->
+@if (detailPaiement()) {
+  <div class="modal-overlay" (click)="closeDetail()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ lang.t('adm.pay.detail_title') }}{{ detailPaiement()!.id }}</h3>
+        <button class="btn-close" (click)="closeDetail()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.student') }}</span>
+            <span class="detail-value">{{ detailPaiement()!.etudiantPrenom }} {{ detailPaiement()!.etudiantNom || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.status') }}</span>
+            <span class="badge" [ngClass]="getStatutClass(detailPaiement()!.statut)">{{ getStatutLabel(detailPaiement()!.statut) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.type') }}</span>
+            <span class="detail-value">{{ getTypeLabel(detailPaiement()!.typePaiement) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.activity') }}</span>
+            <span class="detail-value">{{ detailPaiement()!.activiteNom || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.month') }}</span>
+            <span class="detail-value">{{ detailPaiement()!.moisConcerne || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.amount') }}</span>
+            <span class="detail-value detail-prix">{{ detailPaiement()!.montant | number }} FCFA</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.deadline') }}</span>
+            <span class="detail-value">{{ detailPaiement()!.dateLimite ? (detailPaiement()!.dateLimite | date:'dd/MM/yyyy') : '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.mode') }}</span>
+            <span class="detail-value">{{ detailPaiement()!.modePaiement || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('adm.pay.detail.ref') }}</span>
+            <span class="detail-value">{{ detailPaiement()!.reference || '—' }}</span>
+          </div>
+          @if (detailPaiement()!.preuvePath) {
+            <div class="detail-row full">
+              <span class="detail-label">{{ lang.t('adm.pay.detail.proof_label') }}</span>
+              <a [href]="getFileUrl(detailPaiement()!.preuvePath)" target="_blank" class="btn btn-outline btn-sm">{{ lang.t('adm.pay.detail.proof') }}</a>
+            </div>
+          }
+          @if (detailPaiement()!.commentaire) {
+            <div class="detail-row full">
+              <span class="detail-label">{{ lang.t('adm.pay.detail.comment') }}</span>
+              <span class="detail-value">{{ detailPaiement()!.commentaire }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="closeDetail()">{{ lang.t('adm.close') }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL : SUPPRESSION -->
+@if (deleteTarget()) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ lang.t('adm.pay.delete_title') }}</h3>
+        <button class="btn-close" (click)="cancelDelete()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>{{ lang.t('adm.pay.delete_confirm') }} <strong>#{{ deleteTarget()!.id }}</strong> {{ lang.t('adm.pay.delete_of') }} <strong>{{ deleteTarget()!.etudiantPrenom }} {{ deleteTarget()!.etudiantNom }}</strong> ?</p>
+        <p class="delete-warning">{{ lang.t('adm.irreversible') }}</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="cancelDelete()" [disabled]="deleting()">{{ lang.t('adm.cancel') }}</button>
+        <button class="btn btn-danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? lang.t('adm.pay.deleting') : lang.t('adm.delete') }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

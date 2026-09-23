@@ -1,0 +1,565 @@
+<app-navbar></app-navbar>
+
+<!-- HERO SLIDER -->
+<section class="hero-slider">
+  @for (slide of slides; track slide.id) {
+    <div class="slide" [class.active]="currentSlide === slide.id - 1" [style.background-image]="'url(' + slide.image + ')'">
+      <div class="slide-overlay" [style.background]="slide.overlay"></div>
+    </div>
+  }
+
+  <div class="slide-content">
+    <div class="hero-badge">🏛 {{ lang.t('home.hero.badge') }}</div>
+    <h1 class="hero-title" [innerHTML]="lang.t(slides[currentSlide].titleKey)"></h1>
+    <p class="hero-subtitle">{{ lang.t(slides[currentSlide].subtitleKey) }}</p>
+    <div class="hero-actions">
+      <a routerLink="/activites" class="btn btn-secondary btn-lg">
+        <span>🏋</span> {{ lang.t('nav.activities') }}
+      </a>
+    </div>
+  </div>
+
+  <button class="slider-arrow slider-prev" (click)="prevSlide()">&#8249;</button>
+  <button class="slider-arrow slider-next" (click)="nextSlide()">&#8250;</button>
+
+  <div class="slider-dots">
+    @for (slide of slides; track slide.id) {
+      <button class="slider-dot" [class.active]="currentSlide === slide.id - 1" (click)="goToSlide(slide.id - 1)"></button>
+    }
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-indicator">
+      <span class="scroll-text">{{ lang.t('home.scroll') }}</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stats-item">
+        <div class="stats-icon">👥</div>
+        <div>
+          <div class="stats-value">500+</div>
+          <div class="stats-label">{{ lang.t('home.stats.members') }}</div>
+        </div>
+      </div>
+      <div class="stats-divider"></div>
+      <div class="stats-item">
+        <div class="stats-icon">🏋</div>
+        <div>
+          <div class="stats-value">15+</div>
+          <div class="stats-label">{{ lang.t('home.stats.activities') }}</div>
+        </div>
+      </div>
+      <div class="stats-divider"></div>
+      <div class="stats-item">
+        <div class="stats-icon">🏆</div>
+        <div>
+          <div class="stats-value">10</div>
+          <div class="stats-label">{{ lang.t('home.stats.coaches') }}</div>
+        </div>
+      </div>
+      <div class="stats-divider"></div>
+      <div class="stats-item">
+        <div class="stats-icon">⏰</div>
+        <div>
+          <div class="stats-value">7j/7</div>
+          <div class="stats-label">{{ lang.t('home.stats.open') }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="section about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">{{ lang.t('home.about.label') }}</div>
+        <h2 class="section-heading">{{ lang.t('home.about.title') }}</h2>
+        <p class="about-description">{{ lang.t('home.about.desc1') }}</p>
+        <p class="about-description">{{ lang.t('home.about.desc2') }}</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-icon-sm">✅</div>
+            <div>
+              <strong>{{ lang.t('home.about.feat1') }}</strong>
+              <p>{{ lang.t('home.about.feat1.desc') }}</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon-sm">✅</div>
+            <div>
+              <strong>{{ lang.t('home.about.feat2') }}</strong>
+              <p>{{ lang.t('home.about.feat2.desc') }}</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon-sm">✅</div>
+            <div>
+              <strong>{{ lang.t('home.about.feat3') }}</strong>
+              <p>{{ lang.t('home.about.feat3.desc') }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=500&fit=crop" alt="Salle de sport UGB" />
+        <div class="about-badge-card">
+          <div class="about-badge-icon">🏆</div>
+          <div>
+            <div class="about-badge-title">{{ lang.t('home.about.badge') }}</div>
+            <div class="about-badge-sub">Université Gaston Berger</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI NOUS CHOISIR -->
+<section class="section why-section">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.why.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.why.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.why.sub') }}</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🎓</div>
+        <h3>{{ lang.t('home.why.card1') }}</h3>
+        <p>{{ lang.t('home.why.card1.desc') }}</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏋</div>
+        <h3>{{ lang.t('home.why.card2') }}</h3>
+        <p>{{ lang.t('home.why.card2.desc') }}</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📱</div>
+        <h3>{{ lang.t('home.why.card3') }}</h3>
+        <p>{{ lang.t('home.why.card3.desc') }}</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h3>{{ lang.t('home.why.card4') }}</h3>
+        <p>{{ lang.t('home.why.card4.desc') }}</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>{{ lang.t('home.why.card5') }}</h3>
+        <p>{{ lang.t('home.why.card5.desc') }}</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⏰</div>
+        <h3>{{ lang.t('home.why.card6') }}</h3>
+        <p>{{ lang.t('home.why.card6.desc') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOS INSTALLATIONS -->
+<section class="section installations-section">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.install.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.install.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.install.subtitle') }}</p>
+    <div class="installations-grid">
+      <div class="installation-card" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&h=500&fit=crop')">
+        <div class="installation-overlay"></div>
+        <div class="installation-content">
+          <span class="installation-icon">🏋</span>
+          <h3 class="installation-name">{{ lang.t('home.install.gym') }}</h3>
+          <p class="installation-desc">{{ lang.t('home.install.gym.desc') }}</p>
+        </div>
+      </div>
+      <div class="installation-card" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=500&fit=crop')">
+        <div class="installation-overlay"></div>
+        <div class="installation-content">
+          <span class="installation-icon">🏃</span>
+          <h3 class="installation-name">{{ lang.t('home.install.cardio') }}</h3>
+          <p class="installation-desc">{{ lang.t('home.install.cardio.desc') }}</p>
+        </div>
+      </div>
+      <div class="installation-card" style="background-image: url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=700&h=500&fit=crop')">
+        <div class="installation-overlay"></div>
+        <div class="installation-content">
+          <span class="installation-icon">🧘</span>
+          <h3 class="installation-name">{{ lang.t('home.install.yoga') }}</h3>
+          <p class="installation-desc">{{ lang.t('home.install.yoga.desc') }}</p>
+        </div>
+      </div>
+      <div class="installation-card" style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700&h=500&fit=crop')">
+        <div class="installation-overlay"></div>
+        <div class="installation-content">
+          <span class="installation-icon">⚽</span>
+          <h3 class="installation-name">{{ lang.t('home.install.outdoor') }}</h3>
+          <p class="installation-desc">{{ lang.t('home.install.outdoor.desc') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section class="section reservation-section">
+  <div class="container">
+    <div class="reservation-box">
+      <div class="reservation-content">
+        <div class="section-label">{{ lang.t('home.reservation.label') }}</div>
+        <h2 class="reservation-title">{{ lang.t('home.reservation.title') }}</h2>
+        <p class="reservation-desc">{{ lang.t('home.reservation.desc') }}</p>
+        <div class="reservation-features">
+          <div class="reservation-feature"><span>📅</span> {{ lang.t('home.reservation.feat1') }}</div>
+          <div class="reservation-feature"><span>📝</span> {{ lang.t('home.reservation.feat2') }}</div>
+          <div class="reservation-feature"><span>✅</span> {{ lang.t('home.reservation.feat3') }}</div>
+        </div>
+        <div class="reservation-actions">
+          <a routerLink="/espace-etudiant/reservations" class="btn btn-secondary btn-lg">📅 {{ lang.t('home.reservation.btn') }}</a>
+        </div>
+      </div>
+      <div class="reservation-spaces">
+        <div class="space-card">
+          <div class="space-icon">🏟</div>
+          <div class="space-name">{{ lang.t('home.reservation.salle') }}</div>
+          <div class="space-desc">{{ lang.t('home.reservation.salle.desc') }}</div>
+        </div>
+        <div class="space-card">
+          <div class="space-icon">⚽</div>
+          <div class="space-name">{{ lang.t('home.reservation.terrain') }}</div>
+          <div class="space-desc">{{ lang.t('home.reservation.terrain.desc') }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHS -->
+<section class="section coachs-section">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.coaches.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.coaches.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.coaches.sub') }}</p>
+    <div class="coachs-grid">
+      @for (coach of coachs(); track coach.id) {
+        <div class="coach-card">
+          <div class="coach-avatar">{{ getCoachInitials(coach) }}</div>
+          <div class="coach-info">
+            <h3 class="coach-name">{{ coach.prenom }} {{ coach.nom }}</h3>
+            <p class="coach-specialty">{{ coach.specialite }}</p>
+            @if (coach.experience) {
+              <span class="badge badge-info">{{ coach.experience }}</span>
+            }
+          </div>
+        </div>
+      }
+      @if (coachs().length === 0 && !loading()) {
+        <div style="grid-column:1/-1;" class="empty-state">
+          <span class="empty-state-icon">👤</span>
+          <p>{{ lang.t('home.coaches.empty') }}</p>
+        </div>
+      }
+    </div>
+    <div class="text-center" style="margin-top:32px;">
+      <a routerLink="/coachs" class="btn btn-outline btn-lg">{{ lang.t('home.coaches.see') }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANNONCES -->
+<section class="section annonces-section">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.announcements.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.announcements.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.announcements.sub') }}</p>
+    @if (annonces().length === 0 && !loading()) {
+      <div class="empty-state">
+        <span class="empty-state-icon">📢</span>
+        <p>{{ lang.t('home.announcements.empty') }}</p>
+      </div>
+    }
+    <div class="annonces-grid">
+      @for (annonce of annonces(); track annonce.id) {
+        <div class="annonce-card">
+          <div class="annonce-card-top">
+            @if (annonce.type) {
+              <span class="badge" [ngClass]="getAnnonceTypeClass(annonce.type)">{{ annonce.type }}</span>
+            }
+            @if (annonce.dateCreation) {
+              <span class="annonce-date">{{ annonce.dateCreation | date:'dd/MM/yyyy' }}</span>
+            }
+          </div>
+          <h3 class="annonce-title">{{ annonce.titre }}</h3>
+          <p class="annonce-excerpt">{{ annonce.contenu | slice:0:120 }}{{ annonce.contenu.length > 120 ? '...' : '' }}</p>
+        </div>
+      }
+    </div>
+    @if (annonces().length > 0) {
+      <div class="text-center" style="margin-top:32px;">
+        <a routerLink="/annonces" class="btn btn-outline btn-lg">{{ lang.t('home.announcements.see') }}</a>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ACTUALITÉS CULTURELLES -->
+<section class="section culture-home-section">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.culture.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.culture.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.culture.sub') }}</p>
+    @if (evenementsCulturels().length === 0 && !loading()) {
+      <div class="empty-state">
+        <span class="empty-state-icon">🎭</span>
+        <p>{{ lang.t('home.culture.empty') }}</p>
+      </div>
+    }
+    <div class="culture-home-grid">
+      @for (ev of evenementsCulturels(); track ev.id) {
+        <div class="culture-home-card">
+          <div class="culture-home-card-img" [style.background-image]="ev.imageUrl ? 'url(' + ev.imageUrl + ')' : ''">
+            @if (!ev.imageUrl) { <span class="culture-home-icon">🎭</span> }
+            @if (ev.categorie) { <span class="culture-home-cat">{{ ev.categorie }}</span> }
+          </div>
+          <div class="culture-home-card-body">
+            <h3 class="culture-home-name">{{ ev.titre }}</h3>
+            @if (ev.date) {
+              <div class="culture-home-meta"><span>📅</span> {{ ev.date | date:'dd MMM yyyy' }}</div>
+            }
+            @if (ev.lieu) {
+              <div class="culture-home-meta"><span>📍</span> {{ ev.lieu }}</div>
+            }
+            <div class="culture-home-footer">
+              @if (ev.prix && ev.prix > 0) {
+                <span class="prix-accent">{{ ev.prix | number:'1.0-0' }} FCFA</span>
+              } @else {
+                <span class="gratuit-badge">{{ lang.t('culture.gratuit') }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="text-center" style="margin-top:32px;">
+      <a routerLink="/culture" class="btn btn-outline btn-lg">{{ lang.t('home.culture.see_all') }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="section temoignages-section">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.testimonials.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.testimonials.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.testimonials.sub') }}</p>
+
+    <!-- Bouton laisser un témoignage -->
+    <div style="text-align:center;margin-bottom:36px;">
+      @if (authService.isLoggedIn()) {
+        <button class="btn-temoignage" (click)="openTemoignageModal()">
+          {{ lang.t('home.testimonials.btn') }}
+        </button>
+      } @else {
+        <p class="temoin-login-hint">{{ lang.t('home.testimonials.login_hint') }}</p>
+      }
+    </div>
+
+    <!-- Grille dynamique -->
+    @if (temoignages().length === 0) {
+      <p style="text-align:center;color:#94a3b8;font-size:1rem;padding:32px 0;">
+        {{ lang.t('home.testimonials.none') }}
+      </p>
+    } @else {
+      <div class="temoignages-grid">
+        @for (t of temoignages(); track t.id) {
+          <div class="temoignage-card">
+            <div class="stars">
+              @for (s of starsArray(t.note); track s) {
+                <span [style.color]="s <= t.note ? '#f59e0b' : '#cbd5e1'">★</span>
+              }
+            </div>
+            <p class="temoignage-text">{{ t.commentaire }}</p>
+            <div class="temoignage-author">
+              <div class="temoignage-avatar" style="background:#1B3A6B;">{{ getInitialsTemoignage(t) }}</div>
+              <div>
+                <div class="temoignage-name">{{ t.prenom }} {{ t.nom }}</div>
+                @if (t.activite) { <div class="temoignage-level">{{ t.activite }}</div> }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- MODAL TÉMOIGNAGE -->
+@if (showTemoignageModal()) {
+  <div class="modal-overlay" (click)="closeTemoignageModal()">
+    <div class="modal-temoin" (click)="$event.stopPropagation()">
+      <div class="modal-temoin-header">
+        <h3>{{ lang.t('home.testimonials.modal_title') }}</h3>
+        <button class="btn-close-temoin" (click)="closeTemoignageModal()">✕</button>
+      </div>
+      @if (temoignageSuccess()) {
+        <div class="temoin-success">
+          <div class="temoin-success-icon">✅</div>
+          <p>{{ lang.t('home.testimonials.success') }}</p>
+          <button class="btn-temoin-submit" (click)="closeTemoignageModal()">{{ lang.t('home.testimonials.close') }}</button>
+        </div>
+      } @else {
+        <div class="modal-temoin-body">
+          <div class="form-group-temoin">
+            <label>{{ lang.t('home.testimonials.form.activity') }}</label>
+            <input type="text" [(ngModel)]="temoignageForm.activite"
+              [placeholder]="lang.t('home.testimonials.form.activity_ph')"
+              class="input-temoin">
+          </div>
+          <div class="form-group-temoin">
+            <label>{{ lang.t('home.testimonials.form.note') }}</label>
+            <div class="star-rating">
+              @for (s of starsArray(5); track s) {
+                <span class="star-pick"
+                  [class.filled]="s <= (hoverNote() || temoignageForm.note)"
+                  (mouseenter)="hoverNote.set(s)"
+                  (mouseleave)="hoverNote.set(0)"
+                  (click)="setNote(s)">★</span>
+              }
+            </div>
+          </div>
+          <div class="form-group-temoin">
+            <label>{{ lang.t('home.testimonials.form.comment') }}</label>
+            <textarea rows="4" [(ngModel)]="temoignageForm.commentaire"
+              [placeholder]="lang.t('home.testimonials.form.comment_ph')"
+              class="input-temoin"></textarea>
+          </div>
+          <button class="btn-temoin-submit" [disabled]="sendingTemoignage()" (click)="submitTemoignage()">
+            {{ sendingTemoignage() ? lang.t('home.testimonials.form.sending') : lang.t('home.testimonials.form.submit') }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-label text-center">{{ lang.t('home.contact.label') }}</div>
+    <h2 class="section-title">{{ lang.t('home.contact.title') }}</h2>
+    <p class="section-subtitle">{{ lang.t('home.contact.sub') }}</p>
+    <div class="contact-grid">
+      <div class="contact-form-wrapper">
+        <h3>{{ lang.t('home.contact.send') }}</h3>
+        <div class="form-group">
+          <label class="form-label">{{ lang.t('home.contact.name') }} *</label>
+          <input class="form-control" type="text" [(ngModel)]="contactForm.nom" [placeholder]="lang.t('home.contact.name_ph')">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ lang.t('home.contact.email') }} *</label>
+          <input class="form-control" type="email" [(ngModel)]="contactForm.email" [placeholder]="lang.t('home.contact.email_ph')">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ lang.t('home.contact.subject') }} *</label>
+          <input class="form-control" type="text" [(ngModel)]="contactForm.sujet" [placeholder]="lang.t('home.contact.subject_ph')">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ lang.t('home.contact.message') }} *</label>
+          <textarea class="form-control" [(ngModel)]="contactForm.contenu" [placeholder]="lang.t('home.contact.message_ph')" rows="5"></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg w-full" (click)="submitContact()" [disabled]="sendingContact()">
+          @if (sendingContact()) { {{ lang.t('home.contact.sending') }} } @else { {{ lang.t('home.contact.btn') }} }
+        </button>
+      </div>
+      <div class="contact-info">
+        <h3>{{ lang.t('home.contact.coordinates') }}</h3>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <strong>{{ lang.t('home.contact.address') }}</strong>
+              <p>Université Gaston Berger<br>Saint-Louis, Sénégal</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <strong>{{ lang.t('home.contact.phone') }}</strong>
+              <p>+221 77 XXX XX XX</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📧</div>
+            <div>
+              <strong>{{ lang.t('home.contact.email_label') }}</strong>
+              <p>salledesportdasc&#64;gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <strong>{{ lang.t('home.contact.hours') }}</strong>
+              <p>{{ lang.t('contact.hours_val') }}<br>{{ lang.t('contact.hours_sun') }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo" (click)="reloadPage()" style="cursor:pointer">
+          <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
+          <span>Salle de Sport DASC</span>
+        </div>
+        <p>{{ lang.t('footer.desc') }}</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>{{ lang.t('footer.nav') }}</h4>
+        <ul>
+          <li><a routerLink="/home">{{ lang.t('footer.home') }}</a></li>
+          <li><a routerLink="/activites">{{ lang.t('footer.activities') }}</a></li>
+          <li><a routerLink="/coachs">{{ lang.t('footer.coaches') }}</a></li>
+          <li><a routerLink="/annonces">{{ lang.t('footer.announcements') }}</a></li>
+          <li><a [routerLink]="getReserveLink()">{{ lang.t('footer.reservation') }}</a></li>
+          <li><a routerLink="/contact">{{ lang.t('footer.contact_link') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{{ lang.t('footer.account') }}</h4>
+        <ul>
+          <li><a routerLink="/auth/login">{{ lang.t('footer.login') }}</a></li>
+          <li><a routerLink="/auth/register">{{ lang.t('footer.register') }}</a></li>
+          <li><a routerLink="/espace-etudiant">{{ lang.t('footer.student_space') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{{ lang.t('footer.contact') }}</h4>
+        <ul>
+          <li>📍 UGB, Saint-Louis</li>
+          <li>{{ lang.t('footer.phone') }}</li>
+          <li>{{ lang.t('footer.email') }}</li>
+          <li>{{ lang.t('footer.hours') }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>{{ lang.t('footer.rights') }}</p>
+    </div>
+  </div>
+</footer>

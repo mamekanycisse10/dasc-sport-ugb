@@ -1,0 +1,369 @@
+<!-- ══════════════════════════════════════
+     LAYOUT PRINCIPAL (table + panel latéral)
+══════════════════════════════════════ -->
+<div class="users-page">
+
+  <!-- ─── COLONNE PRINCIPALE ─── -->
+  <div class="users-main">
+
+    <!-- BANNIÈRE + KPIs -->
+    <div class="users-banner">
+      <div class="users-banner-info">
+        <h1 class="users-banner-title">{{ lang.t('adm.users.title') }}</h1>
+        <p class="users-banner-sub">{{ lang.t('adm.users.sub') }}</p>
+      </div>
+      <div class="users-kpis">
+        <div class="users-kpi">
+          <div class="users-kpi-val">{{ total() }}</div>
+          <div class="users-kpi-lbl">{{ lang.t('adm.users.kpi_total') }}</div>
+        </div>
+        <div class="users-kpi users-kpi--green">
+          <div class="users-kpi-val">{{ enLigne() }}</div>
+          <div class="users-kpi-lbl">{{ lang.t('adm.users.kpi_online') }}</div>
+        </div>
+        <div class="users-kpi">
+          <div class="users-kpi-val">{{ admins() }}</div>
+          <div class="users-kpi-lbl">{{ lang.t('adm.users.kpi_admins') }}</div>
+        </div>
+        <div class="users-kpi">
+          <div class="users-kpi-val">{{ etudiants() }}</div>
+          <div class="users-kpi-lbl">{{ lang.t('adm.users.kpi_students') }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="users-toolbar">
+      <!-- Onglets filtre -->
+      <div class="filter-tabs">
+        <button class="filter-tab" [class.active]="filtre() === 'tous'" (click)="setFiltre('tous')">
+          {{ lang.t('adm.users.tab_all') }} <span class="tab-count">{{ countTous() }}</span>
+        </button>
+        <button class="filter-tab filter-tab--green" [class.active]="filtre() === 'en-ligne'" (click)="setFiltre('en-ligne')">
+          {{ lang.t('adm.users.tab_online') }} <span class="tab-count">{{ countEnLigne() }}</span>
+        </button>
+        <button class="filter-tab" [class.active]="filtre() === 'hors-ligne'" (click)="setFiltre('hors-ligne')">
+          {{ lang.t('adm.users.tab_offline') }} <span class="tab-count">{{ countHorsLigne() }}</span>
+        </button>
+        <button class="filter-tab filter-tab--red" [class.active]="filtre() === 'admin'" (click)="setFiltre('admin')">
+          {{ lang.t('adm.users.tab_admins') }} <span class="tab-count">{{ countAdmin() }}</span>
+        </button>
+        <button class="filter-tab filter-tab--blue" [class.active]="filtre() === 'etudiants'" (click)="setFiltre('etudiants')">
+          {{ lang.t('adm.users.tab_students') }} <span class="tab-count">{{ countEtudiants() }}</span>
+        </button>
+      </div>
+
+      <!-- Recherche -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" [placeholder]="lang.t('adm.users.search')"
+               (input)="onSearchInput($event)">
+      </div>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="users-table-card">
+      <div class="users-table-wrap">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>{{ lang.t('adm.users.col_user') }}</th>
+              <th>{{ lang.t('adm.users.col_matricule') }}</th>
+              <th>{{ lang.t('adm.users.col_email') }}</th>
+              <th>{{ lang.t('adm.users.col_phone') }}</th>
+              <th>{{ lang.t('adm.users.col_role') }}</th>
+              <th>{{ lang.t('adm.users.col_last_login') }}</th>
+              <th>{{ lang.t('adm.users.col_status') }}</th>
+              <th>{{ lang.t('adm.users.col_actions') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            @if (loading()) {
+              @for (i of [1,2,3,4,5,6]; track i) {
+                <tr>
+                  <td>
+                    <div style="display:flex;gap:10px;align-items:center">
+                      <div class="sk sk-avatar"></div>
+                      <div style="display:flex;flex-direction:column;gap:5px">
+                        <div class="sk" style="width:120px"></div>
+                        <div class="sk" style="width:80px;height:11px"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><div class="sk" style="width:90px"></div></td>
+                  <td><div class="sk" style="width:160px"></div></td>
+                  <td><div class="sk" style="width:90px"></div></td>
+                  <td><div class="sk" style="width:65px"></div></td>
+                  <td><div class="sk" style="width:110px"></div></td>
+                  <td><div class="sk" style="width:70px"></div></td>
+                  <td><div class="sk" style="width:90px"></div></td>
+                </tr>
+              }
+
+            } @else if (filtered().length === 0) {
+              <tr>
+                <td colspan="8" class="empty-cell">
+                  <div class="empty-state-inner">
+                    <div class="empty-icon">👤</div>
+                    <p>{{ lang.t('adm.users.empty') }}</p>
+                  </div>
+                </td>
+              </tr>
+
+            } @else {
+              @for (u of filtered(); track u.id; let i = $index) {
+                <tr class="user-row" [class.user-row-admin]="u.role === 'ROLE_ADMIN'">
+
+                  <!-- UTILISATEUR -->
+                  <td>
+                    <div class="user-cell">
+                      @if (u.photo) {
+                        <img class="user-photo" [src]="apiBase + u.photo" [alt]="getDisplayName(u)">
+                      } @else {
+                        <div class="user-avatar" [class.user-avatar-admin]="u.role === 'ROLE_ADMIN'">
+                          {{ getInitiales(u) }}
+                        </div>
+                      }
+                      <div class="user-info">
+                        <span class="user-name">{{ getDisplayName(u) }}</span>
+                        <span class="user-sub">{{ getTypeLabel(u) }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <!-- MATRICULE -->
+                  <td class="mono-cell">{{ u.matricule || '—' }}</td>
+
+                  <!-- EMAIL -->
+                  <td class="email-cell">{{ u.email }}</td>
+
+                  <!-- TÉLÉPHONE -->
+                  <td class="mono-cell">{{ u.telephone || '—' }}</td>
+
+                  <!-- RÔLE -->
+                  <td>
+                    <button class="role-badge"
+                      [class.role-admin]="u.role === 'ROLE_ADMIN'"
+                      [class.role-student]="u.role !== 'ROLE_ADMIN'"
+                      (click)="toggleRole(u)">
+                      {{ getRoleLabel(u.role) }}
+                    </button>
+                  </td>
+
+                  <!-- DERNIÈRE CONNEXION -->
+                  <td class="date-cell">
+                    {{ u.derniereConnexion ? (u.derniereConnexion | date:'dd/MM HH:mm') : '—' }}
+                  </td>
+
+                  <!-- STATUT EN LIGNE -->
+                  <td>
+                    <span class="status-pill"
+                      [class.status-on]="u.enLigne"
+                      [class.status-off]="!u.enLigne">
+                      <span class="status-dot"></span>
+                      {{ u.enLigne ? lang.t('adm.users.online') : lang.t('adm.users.offline') }}
+                    </span>
+                  </td>
+
+                  <!-- ACTIONS -->
+                  <td>
+                    <div class="action-wrap">
+                      <button class="act-btn act-view" (click)="ouvrirProfil(u)" title="Voir le profil">👁</button>
+                      <button class="act-btn"
+                        [class.act-lock]="u.actif"
+                        [class.act-unlock]="!u.actif"
+                        (click)="toggleActif(u)">
+                        {{ u.actif ? '🔒' : '🔓' }}
+                      </button>
+                      <button class="act-btn act-del" (click)="supprimerUser(u)">🗑</button>
+                    </div>
+                  </td>
+
+                </tr>
+              }
+            }
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- fin table card -->
+
+  </div>
+  <!-- fin colonne principale -->
+
+  <!-- ─── PANEL CONNECTÉS MAINTENANT ─── -->
+  <aside class="connectes-panel">
+
+    <!-- En-tête -->
+    <div class="connectes-header">
+      <div class="connectes-header-left">
+        <div class="connectes-live-badge">
+          <span class="connectes-dot-live"></span>
+          <span>{{ lang.t('adm.users.online_badge') }}</span>
+        </div>
+        <h3 class="connectes-title">{{ lang.t('adm.users.connected_now') }}</h3>
+      </div>
+      <div class="connectes-count-bubble">{{ countEnLigne() }}</div>
+    </div>
+
+    @if (connectes().length === 0) {
+      <div class="connectes-empty">
+        <div class="connectes-empty-icon">💤</div>
+        <p>{{ lang.t('adm.users.nobody_online') }}</p>
+        <span>{{ lang.t('adm.users.will_appear') }}</span>
+      </div>
+    } @else {
+      <div class="connectes-list">
+        @for (u of connectes(); track u.id) {
+          <div class="connectes-item" (click)="ouvrirProfil(u)">
+
+            <!-- Avatar / Photo -->
+            <div class="connectes-avatar-wrap">
+              @if (u.photo) {
+                <img class="connectes-photo" [src]="apiBase + u.photo" [alt]="getDisplayName(u)">
+              } @else {
+                <div class="connectes-avatar" [class.connectes-avatar-admin]="u.role === 'ROLE_ADMIN'">
+                  {{ getInitiales(u) }}
+                </div>
+              }
+              <span class="connectes-pulse"></span>
+            </div>
+
+            <!-- Infos -->
+            <div class="connectes-info">
+              <span class="connectes-name">{{ getDisplayName(u) }}</span>
+              <span class="connectes-meta">
+                <span class="connectes-role-badge" [class.is-admin]="u.role === 'ROLE_ADMIN'">
+                  {{ getTypeLabel(u) }}
+                </span>
+                @if (u.matricule) {
+                  <span class="connectes-mat">· {{ u.matricule }}</span>
+                }
+              </span>
+            </div>
+
+            <!-- Flèche -->
+            <span class="connectes-arrow">›</span>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Pied du panel -->
+    <div class="connectes-footer">
+      {{ lang.t('adm.users.updated') }}
+    </div>
+
+  </aside>
+
+</div>
+<!-- fin users-page -->
+
+<!-- ══════════════════════════════════════
+     MODAL PROFIL
+══════════════════════════════════════ -->
+@if (profilUser()) {
+  <div class="modal-overlay" (click)="fermerProfil()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <button class="modal-close" (click)="fermerProfil()">✕</button>
+
+      @if (profilLoading()) {
+        <div class="modal-skeleton">
+          <div class="sk sk-avatar" style="width:72px;height:72px;margin:0 auto 16px"></div>
+          <div class="sk" style="width:160px;margin:0 auto 8px"></div>
+          <div class="sk" style="width:110px;margin:0 auto;height:12px"></div>
+        </div>
+      } @else {
+        <!-- En-tête profil -->
+        <div class="modal-header">
+          @if (profilUser()!.photo) {
+            <img class="modal-photo"
+                 [src]="apiBase + profilUser()!.photo"
+                 [alt]="getDisplayName(profilUser()!)">
+          } @else {
+            <div class="modal-avatar" [class.modal-avatar-admin]="profilUser()!.role === 'ROLE_ADMIN'">
+              {{ getInitiales(profilUser()!) }}
+            </div>
+          }
+          <div class="modal-title-block">
+            <h2 class="modal-name">{{ getDisplayName(profilUser()!) }}</h2>
+            <span class="modal-email">{{ profilUser()!.email }}</span>
+            <span class="status-pill mt-4"
+              [class.status-on]="profilUser()!.enLigne"
+              [class.status-off]="!profilUser()!.enLigne">
+              <span class="status-dot"></span>
+              {{ profilUser()!.enLigne ? lang.t('adm.users.online') : lang.t('adm.users.offline') }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Grille d'infos -->
+        <div class="modal-grid">
+          <div class="modal-field">
+            <span class="modal-field-lbl">{{ lang.t('adm.users.prof.matricule') }}</span>
+            <span class="modal-field-val">{{ profilUser()!.matricule || '—' }}</span>
+          </div>
+          <div class="modal-field">
+            <span class="modal-field-lbl">{{ lang.t('adm.users.prof.phone') }}</span>
+            <span class="modal-field-val">{{ profilUser()!.telephone || '—' }}</span>
+          </div>
+          <div class="modal-field">
+            <span class="modal-field-lbl">{{ lang.t('adm.users.prof.role') }}</span>
+            <span class="modal-field-val">{{ getRoleLabel(profilUser()!.role) }}</span>
+          </div>
+          <div class="modal-field">
+            <span class="modal-field-lbl">{{ lang.t('adm.users.prof.account') }}</span>
+            <span class="modal-field-val">{{ profilUser()!.actif ? lang.t('adm.users.active') : lang.t('adm.users.inactive') }}</span>
+          </div>
+          <div class="modal-field">
+            <span class="modal-field-lbl">{{ lang.t('adm.users.prof.registered') }}</span>
+            <span class="modal-field-val">
+              {{ profilUser()!.dateInscription ? (profilUser()!.dateInscription | date:'dd/MM/yyyy') : '—' }}
+            </span>
+          </div>
+          <div class="modal-field">
+            <span class="modal-field-lbl">{{ lang.t('adm.users.prof.last_login') }}</span>
+            <span class="modal-field-val">
+              {{ profilUser()!.derniereConnexion ? (profilUser()!.derniereConnexion | date:'dd/MM/yyyy HH:mm') : '—' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        @if (profilUser()!.role !== 'ROLE_ADMIN') {
+          <div class="modal-stats">
+            <div class="modal-stat">
+              <span class="modal-stat-val">{{ profilUser()!.nbReservations ?? '—' }}</span>
+              <span class="modal-stat-lbl">{{ lang.t('adm.users.prof.reservations') }}</span>
+            </div>
+            <div class="modal-stat">
+              <span class="modal-stat-val">{{ profilUser()!.nbPaiements ?? '—' }}</span>
+              <span class="modal-stat-lbl">{{ lang.t('adm.users.prof.payments') }}</span>
+            </div>
+            <div class="modal-stat">
+              <span class="modal-stat-val">{{ profilUser()!.loginCount ?? 0 }}</span>
+              <span class="modal-stat-lbl">{{ lang.t('adm.users.prof.logins') }}</span>
+            </div>
+          </div>
+        }
+
+        <!-- Actions -->
+        <div class="modal-actions">
+          <button class="modal-btn modal-btn--role" (click)="toggleRole(profilUser()!)">
+            {{ lang.t('adm.users.change_role') }}{{ profilUser()!.role === 'ROLE_ADMIN' ? lang.t('adm.users.role_member') : lang.t('adm.users.role_admin') }}
+          </button>
+          <button class="modal-btn"
+            [class.modal-btn--lock]="profilUser()!.actif"
+            [class.modal-btn--unlock]="!profilUser()!.actif"
+            (click)="toggleActif(profilUser()!)">
+            {{ profilUser()!.actif ? lang.t('adm.users.inactive') : lang.t('adm.users.active') }}
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+}

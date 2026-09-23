@@ -1,0 +1,83 @@
+<div class="content">
+  <h1>{{ lang.t('adm.membres.title') }}</h1>
+
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading">{{ lang.t('common.loading') }}</div>
+  } @else {
+    <button class="btn-add" (click)="openForm()">{{ lang.t('adm.membres.add') }}</button>
+
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>{{ lang.t('adm.col.name') }}</th>
+          <th>{{ lang.t('adm.col.firstname') }}</th>
+          <th>{{ lang.t('adm.col.phone') }}</th>
+          <th>{{ lang.t('adm.col.email') }}</th>
+          <th>{{ lang.t('adm.col.status') }}</th>
+          <th>{{ lang.t('adm.col.actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (membre of membres(); track membre.id) {
+          <tr>
+            <td>{{ membre.nom }}</td>
+            <td>{{ membre.prenom }}</td>
+            <td>{{ membre.telephone }}</td>
+            <td>{{ membre.email }}</td>
+            <td><span class="statut-badge {{ getStatutClass(membre.statut) }}">{{ membre.statut }}</span></td>
+            <td>
+              <button class="btn-edit" (click)="openForm(membre)">{{ lang.t('adm.edit') }}</button>
+              <button class="btn-delete" (click)="deleteMembre(membre.id!)">{{ lang.t('adm.delete') }}</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="no-data">{{ lang.t('adm.membres.empty') }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (showForm()) {
+    <div class="modal-overlay" (click)="closeForm()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <h2>{{ editingId() ? lang.t('adm.membres.modal_edit') : lang.t('adm.membres.modal_add') }}</h2>
+        <form (ngSubmit)="saveMembre()">
+          <div class="form-group">
+            <label>{{ lang.t('adm.membres.form.nom') }}</label>
+            <input type="text" name="nom" [(ngModel)]="formData().nom" (ngModelChange)="updateFormField('nom', $event)" required>
+          </div>
+          <div class="form-group">
+            <label>{{ lang.t('adm.membres.form.prenom') }}</label>
+            <input type="text" name="prenom" [(ngModel)]="formData().prenom" (ngModelChange)="updateFormField('prenom', $event)" required>
+          </div>
+          <div class="form-group">
+            <label>{{ lang.t('adm.membres.form.telephone') }}</label>
+            <input type="tel" name="telephone" [(ngModel)]="formData().telephone" (ngModelChange)="updateFormField('telephone', $event)" required>
+          </div>
+          <div class="form-group">
+            <label>{{ lang.t('adm.col.email') }}</label>
+            <input type="email" name="email" [(ngModel)]="formData().email" (ngModelChange)="updateFormField('email', $event)" required>
+          </div>
+          <div class="form-group">
+            <label>{{ lang.t('adm.membres.form.statut') }}</label>
+            <select name="statut" [(ngModel)]="formData().statut" (ngModelChange)="updateFormField('statut', $event)">
+              <option value="ACTIF">ACTIF</option>
+              <option value="INACTIF">INACTIF</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="closeForm()">{{ lang.t('adm.cancel') }}</button>
+            <button type="submit" class="btn-save">{{ editingId() ? lang.t('adm.membres.btn_save') : lang.t('adm.membres.btn_create') }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

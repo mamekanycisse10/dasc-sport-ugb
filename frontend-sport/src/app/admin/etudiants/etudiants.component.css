@@ -1,0 +1,166 @@
+/* ═══ ÉTUDIANTS ═══ */
+
+/* Bannière d'en-tête */
+.etu-banner {
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(30,58,95,.3);
+}
+
+.etu-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.etu-sub {
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .8);
+  margin: 0;
+}
+
+.etu-add-btn {
+  background: rgba(255, 255, 255, .15);
+  border: 1.5px solid rgba(255, 255, 255, .35);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.etu-add-btn:hover { background: rgba(255, 255, 255, .28); }
+
+/* ═══ ONGLETS ═══ */
+.member-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--gray-200, #e5e7eb);
+  padding-bottom: 0;
+}
+
+.member-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-500, #6b7280);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  border-radius: 8px 8px 0 0;
+  transition: color .2s, border-color .2s, background .2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.member-tab:hover {
+  color: #2563eb;
+  background: rgba(37,99,235,.05);
+}
+
+.member-tab.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  background: rgba(37,99,235,.06);
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--gray-100, #f3f4f6);
+  color: var(--gray-600, #4b5563);
+}
+
+.member-tab.active .tab-count {
+  background: rgba(37,99,235,.15);
+  color: #2563eb;
+}
+
+/* ═══ TYPE BADGE ═══ */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(37,99,235,.08);
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+/* ═══ SECTION HEADER DANS MODAL ═══ */
+.section-header {
+  padding-bottom: 0;
+}
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray-500, #6b7280);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-200, #e5e7eb);
+}
+
+/* Tableau avec accent bleu */
+.ugb-table-wrapper {
+  border-top: 3px solid #2563eb;
+}
+
+.ugb-table thead {
+  background: linear-gradient(135deg, rgba(30,58,95,.05), rgba(37,99,235,.05));
+}
+
+.ugb-table thead th {
+  color: #1E3A5F;
+  border-bottom-color: rgba(37,99,235,.2);
+}
+
+.ugb-table tbody tr:hover {
+  background: rgba(30,58,95,.04);
+}
+
+/* Pagination active en bleu */
+.page-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+@media (max-width: 640px) {
+  .etu-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

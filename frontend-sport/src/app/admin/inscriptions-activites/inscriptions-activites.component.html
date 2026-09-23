@@ -1,0 +1,434 @@
+<!-- ══ BANNIÈRE ══ -->
+<div class="insc-banner">
+  <div>
+    <h1 class="insc-title">{{ lang.t('adm.insc.act.title') }}</h1>
+    <p class="insc-sub">{{ mergedFiltered().length }} {{ lang.t('adm.insc.act.sub_suffix') }} {{ selectedMoisAnnee() }}</p>
+  </div>
+</div>
+
+<!-- ══ ONGLETS TYPE MEMBRE ══ -->
+<div class="member-type-tabs">
+  <button class="mtype-tab" [class.mtype-active]="memberTypeTab() === 'ETUDIANT'"
+    (click)="setMemberTypeTab('ETUDIANT')">
+    <span class="mtype-icon">🎓</span>
+    <span class="mtype-label">{{ lang.t('adm.insc.act.tab_students') }}</span>
+    <span class="mtype-badge">{{ etudiantCount() }}</span>
+  </button>
+  <button class="mtype-tab" [class.mtype-active]="memberTypeTab() === 'AUTRE'"
+    (click)="setMemberTypeTab('AUTRE')">
+    <span class="mtype-icon">👥</span>
+    <span class="mtype-label">{{ lang.t('adm.insc.act.tab_others') }}</span>
+    <span class="mtype-badge">{{ autreMeembreCount() }}</span>
+  </button>
+</div>
+
+<!-- ══ KPI ══ -->
+<div class="kpi-row">
+  <div class="kpi-card kpi-blue">
+    <div class="kpi-icon">📋</div>
+    <div>
+      <div class="kpi-value">{{ totalInscriptions() }}</div>
+      <div class="kpi-label">{{ lang.t('adm.insc.act.total') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-orange">
+    <div class="kpi-icon">⏳</div>
+    <div>
+      <div class="kpi-value">{{ enAttente() }}</div>
+      <div class="kpi-label">{{ lang.t('adm.insc.act.pending') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-green">
+    <div class="kpi-icon">✅</div>
+    <div>
+      <div class="kpi-value">{{ validees() }}</div>
+      <div class="kpi-label">{{ lang.t('adm.insc.act.validated') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-red">
+    <div class="kpi-icon">❌</div>
+    <div>
+      <div class="kpi-value">{{ refusees() }}</div>
+      <div class="kpi-label">{{ lang.t('adm.insc.act.refused') }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BARRE OUTILS ══ -->
+<div class="toolbar">
+  <!-- Onglets statut inscription -->
+  <div class="tabs-bar">
+    @for (tab of tabs; track tab.key) {
+      <button class="tab-btn" [class.active]="activeTab() === tab.key" (click)="setTab(tab.key)">
+        {{ tab.label }}
+        @if (tab.key !== '') {
+          <span class="tab-count">{{ countByStatut(tab.key) }}</span>
+        }
+      </button>
+    }
+  </div>
+
+  <!-- Année + recherche -->
+  <div class="toolbar-right">
+    <!-- Sélecteur mois + année — même input type="month" que /admin/mensualites -->
+    <input
+      type="month"
+      class="form-control month-picker"
+      [value]="selectedMoisAnnee()"
+      title="Sélectionner le mois et l'année"
+      (change)="onMoisAnneeChange($any($event.target).value)">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" [placeholder]="lang.t('adm.insc.act.search_ph')"
+        [value]="searchTerm()" (input)="setSearch($any($event.target).value)">
+    </div>
+  </div>
+</div>
+
+<!-- ══ LÉGENDE MENSUALITÉS ══ -->
+<div class="legend-bar">
+  <span class="legend-item"><span class="dot dot-green"></span> {{ lang.t('adm.insc.act.legend_paid') }}</span>
+  <span class="legend-item"><span class="dot dot-red"></span> {{ lang.t('adm.insc.act.legend_unpaid') }}</span>
+  <span class="legend-item"><span class="dot dot-gray"></span> {{ lang.t('adm.insc.act.legend_future') }}</span>
+  <span class="legend-tip">{{ lang.t('adm.insc.act.legend_hint') }}</span>
+</div>
+
+<!-- ══ TABLEAU UNIQUE FUSIONNÉ ══ -->
+<div class="unified-table-wrapper">
+  <div class="table-scroll">
+    <table class="unified-table">
+      <thead>
+        <!-- Ligne 1 : Groupes -->
+        <tr class="thead-groups">
+          <th [attr.colspan]="memberTypeTab() === 'ETUDIANT' ? 3 : 2" class="th-group th-group-membre">{{ lang.t('adm.insc.act.col_member') }}</th>
+          <th colspan="4" class="th-group th-group-inscription">{{ lang.t('adm.insc.act.col_inscription') }}</th>
+          <th colspan="12" class="th-group th-group-mensualites">
+            📅 Mensualités {{ suiviAnnee() }}
+            @if (loadingSuivi()) { <span class="loading-dot">…</span> }
+          </th>
+          <th class="th-group th-group-actions">⚙️ Actions</th>
+        </tr>
+        <!-- Ligne 2 : Colonnes -->
+        <tr class="thead-cols">
+          <th class="col-etudiant">{{ lang.t('adm.insc.act.col_student') }}</th>
+          @if (memberTypeTab() === 'ETUDIANT') {
+            <th class="col-ufr">{{ lang.t('adm.insc.act.col_ufr') }}</th>
+            <th class="col-ci">{{ lang.t('adm.insc.act.col_id') }}</th>
+          } @else {
+            <th class="col-email">{{ lang.t('adm.insc.act.col_email') }}</th>
+          }
+          <th class="col-activite">{{ lang.t('adm.insc.act.col_activity') }}</th>
+          <th class="col-prix">{{ lang.t('adm.insc.act.col_price') }}</th>
+          <th class="col-date">{{ lang.t('adm.insc.act.col_date') }}</th>
+          <th class="col-statut">{{ lang.t('adm.insc.act.col_status') }}</th>
+          @for (moisN of [1,2,3,4,5,6,7,8,9,10,11,12]; track moisN) {
+            <th class="col-mois">{{ getMoisLabel(moisN) }}</th>
+          }
+          <th class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          @for (i of [1,2,3,4,5]; track i) {
+            <tr>
+              <td [attr.colspan]="memberTypeTab() === 'ETUDIANT' ? 20 : 19"><div class="skeleton" style="height:40px;border-radius:6px;"></div></td>
+            </tr>
+          }
+        } @else if (mergedPaginated().length === 0) {
+          <tr>
+            <td [attr.colspan]="memberTypeTab() === 'ETUDIANT' ? 20 : 19" class="empty-cell">
+              <span class="empty-icon">📋</span>
+              <p>{{ lang.t('adm.insc.act.empty') }}</p>
+            </td>
+          </tr>
+        } @else {
+          @for (row of mergedPaginated(); track row.inscription.id) {
+            <tr [class.row-attente]="row.inscription.statut === 'EN_ATTENTE'">
+
+              <!-- ─── Étudiant ─── -->
+              <td class="cell-membre">
+                <div class="membre-info">
+                  @if (row.inscription.etudiantPhoto) {
+                    <img [src]="apiBase + row.inscription.etudiantPhoto"
+                      class="membre-avatar" [alt]="row.inscription.etudiantNom"
+                      (error)="$any($event.target).style.display='none'">
+                  } @else {
+                    <div class="membre-initiales">{{ getInitiales(row.inscription) }}</div>
+                  }
+                  <div class="membre-text">
+                    <span class="membre-nom">{{ row.inscription.etudiantPrenom }} {{ row.inscription.etudiantNom }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- ─── UFR + N°CI/CE (Étudiants) | Email (Autres membres) ─── -->
+              @if (memberTypeTab() === 'ETUDIANT') {
+                <td class="cell-ufr">{{ row.inscription.etudiantFaculte || '—' }}</td>
+                <td class="cell-ci">{{ row.inscription.etudiantMatricule || '—' }}</td>
+              } @else {
+                <td class="cell-email">{{ row.inscription.etudiantEmail || '—' }}</td>
+              }
+
+              <!-- ─── Activité ─── -->
+              <td class="cell-activite">
+                <span class="activite-tag">🏋 {{ row.inscription.activiteNom || '—' }}</span>
+              </td>
+
+              <!-- ─── Prix ─── -->
+              <td class="cell-prix">
+                @if (row.inscription.activitePrix != null && row.inscription.activitePrix > 0) {
+                  <strong>{{ row.inscription.activitePrix | number }} F</strong>
+                } @else {
+                  <span class="text-muted">—</span>
+                }
+              </td>
+
+              <!-- ─── Date demande ─── -->
+              <td class="cell-date">
+                {{ row.inscription.createdAt ? (row.inscription.createdAt | date:'dd/MM/yy') : '—' }}
+              </td>
+
+              <!-- ─── Statut inscription ─── -->
+              <td class="cell-statut">
+                <span class="badge" [ngClass]="getStatutClass(row.inscription.statut)">
+                  {{ getStatutLabel(row.inscription.statut) }}
+                </span>
+              </td>
+
+              <!-- ─── 12 Mois mensualités ─── -->
+              @for (moisN of [1,2,3,4,5,6,7,8,9,10,11,12]; track moisN) {
+                @let mois = getMoisStatut(row, moisN);
+                <td class="cell-dot">
+                  @if (mois) {
+                    <button class="dot-btn"
+                      [class.paid]="mois.statut === 'PAYE'"
+                      [class.unpaid]="mois.statut === 'EN_ATTENTE'"
+                      [class.future]="mois.statut === 'FUTUR'"
+                      [disabled]="mois.statut === 'PAYE'"
+                      [title]="getDotTitle(mois)"
+                      (click)="openPayerFromRow(row, mois)">
+                      <span class="dot" [ngClass]="getDotClass(mois.statut)"></span>
+                    </button>
+                  } @else {
+                    <span class="dot-empty" title="Aucune échéance"></span>
+                  }
+                </td>
+              }
+
+              <!-- ─── Actions ─── -->
+              <td class="cell-actions">
+                <div class="actions-row">
+                  @if (row.inscription.statut === 'EN_ATTENTE') {
+                    <button class="btn btn-success btn-xs"
+                      (click)="valider(row.inscription)"
+                      [disabled]="updatingId() === row.inscription.id"
+                      title="Valider">
+                      @if (updatingId() === row.inscription.id) { ⏳ } @else { ✔ }
+                    </button>
+                    <button class="btn btn-danger btn-xs"
+                      (click)="refuser(row.inscription)"
+                      [disabled]="updatingId() === row.inscription.id"
+                      title="Refuser">
+                      @if (updatingId() === row.inscription.id) { ⏳ } @else { ✘ }
+                    </button>
+                  } @else if (row.inscription.statut === 'VALIDEE') {
+                    <button class="btn btn-outline btn-xs btn-warning-outline"
+                      (click)="refuser(row.inscription)"
+                      [disabled]="updatingId() === row.inscription.id"
+                      title="Révoquer">
+                      ↩
+                    </button>
+                  } @else if (row.inscription.statut === 'REFUSEE') {
+                    <button class="btn btn-outline btn-xs btn-success-outline"
+                      (click)="valider(row.inscription)"
+                      [disabled]="updatingId() === row.inscription.id"
+                      title="Valider quand même">
+                      ✔
+                    </button>
+                  }
+                  <button class="btn-icon-hist" (click)="openHistoriqueFromRow(row)" title="Historique mensualités">📋</button>
+                  <button class="btn-icon-del"  (click)="requestDelete(row.inscription)" title="Supprimer">🗑</button>
+                </div>
+              </td>
+
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if (mergedTotalPages() > 1) {
+    <div class="pagination">
+      <span class="pagination-info">
+        {{ (page()-1)*pageSize + 1 }}–{{ page()*pageSize > mergedFiltered().length ? mergedFiltered().length : page()*pageSize }}
+        {{ lang.t('adm.of') }} {{ mergedFiltered().length }}
+      </span>
+      <div class="pagination-buttons">
+        <button class="page-btn" [disabled]="page() === 1" (click)="goPage(page()-1)">‹</button>
+        @for (p of pages(); track p) {
+          <button class="page-btn" [class.active]="page() === p" (click)="goPage(p)">{{ p }}</button>
+        }
+        <button class="page-btn" [disabled]="page() === mergedTotalPages()" (click)="goPage(page()+1)">›</button>
+      </div>
+    </div>
+  }
+</div>
+
+
+<!-- ══ MODAL : PAIEMENT ══ -->
+@if (showPayerModal()) {
+  <div class="modal-overlay" (click)="closePayer()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3>{{ lang.t('adm.insc.act.modal_pay_title') }}</h3>
+          @if (selectedEtudiant()) {
+            <p class="modal-sub">
+              {{ selectedEtudiant()!.etudiantPrenom }} {{ selectedEtudiant()!.etudiantNom }}
+              · {{ getMoisLabel(selectedMois()!.mois) }} {{ selectedMois()!.annee }}
+            </p>
+          }
+        </div>
+        <button class="btn-close" (click)="closePayer()">✕</button>
+      </div>
+      <form [formGroup]="formPaiement" (ngSubmit)="submitPaiement()">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.insc.act.modal_amount') }}</label>
+              <input class="form-control" type="number" min="0" formControlName="montant">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.insc.act.modal_mode') }}</label>
+              <select class="form-control" formControlName="modePaiement">
+                <option value="ESPECES">{{ lang.t('adm.insc.act.mode_cash') }}</option>
+                <option value="WAVE">{{ lang.t('adm.insc.act.mode_wave') }}</option>
+                <option value="ORANGE_MONEY">{{ lang.t('adm.insc.act.mode_orange') }}</option>
+                <option value="CHEQUE">{{ lang.t('adm.insc.act.mode_check') }}</option>
+                <option value="VIREMENT">{{ lang.t('adm.insc.act.mode_transfer') }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.insc.act.modal_ref') }}</label>
+              <input class="form-control" formControlName="reference" [placeholder]="lang.t('adm.insc.act.optional')">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.insc.act.modal_comment') }}</label>
+              <input class="form-control" formControlName="commentaire" [placeholder]="lang.t('adm.insc.act.optional')">
+            </div>
+          </div>
+          @if (selectedMois()) {
+            <div class="paiement-recap">
+              <div class="recap-row">
+                <span>{{ lang.t('adm.insc.act.recap_member') }}</span>
+                <strong>{{ selectedEtudiant()!.etudiantPrenom }} {{ selectedEtudiant()!.etudiantNom }}</strong>
+              </div>
+              <div class="recap-row">
+                <span>{{ lang.t('adm.insc.act.recap_month') }}</span>
+                <strong>{{ getMoisLabel(selectedMois()!.mois) }} {{ selectedMois()!.annee }}</strong>
+              </div>
+              <div class="recap-row">
+                <span>{{ lang.t('adm.insc.act.recap_date') }}</span>
+                <strong>{{ today | date:'dd/MM/yyyy HH:mm' }}</strong>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="closePayer()">{{ lang.t('adm.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="formPaiement.invalid || paying()">
+            {{ paying() ? lang.t('adm.insc.act.paying') : lang.t('adm.insc.act.confirm_pay') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+
+<!-- ══ MODAL : HISTORIQUE ══ -->
+@if (showHistorique()) {
+  <div class="modal-overlay" (click)="closeHistorique()">
+    <div class="modal modal-xl" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3>{{ lang.t('adm.insc.act.modal_hist_title') }}</h3>
+          @if (historiqueEtudiant()) {
+            <p class="modal-sub">{{ historiqueEtudiant()!.etudiantPrenom }} {{ historiqueEtudiant()!.etudiantNom }}</p>
+          }
+        </div>
+        <button class="btn-close" (click)="closeHistorique()">✕</button>
+      </div>
+      <div class="modal-body">
+        @if (loadingHistorique()) {
+          <div class="loading-state"><div class="spinner"></div></div>
+        } @else if (historique().length === 0) {
+          <div style="text-align:center;padding:24px;color:var(--gray-500);">
+            <p>{{ lang.t('adm.insc.act.no_hist') }}</p>
+          </div>
+        } @else {
+          <div style="overflow-x:auto;">
+            <table class="ugb-table">
+              <thead>
+                <tr>
+                  <th>{{ lang.t('adm.insc.act.hist_month') }}</th><th>{{ lang.t('adm.insc.act.hist_status') }}</th><th>{{ lang.t('adm.insc.act.hist_amount') }}</th>
+                  <th>{{ lang.t('adm.insc.act.hist_mode') }}</th><th>{{ lang.t('adm.insc.act.hist_date') }}</th><th>{{ lang.t('adm.insc.act.hist_ref') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of historique(); track p.id) {
+                  <tr>
+                    <td><strong>{{ p.moisConcerne }}</strong></td>
+                    <td>
+                      <span class="badge" [ngClass]="p.statut === 'PAYE' ? 'badge-success' : 'badge-warning'">
+                        {{ p.statut === 'PAYE' ? lang.t('adm.insc.act.stat_paid') : lang.t('adm.insc.act.stat_pending') }}
+                      </span>
+                    </td>
+                    <td>{{ p.montant | number:'1.0-0' }} FCFA</td>
+                    <td>{{ p.modePaiement ?? '—' }}</td>
+                    <td>{{ p.datePaiement ? (p.datePaiement | date:'dd/MM/yyyy HH:mm') : '—' }}</td>
+                    <td>{{ p.reference ?? '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="closeHistorique()">{{ lang.t('adm.close') }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- ══ MODAL : SUPPRESSION ══ -->
+@if (deleteTarget()) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal modal-sm" (click)="$event.stopPropagation()">
+      <div class="modal-header" style="background:var(--danger);border-radius:12px 12px 0 0;">
+        <h3 style="color:#fff;margin:0;">{{ lang.t('adm.insc.act.delete_title') }}</h3>
+        <button class="btn-close" (click)="cancelDelete()" style="color:#fff;">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:28px 24px;">
+        <p style="margin-bottom:8px;font-weight:600;">{{ lang.t('adm.insc.act.delete_sub') }}</p>
+        <p style="color:var(--primary);font-size:1.05rem;font-weight:700;margin-bottom:4px;">
+          {{ deleteTarget()!.etudiantPrenom }} {{ deleteTarget()!.etudiantNom }}
+        </p>
+        <p style="color:var(--gray-600);font-size:0.9rem;">
+          {{ lang.t('adm.insc.act.delete_activity') }} <strong>{{ deleteTarget()!.activiteNom }}</strong>
+        </p>
+        <p style="margin-top:16px;font-size:0.85rem;color:var(--gray-500);">{{ lang.t('adm.irreversible') }}</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="cancelDelete()">{{ lang.t('adm.cancel') }}</button>
+        <button class="btn btn-danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? lang.t('adm.insc.act.deleting') : lang.t('adm.insc.act.confirm_delete') }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

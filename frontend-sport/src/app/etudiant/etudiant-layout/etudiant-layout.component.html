@@ -1,0 +1,142 @@
+<div class="etudiant-layout">
+  @if (sidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+  }
+
+  <aside class="etudiant-sidebar" [ngClass]="{ 'open': sidebarOpen() }">
+    <a routerLink="/home" class="sidebar-logo" style="cursor:pointer;text-decoration:none;">
+      <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
+      <div class="sidebar-logo-text">
+        <h4>Salle de Sport DASC</h4>
+      </div>
+    </a>
+
+    <div class="sidebar-user">
+      <div class="avatar" style="background:rgba(16,185,129,0.3);color:#34D399;flex-shrink:0;">
+        {{ getInitials() }}
+      </div>
+      <div class="sidebar-user-info">
+        <p>{{ getFullName() }}</p>
+        <span>{{ lang.t('etudiant.student') }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/espace-etudiant/profil" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">👤</span>
+        <span>{{ lang.t('etudiant.profil') }}</span>
+      </a>
+      <a routerLink="/espace-etudiant/reservations" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📅</span>
+        <span>{{ lang.t('etudiant.reservations') }}</span>
+      </a>
+      <a routerLink="/espace-etudiant/activites" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🏋</span>
+        <span>{{ lang.t('etudiant.activities') }}</span>
+      </a>
+      <a routerLink="/espace-etudiant/paiements" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">💳</span>
+        <span>{{ lang.t('etudiant.paiements') }}</span>
+      </a>
+      <a routerLink="/espace-etudiant/annonces" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📢</span>
+        <span>{{ lang.t('etudiant.annonces') }}</span>
+      </a>
+      <a routerLink="/espace-etudiant/messages" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">💬</span>
+        <span>{{ lang.t('etudiant.messages') }}</span>
+        @if (reponsesRecues().length > 0) {
+          <span class="sidebar-nav-badge">{{ reponsesRecues().length }}</span>
+        }
+      </a>
+      <a routerLink="/espace-etudiant/historique" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">📜</span>
+        <span>{{ lang.t('etudiant.historique') }}</span>
+      </a>
+      <a routerLink="/espace-etudiant/carte-membre" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🎫</span>
+        <span>{{ lang.t('etudiant.carte') }}</span>
+      </a>
+      <div class="sidebar-divider"></div>
+      <a routerLink="/home" class="sidebar-nav-item" (click)="closeSidebar()">
+        <span class="nav-icon">🏠</span>
+        <span>{{ lang.t('etudiant.back') }}</span>
+      </a>
+      <button class="sidebar-nav-item logout-btn" (click)="logout()">
+        <span class="nav-icon">🚪</span>
+        <span>{{ lang.t('etudiant.logout') }}</span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="etudiant-main">
+    <header class="etudiant-topbar">
+      <button class="hamburger-btn" (click)="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">{{ lang.t('etudiant.title') }}</div>
+      <div class="topbar-right">
+
+        <!-- Cloche notifications (messages + culture) -->
+        <div class="notif-wrapper">
+          <button class="notif-btn" (click)="toggleNotif()">
+            🔔
+            @if (notifCount() > 0) {
+              <span class="notif-badge">{{ notifCount() > 9 ? '9+' : notifCount() }}</span>
+            }
+          </button>
+
+          @if (notifOpen()) {
+            <div class="notif-dropdown">
+              <div class="notif-header">
+                <span>{{ lang.t('notif.title') }}</span>
+                <span class="notif-count-label">{{ notifCount() }} {{ lang.t('notif.new_count') }}</span>
+              </div>
+              <div class="notif-list">
+                @if (notifCount() === 0) {
+                  <div class="notif-empty">{{ lang.t('notif.empty') }}</div>
+                }
+
+                <!-- ── Nouveaux événements culturels ── -->
+                @for (ev of cultureNotif.nouveauxEvenements(); track ev.id) {
+                  <button class="notif-item notif-item--culture" (click)="onCultureNotifClick()">
+                    <span class="notif-icon">🎭</span>
+                    <div class="notif-content">
+                      <p class="notif-message">
+                        {{ lang.t('notif.new_culture') }} <strong>{{ ev.titre }}</strong>
+                      </p>
+                      @if (ev.date) {
+                        <span class="notif-date">📅 {{ ev.date | date:'dd/MM/yyyy' }}</span>
+                      }
+                      @if (ev.lieu) {
+                        <span class="notif-meta">📍 {{ ev.lieu }}</span>
+                      }
+                      <span class="notif-cta">{{ lang.t('notif.see_event') }}</span>
+                    </div>
+                  </button>
+                }
+
+                <!-- ── Réponses aux messages (canal existant) ── -->
+                @for (m of reponsesRecues(); track m.id) {
+                  <a class="notif-item" routerLink="/espace-etudiant/messages" (click)="notifOpen.set(false)">
+                    <span class="notif-icon">💬</span>
+                    <div class="notif-content">
+                      <p class="notif-message">{{ lang.t('notif.reply_prefix') }} <strong>{{ m.sujet }}</strong></p>
+                      <span class="notif-date">{{ m.dateReponse | date:'dd/MM/yyyy HH:mm' }}</span>
+                    </div>
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="topbar-avatar">{{ getInitials() }}</div>
+        <span class="topbar-name">{{ getFullName() }}</span>
+      </div>
+    </header>
+    <main class="etudiant-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

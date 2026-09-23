@@ -1,0 +1,178 @@
+<app-navbar></app-navbar>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-label">{{ lang.t('pub.activites.hero_label') }}</div>
+    <h1 class="page-hero-title">{{ lang.t('pub.activites.hero_title') }}</h1>
+    <p class="page-hero-subtitle">{{ lang.t('pub.activites.hero_sub') }}</p>
+  </div>
+</section>
+
+<section class="filters-section">
+  <div class="container">
+    <div class="filters-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" [placeholder]="lang.t('pub.activites.search_ph')"
+          [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
+      </div>
+      <select class="filter-select" [value]="filterNiveau()" (change)="filterNiveau.set($any($event.target).value)">
+        <option value="">{{ lang.t('pub.activites.all_levels') }}</option>
+        @for (n of niveaux; track n) {
+          <option [value]="n">{{ getNiveauLabel(n) }}</option>
+        }
+      </select>
+      @if (filterNiveau() || searchTerm()) {
+        <button class="btn btn-outline btn-sm" (click)="searchTerm.set(''); filterNiveau.set('')">
+          {{ lang.t('pub.activites.reset') }}
+        </button>
+      }
+      <span class="results-count">{{ filtered().length }} {{ lang.t('pub.activites.results') }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="activites-main">
+  <div class="container">
+    @if (loading()) {
+      <div class="activites-grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="activite-card skeleton-card">
+            <div class="skeleton" style="height:160px; border-radius:12px 12px 0 0;"></div>
+            <div style="padding:20px;">
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text" style="width:50%;"></div>
+              <div class="skeleton skeleton-btn" style="margin-top:16px;"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (filtered().length === 0) {
+      <div class="empty-state">
+        <span class="empty-state-icon">🏋</span>
+        <h3>{{ lang.t('pub.activites.none_found') }}</h3>
+        <p>{{ lang.t('pub.activites.change_filters') }}</p>
+        <button class="btn btn-primary" (click)="searchTerm.set(''); filterNiveau.set('')">
+          {{ lang.t('pub.activites.see_all_btn') }}
+        </button>
+      </div>
+    } @else {
+      <div class="activites-grid">
+        @for (activite of filtered(); track activite.id) {
+          <div class="activite-card" (click)="openInNewTab(activite)" style="cursor:pointer;">
+            <div class="activite-card-header"
+                 [style.background]="activityImgFailed().has(activite.id!) ? getActivityData(activite.nom).gradient : ''">
+              @if (!activityImgFailed().has(activite.id!)) {
+                <img class="act-img" [src]="getActivityData(activite.nom).imgUrl" [alt]="activite.nom" (error)="onImgError(activite.id)">
+                <div class="act-scrim"></div>
+              } @else {
+                <span class="activite-icon">{{ getActivityData(activite.nom).emoji }}</span>
+              }
+              <span class="act-badge badge" [ngClass]="getNiveauClass(activite.niveau)">{{ getNiveauLabel(activite.niveau) }}</span>
+            </div>
+            <div class="activite-card-body">
+              <h3 class="activite-name">{{ activite.nom }}</h3>
+              @if (activite.coach) {
+                <div class="activite-coach">
+                  <span class="coach-avatar-sm">{{ (activite.coach.prenom?.charAt(0) || '') + (activite.coach.nom?.charAt(0) || '') }}</span>
+                  <span>{{ activite.coach.prenom }} {{ activite.coach.nom }}</span>
+                </div>
+              }
+              @if (activite.description) {
+                <p class="activite-desc">{{ activite.description | slice:0:80 }}{{ (activite.description?.length || 0) > 80 ? '...' : '' }}</p>
+              }
+              <div class="activite-badges">
+                <span class="badge" [ngClass]="getNiveauClass(activite.niveau)">{{ getNiveauLabel(activite.niveau) }}</span>
+              </div>
+              @if (activite.prix) {
+                <div class="activite-prix">{{ activite.prix | number }} FCFA</div>
+              }
+              <div class="card-actions" (click)="$event.stopPropagation()">
+                <button class="btn btn-outline btn-sm" (click)="openDetail(activite)">
+                  {{ lang.t('pub.activites.see_details') }}
+                </button>
+                <button class="btn btn-sm"
+                        [class.btn-secondary]="!inscritActiviteIds().has(activite.id!)"
+                        [class.btn-inscrit]="inscritActiviteIds().has(activite.id!)"
+                        (click)="inscrire(activite)"
+                        [disabled]="inscriptionEnCours() === activite.id || inscritActiviteIds().has(activite.id!)">
+                  @if (inscriptionEnCours() === activite.id) {
+                    {{ lang.t('pub.activites.en_cours') }}
+                  } @else if (inscritActiviteIds().has(activite.id!)) {
+                    {{ lang.t('pub.activites.inscrit') }}
+                  } @else {
+                    {{ lang.t('pub.activites.inscrire') }}
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+@if (selectedActivite()) {
+  <div class="modal-overlay" (click)="closeDetail()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header" [style.background]="getActivityGradient(selectedActivite()!.nom)" style="border-radius:12px 12px 0 0;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:2rem;">{{ getActivityIcon(selectedActivite()!.nom) }}</span>
+          <h3 style="color:#fff;margin:0;">{{ selectedActivite()!.nom }}</h3>
+        </div>
+        <button class="btn-close" (click)="closeDetail()" style="color:#fff;opacity:0.8;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          @if (selectedActivite()!.description) {
+            <div class="detail-full">
+              <p class="detail-desc">{{ selectedActivite()!.description }}</p>
+            </div>
+          }
+          <div class="detail-item">
+            <span class="detail-label">{{ lang.t('pub.activites.modal_salle') }}</span>
+            <span class="detail-value">{{ selectedActivite()!.salle || '—' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ lang.t('pub.activites.modal_horaire') }}</span>
+            <span class="detail-value">{{ displayHoraire() || '—' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ lang.t('pub.activites.modal_niveau') }}</span>
+            <span class="badge" [ngClass]="getNiveauClass(selectedActivite()!.niveau)">{{ getNiveauLabel(selectedActivite()!.niveau) }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">{{ lang.t('pub.activites.modal_tarif') }}</span>
+            <span class="detail-value detail-prix">
+              @if (selectedActivite()!.prix != null && selectedActivite()!.prix! > 0) {
+                {{ selectedActivite()!.prix | number }} FCFA
+              } @else {
+                —
+              }
+            </span>
+          </div>
+          @if (selectedActivite()!.coachNom) {
+            <div class="detail-full detail-coach">
+              <span class="detail-label">{{ lang.t('pub.activites.modal_coach') }}</span>
+              <span class="detail-value">{{ selectedActivite()!.coachNom }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="closeDetail()">{{ lang.t('pub.activites.close') }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>{{ lang.t('footer.rights') }}</p>
+    </div>
+  </div>
+</footer>

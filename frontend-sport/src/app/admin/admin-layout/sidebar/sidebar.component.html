@@ -1,0 +1,63 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h2>Salle de Sport</h2>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul>
+      <li>
+        <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          📊 {{ lang.t('admin.nav.dashboard') }}
+        </a>
+      </li>
+      <li class="nav-section-label">{{ lang.t('admin.nav.section.people') }}</li>
+      <li>
+        <a routerLink="/admin/etudiants" routerLinkActive="active">
+          👥 {{ lang.t('admin.nav.students') }}
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/utilisateurs" routerLinkActive="active">
+          🔑 {{ lang.t('admin.nav.users') }}
+        </a>
+      </li>
+      <li class="nav-section-label">{{ lang.t('admin.nav.section.content') }}</li>
+      <li>
+        <a routerLink="/admin/activites" routerLinkActive="active">
+          🏃 {{ lang.t('admin.nav.activities') }}
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/coachs" routerLinkActive="active">
+          🎽 {{ lang.t('admin.nav.coaches') }}
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/annonces" routerLinkActive="active">
+          📢 {{ lang.t('admin.nav.announcements') }}
+        </a>
+      </li>
+      <li class="nav-section-label">{{ lang.t('admin.nav.section.monitoring') }}</li>
+      <li>
+        <a routerLink="/admin/reservations" routerLinkActive="active">
+          📅 {{ lang.t('admin.nav.reservations') }}
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/paiements" routerLinkActive="active">
+          💰 {{ lang.t('admin.nav.payments') }}
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/messages" routerLinkActive="active">
+          ✉️ {{ lang.t('admin.nav.messages') }}
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/historique" routerLinkActive="active">
+          📋 {{ lang.t('admin.nav.history') }}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>

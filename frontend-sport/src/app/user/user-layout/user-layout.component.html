@@ -1,0 +1,18 @@
+<div class="user-layout">
+  <header class="user-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/ugb-logo.png" alt="UGB Logo" class="ugb-logo" onerror="this.style.display='none'">
+        <h1>Salle de Sport DASC</h1>
+      </div>
+      <nav class="user-nav">
+        <a routerLink="/user" routerLinkActive="active">Accueil</a>
+        <a routerLink="/user/activites" routerLinkActive="active">Activités</a>
+        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="user-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

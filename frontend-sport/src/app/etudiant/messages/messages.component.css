@@ -1,0 +1,128 @@
+.notif-banner {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 10px;
+  padding: 14px 20px;
+  color: #065f46;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.msg-form-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.msg-form-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 20px;
+}
+
+.msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg-card {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.msg-card.has-reponse {
+  border-left: 4px solid #22C55E;
+}
+
+.msg-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.msg-sujet {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--gray-800);
+}
+
+.msg-date {
+  font-size: 0.78rem;
+  color: var(--gray-400);
+}
+
+.msg-bubble {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.msg-bubble:last-child {
+  margin-bottom: 0;
+}
+
+.msg-bubble-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.msg-bubble p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.msg-bubble-etudiant {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.msg-bubble-etudiant .msg-bubble-label {
+  color: #2563eb;
+}
+
+.msg-bubble-etudiant p {
+  color: #1e40af;
+}
+
+.msg-bubble-admin {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.msg-bubble-admin .msg-bubble-label {
+  color: #16a34a;
+}
+
+.msg-bubble-admin p {
+  color: #14532d;
+}
+
+.spinner-sm {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

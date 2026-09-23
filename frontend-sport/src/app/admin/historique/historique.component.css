@@ -1,0 +1,46 @@
+/* ═══ HISTORIQUE ═══ */
+
+.hist-banner {
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(30,58,95,.3);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hist-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hist-sub { font-size: .9rem; color: rgba(255, 255, 255, .75); margin: 0; }
+
+.hist-refresh-btn {
+  background: rgba(255, 255, 255, .15);
+  border: 1.5px solid rgba(255, 255, 255, .3);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.hist-refresh-btn:hover { background: rgba(255, 255, 255, .25); }
+
+/* Accent sur le tableau */
+.ugb-table-wrapper { border-top: 3px solid #2563EB; }
+
+.ugb-table thead th { color: #1E3A5F; }
+
+.details-text { font-size: .8rem; color: var(--gray-600); }

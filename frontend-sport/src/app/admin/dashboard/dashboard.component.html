@@ -1,0 +1,159 @@
+<div class="dashboard">
+
+  <!-- Bannière de bienvenue -->
+  <div class="welcome-banner">
+    <div class="welcome-text">
+      <h1>{{ lang.t('adm.dash.title') }}</h1>
+      <p>{{ lang.t('adm.dash.welcome') }} · {{ today | date:'EEEE d MMMM yyyy' }}</p>
+    </div>
+    <button class="refresh-btn" (click)="loadAll()" [title]="lang.t('adm.dash.refresh')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+      {{ lang.t('adm.dash.refresh') }}
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+  }
+
+  <!-- Cartes KPI -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="icon-wrapper color-blue">
+        <span>👥</span>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats()?.totalEtudiants ?? '–' }}</span>
+        <span class="stat-label">{{ lang.t('adm.dash.active_members') }}</span>
+      </div>
+      <a routerLink="/admin/etudiants" class="card-link">{{ lang.t('adm.dash.see') }}</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon-wrapper color-orange">
+        <span>📅</span>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats()?.reservationsEnAttente ?? '–' }}</span>
+        <span class="stat-label">{{ lang.t('adm.dash.pending_res') }}</span>
+      </div>
+      <a routerLink="/admin/reservations" class="card-link">{{ lang.t('adm.dash.see') }}</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon-wrapper color-green">
+        <span>💬</span>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats()?.messagesNonLus ?? '–' }}</span>
+        <span class="stat-label">{{ lang.t('adm.dash.unread_msg') }}</span>
+      </div>
+      <a routerLink="/admin/messages" class="card-link">{{ lang.t('adm.dash.see') }}</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon-wrapper color-purple">
+        <span>📢</span>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats()?.totalAnnonces ?? '–' }}</span>
+        <span class="stat-label">{{ lang.t('adm.dash.pub_ann') }}</span>
+      </div>
+      <a routerLink="/admin/annonces" class="card-link">{{ lang.t('adm.dash.see') }}</a>
+    </div>
+
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="main-grid">
+
+    <!-- Activité récente -->
+    <section class="card activity-section">
+      <h2 class="section-title">{{ lang.t('adm.dash.recent') }}</h2>
+
+      @if (activiteRecente().length === 0) {
+        <p class="empty-state">{{ lang.t('adm.dash.no_activity') }}</p>
+      } @else {
+        <ul class="activity-list">
+          @for (item of activiteRecente(); track $index) {
+            <li class="activity-item">
+              <span class="activity-icon {{ item.color }}">{{ item.icon }}</span>
+              <span class="activity-text">{{ item.text }}</span>
+              @if (item.date) {
+                <span class="activity-date">{{ item.date | date:'dd/MM' }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- Actions rapides -->
+    <section class="card actions-section">
+      <h2 class="section-title">{{ lang.t('adm.dash.quick') }}</h2>
+      <div class="actions-grid">
+        <a routerLink="/admin/etudiants/nouveau" class="action-btn blue">
+          <span class="action-icon">➕</span>
+          <span>{{ lang.t('adm.dash.add_member') }}</span>
+        </a>
+        <a routerLink="/admin/reservations" class="action-btn orange">
+          <span class="action-icon">📋</span>
+          <span>{{ lang.t('adm.dash.manage_res') }}</span>
+        </a>
+        <a routerLink="/admin/messages" class="action-btn green">
+          <span class="action-icon">✉️</span>
+          <span>{{ lang.t('adm.dash.view_msg') }}</span>
+        </a>
+        <a routerLink="/admin/annonces/nouvelle" class="action-btn purple">
+          <span class="action-icon">📣</span>
+          <span>{{ lang.t('adm.dash.pub_ann_btn') }}</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Réservations en attente -->
+  @if (reservationsEnAttente().length > 0) {
+    <section class="card reservations-section">
+      <h2 class="section-title">{{ lang.t('adm.dash.pending_section') }}</h2>
+      <div class="table-wrapper">
+        <table class="reservations-table">
+          <thead>
+            <tr>
+              <th>{{ lang.t('adm.col.student') }}</th>
+              <th>{{ lang.t('adm.col.activity') }}</th>
+              <th>{{ lang.t('adm.col.date') }}</th>
+              <th>{{ lang.t('adm.col.actions') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of reservationsEnAttente(); track r.id) {
+              <tr>
+                <td>
+                  <div class="avatar-cell">
+                    <div class="avatar">
+                      {{ getInitiales(r.etudiant?.prenom, r.etudiant?.nom) }}
+                    </div>
+                    <span>{{ r.etudiant?.prenom }} {{ r.etudiant?.nom }}</span>
+                  </div>
+                </td>
+                <td>{{ r.activite?.nom ?? '–' }}</td>
+                <td>{{ r.dateReservation | date:'dd/MM/yyyy' }}</td>
+                <td class="actions-cell">
+                  <button class="btn-accept" (click)="validerReservation(r.id!)">{{ lang.t('adm.dash.accept') }}</button>
+                  <button class="btn-refuse" (click)="refuserReservation(r.id!)">{{ lang.t('adm.dash.refuse') }}</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+</div>

@@ -1,0 +1,11 @@
+.datetime-row {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-count {
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}

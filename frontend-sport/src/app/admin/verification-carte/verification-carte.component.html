@@ -1,0 +1,280 @@
+<div class="verif-page">
+
+  <!-- Canvas caché pour le traitement jsQR (toujours dans le DOM) -->
+  <canvas #canvasEl style="display:none" aria-hidden="true"></canvas>
+
+  <!-- ─── EN-TÊTE ─────────────────────────────────────────────── -->
+  <div class="verif-header">
+    <div>
+      <h1 class="verif-title">{{ lang.t('verif.title') }}</h1>
+      <p class="verif-sub">{{ lang.t('verif.sub') }}</p>
+    </div>
+    <button class="btn-historique" (click)="toggleHistorique()">
+      📋 {{ showHistorique() ? lang.t('verif.btn_hist_hide') : lang.t('verif.btn_hist_show') }}
+    </button>
+  </div>
+
+  <!-- ─── CAMÉRA (toujours dans le DOM — requis pour @ViewChild static) ── -->
+  <div class="camera-wrapper" [class.camera-active]="state() === 'scanning'">
+    <div class="camera-frame-box">
+      <video #videoEl class="camera-feed" autoplay muted playsinline></video>
+      <!-- Cadre de scan animé -->
+      <div class="scan-overlay">
+        <div class="scan-frame">
+          <span class="corner c-tl"></span>
+          <span class="corner c-tr"></span>
+          <span class="corner c-bl"></span>
+          <span class="corner c-br"></span>
+          <div class="scan-beam"></div>
+        </div>
+      </div>
+    </div>
+    <p class="camera-hint">{{ lang.t('verif.camera_hint') }}</p>
+    <button class="btn-cancel-scan" (click)="annulerScan()">{{ lang.t('verif.close_scanner') }}</button>
+  </div>
+
+  <!-- ─── CONTENU PRINCIPAL ───────────────────────────────────────── -->
+  <div class="verif-content">
+
+    <!-- ══ ÉTAT : IDLE ══ -->
+    @if (state() === 'idle') {
+      <div class="idle-zone">
+
+        <!-- Bouton scanner -->
+        @if (scannerSupporte) {
+          <button class="btn-scan-main" (click)="demarrerScan()">
+            <span class="scan-btn-icon">📷</span>
+            <div class="scan-btn-text">
+              <span class="scan-btn-label">{{ lang.t('verif.btn_scan') }}</span>
+              <span class="scan-btn-sub">{{ lang.t('verif.btn_scan_sub') }}</span>
+            </div>
+          </button>
+        } @else {
+          <div class="alert-unsupported">
+            <strong>{{ lang.t('verif.no_camera') }}</strong><br>
+            {{ lang.t('verif.no_camera_msg') }}
+          </div>
+        }
+
+        <!-- Séparateur -->
+        <div class="or-sep"><span>{{ lang.t('verif.manual_sep') }}</span></div>
+
+        <!-- Saisie manuelle -->
+        <div class="manual-form">
+          <div class="manual-input-wrap">
+            <span class="manual-icon">🔍</span>
+            <input
+              class="manual-input"
+              type="text"
+              [(ngModel)]="manualInputVal"
+              [placeholder]="lang.t('verif.manual_ph')"
+              (keyup.enter)="verifierManuellement()"
+              autocomplete="off"
+            >
+          </div>
+          <button
+            class="btn-verify"
+            (click)="verifierManuellement()"
+            [disabled]="!manualInputVal.trim()">
+            {{ lang.t('verif.btn_verify') }}
+          </button>
+        </div>
+
+        @if (erreurMsg) {
+          <div class="alert-camera-error">⚠️ {{ erreurMsg }}</div>
+        }
+      </div>
+    }
+
+    <!-- ══ ÉTAT : LOADING ══ -->
+    @if (state() === 'loading') {
+      <div class="loading-zone">
+        <div class="spinner"></div>
+        <p>{{ lang.t('verif.checking') }}</p>
+        <p class="loading-sub">{{ lang.t('verif.checking_sub') }}</p>
+      </div>
+    }
+
+    <!-- ══ ÉTAT : RESULT ══ -->
+    @if (state() === 'result') {
+      @let r = resultat();
+      @let c = r?.carte;
+      <div class="result-zone">
+
+        <!-- Bannière de verdict -->
+        <div class="result-banner" [ngClass]="bannerClass">
+          <span class="banner-icon">{{ resultatIcone }}</span>
+          <div class="banner-text">
+            <div class="banner-titre">{{ resultatTitre }}</div>
+
+            @if (resultatType === 'valid') {
+              <div class="banner-sub">{{ lang.t('verif.banner_valid_sub') }}</div>
+            }
+            @if (resultatType === 'inactive') {
+              <div class="banner-sub">{{ lang.t('verif.banner_inactive_sub') }}</div>
+            }
+            @if (resultatType === 'network') {
+              <div class="banner-sub">{{ lang.t('verif.banner_network_sub') }}</div>
+            }
+            @if (r?.motifRefus && resultatType !== 'network') {
+              <div class="banner-motif">{{ lang.t('verif.motif_prefix') }} {{ r?.motifRefus }}</div>
+            }
+          </div>
+        </div>
+
+        <!-- Fiche du membre identifié -->
+        @if (c) {
+          <div class="member-fiche">
+
+            <!-- Zone photo -->
+            <div class="fiche-photo">
+              @if (photoSrc) {
+                <img
+                  [src]="photoSrc"
+                  class="photo-img"
+                  alt="Photo membre"
+                  (error)="$any($event.target).style.display='none'"
+                >
+              }
+              <div class="photo-initiales"
+                   [ngClass]="'initiales-' + resultatType"
+                   [style.display]="photoSrc ? 'none' : 'flex'">
+                {{ initiales }}
+              </div>
+            </div>
+
+            <!-- Informations -->
+            <div class="fiche-infos">
+              <h2 class="fiche-nom">{{ c.prenom }} {{ c.nom }}</h2>
+
+              <p class="fiche-numero">{{ c.numeroMembre }}</p>
+
+              @if (c.typePratiquant) {
+                <p class="fiche-type">{{ c.typePratiquant }}</p>
+              }
+
+              <!-- Badges statut/validité -->
+              <div class="fiche-badges">
+                <span class="badge" [ngClass]="getStatutClass(c.statut)">
+                  {{ c.statut || '—' }}
+                </span>
+                <span class="badge" [ngClass]="getValiditeClass(c.validite)">
+                  Carte {{ c.validite || '—' }}
+                </span>
+              </div>
+
+              <!-- Mensualité -->
+              @if (c.derniereMensualite) {
+                <div class="fiche-mensualite">
+                  <span class="label-field">{{ lang.t('verif.field_mensualite') }}</span>
+                  <span class="badge" [ngClass]="getMensualiteClass(c.derniereMensualiteStatut)">
+                    {{ c.derniereMensualite }} — {{ c.derniereMensualiteStatut }}
+                  </span>
+                </div>
+              }
+
+              <!-- Activité -->
+              @if (c.activitePrincipale) {
+                <div class="fiche-detail">
+                  <span class="label-field">{{ lang.t('verif.field_activite') }}</span>
+                  <span>{{ c.activitePrincipale }}</span>
+                </div>
+              }
+
+              <!-- UFR / Niveau -->
+              @if (c.faculte) {
+                <div class="fiche-detail">
+                  <span class="label-field">{{ lang.t('verif.field_ufr') }}</span>
+                  <span>{{ c.faculte }}{{ c.niveau ? ' — ' + c.niveau : '' }}</span>
+                </div>
+              }
+
+              <!-- Email -->
+              @if (c.email) {
+                <div class="fiche-detail">
+                  <span class="label-field">{{ lang.t('verif.field_email') }}</span>
+                  <span class="fiche-email">{{ c.email }}</span>
+                </div>
+              }
+
+              <!-- Date inscription -->
+              @if (c.dateInscription) {
+                <div class="fiche-detail">
+                  <span class="label-field">{{ lang.t('verif.field_inscrit') }}</span>
+                  <span>{{ c.dateInscription | date:'dd/MM/yyyy' }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        } @else if (!networkError()) {
+          <!-- QR inconnu -->
+          <div class="no-member-box">
+            <p>{{ lang.t('verif.no_member') }}</p>
+            <p class="no-member-sub">{{ lang.t('verif.no_member_sub') }}</p>
+          </div>
+        }
+
+        <!-- Actions après résultat -->
+        <div class="result-actions">
+          <button class="btn-scanner-autre" (click)="scannerAutreCarte()">
+            {{ lang.t('verif.btn_scan_another') }}
+          </button>
+          <button class="btn-retour" (click)="recommencer()">
+            {{ lang.t('verif.btn_back') }}
+          </button>
+        </div>
+
+      </div>
+    }
+
+  </div><!-- /verif-content -->
+
+  <!-- ─── HISTORIQUE ────────────────────────────────────────────────── -->
+  @if (showHistorique()) {
+    <div class="historique-section">
+      <div class="historique-header">
+        <h2>{{ lang.t('verif.hist_title') }}</h2>
+        <button class="btn-refresh" (click)="rafraichirHistorique()" title="Rafraîchir">↻</button>
+      </div>
+
+      @if (loadingHistorique()) {
+        <p class="hist-loading">{{ lang.t('verif.hist_loading') }}</p>
+      } @else if (historique().length === 0) {
+        <p class="hist-empty">{{ lang.t('verif.hist_empty') }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="hist-table">
+            <thead>
+              <tr>
+                <th>{{ lang.t('verif.hist_col_date') }}</th>
+                <th>{{ lang.t('verif.hist_col_member') }}</th>
+                <th>{{ lang.t('verif.hist_col_type') }}</th>
+                <th>{{ lang.t('verif.hist_col_result') }}</th>
+                <th>{{ lang.t('verif.hist_col_motif') }}</th>
+                <th>{{ lang.t('verif.hist_col_agent') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (h of historique(); track h.id) {
+                <tr [ngClass]="h.accesAutorise ? 'row-ok' : 'row-ko'">
+                  <td class="td-date">{{ h.dateControle | date:'dd/MM/yyyy HH:mm' }}</td>
+                  <td><strong>{{ h.membrePrenom }} {{ h.membreNom }}</strong></td>
+                  <td>{{ h.membreType || '—' }}</td>
+                  <td>
+                    <span class="badge"
+                          [ngClass]="h.accesAutorise ? 'badge-success' : 'badge-danger'">
+                      {{ h.accesAutorise ? lang.t('verif.autorised') : lang.t('verif.refused') }}
+                    </span>
+                  </td>
+                  <td class="td-motif">{{ h.motifRefus || '—' }}</td>
+                  <td class="td-agent">{{ h.agentEmail || '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  }
+
+</div>

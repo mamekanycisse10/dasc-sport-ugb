@@ -1,0 +1,71 @@
+.user-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.user-header {
+  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  color: white;
+  padding: 16px 0;
+  box-shadow: 0 2px 8px rgba(30,58,95,.25);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ugb-logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.user-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.user-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.user-nav a {
+  color: rgba(255,255,255,.85);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: .9rem;
+  transition: background .2s, color .2s;
+}
+
+.user-nav a:hover {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+
+.user-nav a.active {
+  background: rgba(34,197,94,.2);
+  color: #fff;
+  font-weight: 600;
+  border: 1px solid rgba(34,197,94,.35);
+}
+
+.user-content {
+  flex: 1;
+  padding: 20px;
+  background: #F8FAFC;
+}

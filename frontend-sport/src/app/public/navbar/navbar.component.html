@@ -1,0 +1,66 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/home" class="navbar-logo" (click)="reloadPage()">
+      <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
+      <span>Salle de Sport DASC</span>
+    </a>
+
+    <div class="navbar-nav" [ngClass]="{ 'open': mobileMenuOpen() }">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.home') }}</a>
+      <a routerLink="/activites" routerLinkActive="active" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.activities') }}</a>
+      <a routerLink="/coachs" routerLinkActive="active" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.coaches') }}</a>
+      <a routerLink="/annonces" routerLinkActive="active" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.announcements') }}</a>
+      <a routerLink="/culture" routerLinkActive="active" class="navbar-link culture-nav-link" (click)="mobileMenuOpen.set(false)">
+        🎭 {{ lang.t('nav.culture') }}
+        @if (cultureCount() > 0) {
+          <span class="culture-badge">{{ cultureCount() > 9 ? '9+' : cultureCount() }}</span>
+        }
+      </a>
+      <a routerLink="/contact" routerLinkActive="active" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.contact') }}</a>
+    </div>
+
+    <div class="navbar-actions">
+      @if (authService.isLoggedIn()) {
+        <div class="user-dropdown">
+          <button class="user-btn" (click)="toggleUserDropdown()">
+            @if (userPhoto()) {
+              <img class="user-avatar-img" [src]="userPhoto()!" alt="Photo profil">
+            } @else {
+              <div class="user-avatar">{{ getUserInitials() }}</div>
+            }
+            <span class="user-name">{{ authService.currentUser()?.prenom }}</span>
+            <span class="dropdown-arrow" [ngClass]="{ 'rotated': userDropdownOpen() }">▾</span>
+          </button>
+          @if (userDropdownOpen()) {
+            <div class="user-dropdown-menu">
+              <button class="user-dropdown-item" (click)="goToEspace()">
+                <span>👤</span>
+                <span>{{ authService.isAdmin() ? lang.t('nav.admin') : lang.t('nav.myspace') }}</span>
+              </button>
+              @if (authService.isAdmin()) {
+                <a routerLink="/admin/dashboard" class="user-dropdown-item" (click)="userDropdownOpen.set(false)">
+                  <span>📊</span>
+                  <span>{{ lang.t('nav.dashboard') }}</span>
+                </a>
+              }
+              <div class="dropdown-divider"></div>
+              <button class="user-dropdown-item danger" (click)="logout()">
+                <span>🚪</span>
+                <span>{{ lang.t('nav.logout') }}</span>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/auth/login" class="btn btn-outline btn-sm">{{ lang.t('nav.login') }}</a>
+        <a routerLink="/auth/register" class="btn btn-secondary btn-sm">{{ lang.t('nav.register') }}</a>
+      }
+
+      <button class="hamburger" (click)="toggleMobileMenu()" aria-label="Menu">
+        <span [ngClass]="{ 'open': mobileMenuOpen() }"></span>
+        <span [ngClass]="{ 'open': mobileMenuOpen() }"></span>
+        <span [ngClass]="{ 'open': mobileMenuOpen() }"></span>
+      </button>
+    </div>
+  </div>
+</nav>

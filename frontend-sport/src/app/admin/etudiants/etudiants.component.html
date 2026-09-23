@@ -1,0 +1,293 @@
+<!-- Bannière -->
+<div class="etu-banner">
+  <div>
+    <h1 class="etu-title">👥 {{ lang.t('adm.etu.title') }}</h1>
+    <p class="etu-sub">{{ filtered().length }} {{ lang.t('adm.etu.found') }}</p>
+  </div>
+  <button class="etu-add-btn" (click)="openAdd()">{{ lang.t('adm.etu.add') }}</button>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row">
+  <div class="kpi-card kpi-blue">
+    <div class="kpi-icon">👥</div>
+    <div>
+      <div class="kpi-value">{{ etudiants().length }}</div>
+      <div class="kpi-label">{{ lang.t('adm.etu.total') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-purple">
+    <div class="kpi-icon">🎓</div>
+    <div>
+      <div class="kpi-value">{{ listeEtudiants().length }}</div>
+      <div class="kpi-label">{{ lang.t('adm.etu.tab_students') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-green">
+    <div class="kpi-icon">✅</div>
+    <div>
+      <div class="kpi-value">{{ totalActifs() }}</div>
+      <div class="kpi-label">{{ lang.t('adm.etu.active') }}</div>
+    </div>
+  </div>
+  <div class="kpi-card kpi-orange">
+    <div class="kpi-icon">⏸️</div>
+    <div>
+      <div class="kpi-value">{{ totalInactifs() }}</div>
+      <div class="kpi-label">{{ lang.t('adm.etu.inactive') }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Onglets -->
+<div class="member-tabs">
+  <button class="member-tab" [class.active]="activeTab() === 'etudiants'" (click)="setTab('etudiants')">
+    🎓 {{ lang.t('adm.etu.tab_students') }}
+    <span class="tab-count">{{ listeEtudiants().length }}</span>
+  </button>
+  <button class="member-tab" [class.active]="activeTab() === 'autres'" (click)="setTab('autres')">
+    👥 {{ lang.t('adm.etu.tab_others') }}
+    <span class="tab-count">{{ listeAutres().length }}</span>
+  </button>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" [placeholder]="lang.t('adm.etu.search')" [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value); page.set(1)">
+  </div>
+  <select class="form-control" style="width:auto;" [value]="filterStatut()"
+    (change)="filterStatut.set($any($event.target).value); page.set(1)">
+    <option value="">{{ lang.t('adm.etu.all_status') }}</option>
+    @for (s of statuts; track s) { <option [value]="s">{{ lang.t('etu.stat.' + s) }}</option> }
+  </select>
+  @if (activeTab() === 'etudiants') {
+    <select class="form-control" style="width:auto;" [value]="filterNiveau()"
+      (change)="filterNiveau.set($any($event.target).value); page.set(1)">
+      <option value="">{{ lang.t('adm.etu.all_levels') }}</option>
+      @for (n of niveaux; track n) { <option [value]="n">{{ n }}</option> }
+    </select>
+  }
+</div>
+
+<!-- Table -->
+<div class="ugb-table-wrapper">
+  <table class="ugb-table">
+    <thead>
+      <tr>
+        <th>{{ lang.t('adm.col.student') }}</th>
+        @if (activeTab() === 'autres') {
+          <th>{{ lang.t('adm.col.type') }}</th>
+        }
+        <th>{{ lang.t('adm.col.email') }}</th>
+        <th>{{ lang.t('adm.col.phone') }}</th>
+        @if (activeTab() === 'etudiants') {
+          <th>{{ lang.t('adm.col.matricule') }}</th>
+          <th>{{ lang.t('adm.col.faculty') }}</th>
+          <th>{{ lang.t('adm.col.level') }}</th>
+        }
+        <th>{{ lang.t('adm.col.status') }}</th>
+        <th>{{ lang.t('adm.col.actions') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading()) {
+        @for (i of [1,2,3,4,5]; track i) {
+          <tr>
+            <td [attr.colspan]="colCount()"><div class="skeleton" style="height:40px;"></div></td>
+          </tr>
+        }
+      } @else if (paginated().length === 0) {
+        <tr>
+          <td [attr.colspan]="colCount()" class="empty-state">
+            <span class="empty-state-icon">{{ activeTab() === 'etudiants' ? '🎓' : '👥' }}</span>
+            <p>{{ lang.t('adm.etu.empty') }}</p>
+          </td>
+        </tr>
+      } @else {
+        @for (e of paginated(); track e.id) {
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                @if (e.photo) {
+                  <img [src]="apiBase + e.photo" alt="photo"
+                    style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;"
+                    (error)="$any($event.target).style.display='none'">
+                } @else {
+                  <div class="avatar avatar-blue">{{ getInitials(e) }}</div>
+                }
+                <span style="font-weight:600;">{{ e.prenom }} {{ e.nom }}</span>
+              </div>
+            </td>
+            @if (activeTab() === 'autres') {
+              <td>
+                <span class="type-badge">{{ getTypeIcon(e.typePratiquant) }} {{ getTypeLabel(e.typePratiquant) }}</span>
+              </td>
+            }
+            <td>{{ e.email }}</td>
+            <td>{{ e.telephone || '—' }}</td>
+            @if (activeTab() === 'etudiants') {
+              <td>{{ e.matricule || '—' }}</td>
+              <td>{{ e.faculte || '—' }}</td>
+              <td>{{ e.niveau || '—' }}</td>
+            }
+            <td><span class="badge" [ngClass]="getStatutClass(e.statut || 'ACTIF')">{{ lang.t('etu.stat.' + (e.statut || 'ACTIF')) }}</span></td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline btn-sm" title="Voir la carte" (click)="voirCarte(e)">🎫</button>
+                <button class="btn btn-outline btn-sm" (click)="openEdit(e)">✏️</button>
+                <button class="btn btn-danger btn-sm" (click)="delete(e.id!)">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      <span class="pagination-info">
+        {{ (page()-1)*pageSize + 1 }}–{{ page()*pageSize > filtered().length ? filtered().length : page()*pageSize }} {{ lang.t('adm.of') }} {{ filtered().length }}
+      </span>
+      <div class="pagination-buttons">
+        <button class="page-btn" [disabled]="page() === 1" (click)="goPage(page()-1)">‹</button>
+        @for (p of pages(); track p) {
+          <button class="page-btn" [ngClass]="{ active: page() === p }" (click)="goPage(p)">{{ p }}</button>
+        }
+        <button class="page-btn" [disabled]="page() === totalPages()" (click)="goPage(page()+1)">›</button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- MODAL CARTE MEMBRE -->
+@if (showCarteModal()) {
+  <div class="modal-overlay" (click)="fermerCarte()">
+    <div class="modal modal--carte" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>🎫 Carte de membre</h3>
+        <button class="btn-close" (click)="fermerCarte()">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;">
+        @if (loadingCarte()) {
+          <div style="padding:40px;color:#64748b;">Chargement…</div>
+        } @else if (carteModalData()) {
+          <app-membre-card [carte]="carteModalData()!" />
+        } @else {
+          <div style="padding:40px;color:#b91c1c;">Carte introuvable.</div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL -->
+@if (showModal()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing() ? lang.t('adm.etu.modal_edit') : lang.t('adm.etu.modal_add') }}</h3>
+        <button class="btn-close" (click)="closeModal()">✕</button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+            <!-- Type de membre -->
+            <div class="form-group" style="grid-column:1/-1;">
+              <label class="form-label">{{ lang.t('adm.etu.form.type') }}</label>
+              <select class="form-control" formControlName="typePratiquant">
+                <option value="ETUDIANT">{{ lang.t('adm.etu.type_student') }}</option>
+                @for (t of typesNonEtudiant; track t.value) {
+                  <option [value]="t.value">{{ getTypeIcon(t.value) }} {{ lang.t('adm.type.' + t.value) }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.etu.form.name') }}</label>
+              <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" formControlName="nom" placeholder="Diallo">
+              @if (f('nom').touched && f('nom').errors?.['required']) { <span class="form-error">{{ lang.t('adm.required') }}</span> }
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.etu.form.firstname') }}</label>
+              <input class="form-control" [class.error]="f('prenom').touched && f('prenom').invalid" formControlName="prenom" placeholder="Mamadou">
+              @if (f('prenom').touched && f('prenom').errors?.['required']) { <span class="form-error">{{ lang.t('adm.required') }}</span> }
+            </div>
+
+            <div class="form-group" style="grid-column:1/-1;">
+              <label class="form-label">{{ lang.t('adm.etu.form.email') }}</label>
+              <input class="form-control" [class.error]="f('email').touched && f('email').invalid" formControlName="email" type="email" placeholder="mamadou@ugb.edu.sn">
+              @if (f('email').touched && f('email').errors?.['required']) { <span class="form-error">{{ lang.t('adm.etu.form.email_req') }}</span> }
+              @if (f('email').touched && f('email').errors?.['email']) { <span class="form-error">{{ lang.t('adm.email_inv') }}</span> }
+            </div>
+
+            <div class="form-group" style="grid-column:1/-1;">
+              <label class="form-label">{{ lang.t('adm.etu.form.phone') }}</label>
+              <input class="form-control" [class.error]="f('telephone').touched && f('telephone').invalid" formControlName="telephone" placeholder="+221 77 000 00 00">
+              @if (f('telephone').touched && f('telephone').errors?.['required']) { <span class="form-error">{{ lang.t('adm.required') }}</span> }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.etu.form.sex') }}</label>
+              <select class="form-control" [class.error]="f('sexe').touched && f('sexe').invalid" formControlName="sexe">
+                <option value="">{{ lang.t('adm.select') }}</option>
+                @for (s of sexes; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+              </select>
+              @if (f('sexe').touched && f('sexe').errors?.['required']) { <span class="form-error">{{ lang.t('adm.required') }}</span> }
+            </div>
+            <div class="form-group">
+              <label class="form-label">{{ lang.t('adm.etu.form.status') }}</label>
+              <select class="form-control" formControlName="statut">
+                @for (s of statuts; track s) { <option [value]="s">{{ lang.t('etu.stat.' + s) }}</option> }
+              </select>
+            </div>
+
+            <!-- Section académique : uniquement pour les étudiants -->
+            @if (isStudent()) {
+              <div class="form-group section-header" style="grid-column:1/-1;">
+                <span class="section-label">{{ lang.t('adm.etu.form.academic') }}</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">{{ lang.t('adm.etu.form.promo') }}</label>
+                <input class="form-control" formControlName="promotion" placeholder="UGB2024001">
+              </div>
+              <div class="form-group">
+                <label class="form-label">{{ lang.t('adm.etu.form.faculty') }}</label>
+                <input class="form-control" formControlName="faculte" placeholder="UFR Sciences Appliquées">
+              </div>
+              <div class="form-group">
+                <label class="form-label">{{ lang.t('adm.etu.form.dept') }}</label>
+                <input class="form-control" formControlName="departement" placeholder="Informatique">
+              </div>
+              <div class="form-group">
+                <label class="form-label">{{ lang.t('adm.etu.form.level') }}</label>
+                <select class="form-control" formControlName="niveau">
+                  <option value="">{{ lang.t('adm.etu.form.level_select') }}</option>
+                  @for (n of niveaux; track n) { <option [value]="n">{{ n }}</option> }
+                </select>
+              </div>
+            }
+
+            @if (!isEditing()) {
+              <div class="form-group" style="grid-column:1/-1;">
+                <label class="form-label">{{ lang.t('adm.etu.form.password') }}</label>
+                <input class="form-control" formControlName="password" type="password" placeholder="••••••••">
+              </div>
+            }
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">{{ lang.t('adm.cancel') }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{ submitting() ? lang.t('adm.saving') : (isEditing() ? lang.t('adm.edit') : lang.t('adm.add')) }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

@@ -1,0 +1,188 @@
+<!-- ── EN-TÊTE ── -->
+<div class="hist-header">
+  <div class="hist-header-left">
+    <h1 class="hist-title">📜 {{ lang.t('etu.pay.title') }}</h1>
+    <p class="hist-sub">{{ lang.t('etu.pay.sub') }}</p>
+  </div>
+  @if (!loading() && paiements().length > 0) {
+    <div class="hist-chips">
+      <div class="hist-chip chip-blue">
+        <span class="chip-val">{{ paiements().length }}</span>
+        <span class="chip-lbl">{{ lang.t('etu.pay.count') }}</span>
+      </div>
+      <div class="hist-chip chip-green">
+        <span class="chip-val">{{ totalPaye() | number:'1.0-0' }}</span>
+        <span class="chip-lbl">{{ lang.t('etu.pay.total_paid') }}</span>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- ── ACCÈS PAIEMENT QR ── -->
+<div class="qr-access-bar">
+  <span class="qr-access-icon">📱</span>
+  <div class="qr-access-body">
+    <div class="qr-access-top">
+      <strong>{{ lang.t('etu.pay.qr_title') }}</strong>
+      <button class="btn btn-primary qr-access-btn" (click)="payerViaQr()">
+        {{ lang.t('etu.pay.qr_btn') }}
+      </button>
+    </div>
+    <p>{{ lang.t('etu.pay.qr_desc') }}</p>
+  </div>
+</div>
+
+<!-- ── CHARGEMENT ── -->
+@if (loading()) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>{{ lang.t('etu.pay.loading') }}</p>
+  </div>
+}
+
+<!-- ── CONTENU ── -->
+@if (!loading()) {
+
+  @if (paiements().length === 0) {
+    <!-- État vide -->
+    <div class="empty-hist">
+      <span class="empty-icon">📜</span>
+      <h3>{{ lang.t('etu.pay.empty') }}</h3>
+      <p>{{ lang.t('etu.pay.empty_sub') }}</p>
+    </div>
+
+  } @else {
+    <!-- Tableau historique -->
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="pay-table">
+          <thead>
+            <tr>
+              <th>{{ lang.t('etu.pay.col_date') }}</th>
+              <th>{{ lang.t('etu.pay.col_month') }}</th>
+              <th>{{ lang.t('etu.pay.col_amount') }}</th>
+              <th>{{ lang.t('etu.pay.col_mode') }}</th>
+              <th>{{ lang.t('etu.pay.col_ref') }}</th>
+              <th>{{ lang.t('etu.pay.col_status') }}</th>
+              <th>{{ lang.t('etu.pay.col_actions') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of paiements(); track p.id) {
+              <tr>
+                <td class="td-date">
+                  {{ (p.datePaiement || p.createdAt) | date:'dd/MM/yyyy' }}
+                </td>
+                <td>{{ p.moisConcerne || '—' }}</td>
+                <td><strong>{{ p.montant | number:'1.0-0' }} FCFA</strong></td>
+                <td>{{ p.modePaiement || '—' }}</td>
+                <td class="td-ref">{{ p.reference || '—' }}</td>
+                <td>
+                  <span class="badge" [ngClass]="getStatutClass(p)">
+                    {{ getStatutLabel(p) }}
+                  </span>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn blue" (click)="voirRecu(p)" [title]="lang.t('etu.pay.see_detail')">👁</button>
+                    @if (p.statut === 'PAYE') {
+                      <button class="icon-btn green" (click)="telechargerRecu(p)" [title]="lang.t('etu.pay.download')">🧾</button>
+                    }
+                    @if (p.preuvePath) {
+                      <a class="icon-btn gray" [href]="getFileUrl(p.preuvePath)" download [title]="lang.t('etu.pay.download_proof')">📄</a>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+
+}
+
+<!-- ── MODAL DÉTAIL ── -->
+@if (recuAffiche()) {
+  <div class="modal-overlay" (click)="fermerRecu()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3>{{ lang.t('etu.pay.detail_type') }} #{{ recuAffiche()!.id }}</h3>
+        <button class="btn-close" (click)="fermerRecu()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_type') }}</span>
+            <span>{{ getTypeLabel(recuAffiche()!.typePaiement) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_month') }}</span>
+            <span>{{ recuAffiche()!.moisConcerne || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_amount') }}</span>
+            <span><strong>{{ recuAffiche()!.montant | number:'1.0-0' }} FCFA</strong></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_mode') }}</span>
+            <span>{{ recuAffiche()!.modePaiement || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_ref') }}</span>
+            <span class="td-ref">{{ recuAffiche()!.reference || '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_date') }}</span>
+            <span>{{ recuAffiche()!.datePaiement ? (recuAffiche()!.datePaiement | date:'dd/MM/yyyy HH:mm') : '—' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ lang.t('etu.pay.detail_status') }}</span>
+            <span class="badge" [ngClass]="getStatutClass(recuAffiche()!)">
+              {{ getStatutLabel(recuAffiche()!) }}
+            </span>
+          </div>
+          @if (recuAffiche()!.activiteNom) {
+            <div class="detail-row">
+              <span class="detail-label">{{ lang.t('etu.pay.detail_activity') }}</span>
+              <span>{{ recuAffiche()!.activiteNom }}</span>
+            </div>
+          }
+          @if (recuAffiche()!.commentaire) {
+            <div class="detail-row full">
+              <span class="detail-label">{{ lang.t('etu.pay.detail_comment') }}</span>
+              <span>{{ recuAffiche()!.commentaire }}</span>
+            </div>
+          }
+          @if (recuAffiche()!.motifRefus) {
+            <div class="detail-row full">
+              <span class="detail-label">{{ lang.t('etu.pay.detail_reason') }}</span>
+              <span class="refus">{{ recuAffiche()!.motifRefus }}</span>
+            </div>
+          }
+          @if (recuAffiche()!.preuvePath) {
+            <div class="detail-row full">
+              <span class="detail-label">{{ lang.t('etu.pay.detail_proof') }}</span>
+              <a [href]="getFileUrl(recuAffiche()!.preuvePath)" target="_blank" class="btn btn-outline btn-sm">
+                {{ lang.t('etu.pay.detail_open') }}
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        @if (recuAffiche()!.statut === 'PAYE') {
+          <button class="btn btn-primary" (click)="telechargerRecu(recuAffiche()!)">
+            {{ lang.t('etu.pay.download_receipt') }}
+          </button>
+        }
+        <button class="btn btn-outline" (click)="fermerRecu()">{{ lang.t('etu.pay.close') }}</button>
+      </div>
+
+    </div>
+  </div>
+}

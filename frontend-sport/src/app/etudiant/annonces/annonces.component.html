@@ -1,0 +1,58 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ lang.t('etu.annonces.title') }}</h1>
+    <p class="page-subtitle">{{ lang.t('etu.annonces.sub') }}</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="annonces-list">
+    @for (i of [1,2,3]; track i) {
+      <div class="annonce-card">
+        <div style="padding:20px;">
+          <div class="skeleton skeleton-text" style="width:100px;"></div>
+          <div class="skeleton skeleton-title" style="margin-top:12px;"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text" style="width:80%;"></div>
+        </div>
+      </div>
+    }
+  </div>
+} @else if (annonces().length === 0) {
+  <div class="empty-state">
+    <span class="empty-state-icon">📢</span>
+    <p>{{ lang.t('etu.annonces.empty') }}</p>
+  </div>
+} @else {
+  <div class="annonces-list">
+    @for (annonce of annonces(); track annonce.id) {
+      <div class="annonce-card" [class.expanded]="isExpanded(annonce.id!)">
+        <div class="annonce-card-header">
+          <div class="annonce-meta">
+            @if (annonce.type) {
+              <span class="badge" [ngClass]="getTypeClass(annonce.type)">{{ getTypeLabel(annonce.type) }}</span>
+            }
+            @if (annonce.dateCreation) {
+              <span class="annonce-date">📅 {{ annonce.dateCreation | date:'dd/MM/yyyy' }}</span>
+            }
+          </div>
+        </div>
+        <div class="annonce-card-body">
+          <h3 class="annonce-title">{{ annonce.titre }}</h3>
+          <p class="annonce-content">
+            @if (isExpanded(annonce.id!)) {
+              {{ annonce.contenu }}
+            } @else {
+              {{ annonce.contenu | slice:0:150 }}{{ (annonce.contenu?.length || 0) > 150 ? '...' : '' }}
+            }
+          </p>
+          @if ((annonce.contenu?.length || 0) > 150) {
+            <button class="btn-expand" (click)="toggleExpand(annonce.id!)">
+              {{ isExpanded(annonce.id!) ? lang.t('etu.annonces.see_less') : lang.t('etu.annonces.see_more') }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

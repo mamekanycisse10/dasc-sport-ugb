@@ -1,0 +1,528 @@
+/* ===== CARTE DE MEMBRE — RECTO / VERSO ===== */
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  /* Force la conservation des couleurs à l'impression */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Tous les enfants conservent aussi leurs couleurs de fond */
+.card-container * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── Scène 3D ── */
+.card-scene {
+  width: 100%;
+  max-width: 480px;
+  perspective: 1400px;
+}
+
+/* ── Flipper (maintient le ratio carte bancaire 85.6×53.98mm) ── */
+.card-flipper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 85.6 / 53.98;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-flipper.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ── Faces communes ── */
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.22), 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Verso = dos de la carte (rotation 180°) */
+.card-verso {
+  transform: rotateY(180deg);
+}
+
+/* ══════════════════════════════════════════════
+   RECTO
+══════════════════════════════════════════════ */
+
+.card-recto {
+  background: #ffffff;
+}
+
+/* Header recto */
+.recto-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  flex-shrink: 0;
+  color: white;
+  /* Couleur par défaut — remplacée par les thèmes */
+  background: linear-gradient(135deg, #132744 0%, #1E3A5F 50%, #2563EB 100%);
+}
+
+.recto-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-ugb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.recto-org { line-height: 1.25; }
+
+.recto-org-name {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.recto-org-sub {
+  font-size: 7px;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.recto-carte-label {
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: right;
+  line-height: 1.5;
+  opacity: 0.92;
+  margin: 0;
+}
+
+/* Body recto */
+.recto-body {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Photo */
+.photo-col { flex-shrink: 0; }
+
+.photo-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Par défaut bleu — remplacé par le thème */
+  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-initials {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Infos membre */
+.info-col {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.member-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-numero {
+  font-size: 8px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.06em;
+  margin: 0 0 5px;
+  color: #2563EB; /* Par défaut bleu */
+}
+
+.member-badge {
+  display: inline-block;
+  font-size: 7px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-bottom: 6px;
+  background: rgba(37, 99, 235, 0.1); /* Par défaut bleu */
+  color: #1D4ED8;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.info-icon { font-size: 8px; flex-shrink: 0; }
+
+.info-text {
+  font-size: 8.5px;
+  color: #475569;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-text.mono {
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+/* Footer recto : statut */
+.recto-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  flex-shrink: 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.recto-footer--ACTIVE  { background: #f0fdf4; border-top-color: #86efac; }
+.recto-footer--EXPIREE { background: #fef2f2; border-top-color: #fca5a5; }
+.recto-footer--INACTIVE { background: #f8fafc; }
+
+.statut-dot { font-size: 10px; }
+
+.statut-label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recto-footer--ACTIVE  .statut-label { color: #15803d; }
+.recto-footer--EXPIREE .statut-label { color: #b91c1c; }
+.recto-footer--INACTIVE .statut-label { color: #64748b; }
+
+.mensu-label {
+  margin-left: auto;
+  font-size: 7px;
+  color: #64748b;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════
+   VERSO
+══════════════════════════════════════════════ */
+
+.card-verso {
+  background: #f8fafc;
+}
+
+/* Header verso */
+.verso-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  flex-shrink: 0;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg, #132744 0%, #1E3A5F 50%, #2563EB 100%);
+}
+
+.verso-org {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.verso-org-sub {
+  font-size: 6.5px;
+  opacity: 0.78;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+/* QR Code */
+.verso-qr-area {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px 2px;
+  gap: 5px;
+  background: #ffffff;
+}
+
+.qr-img {
+  width: 108px;
+  height: 108px;
+  border-radius: 6px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  display: block;
+}
+
+.qr-placeholder {
+  width: 108px;
+  height: 108px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.qr-hint {
+  font-size: 7.5px;
+  color: #64748b;
+  font-weight: 500;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Infos vérification */
+.verso-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 14px;
+  flex-shrink: 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.verso-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.verso-field-label {
+  font-size: 7px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.verso-field-val {
+  font-size: 7.5px;
+  color: #334155;
+  font-weight: 600;
+}
+
+/* Pied verso */
+.verso-footer {
+  padding: 5px 12px;
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  text-align: center;
+  background: #f1f5f9;
+}
+
+.verso-disclaimer {
+  font-size: 6.5px;
+  color: #64748b;
+  font-style: italic;
+  margin: 0 0 1px;
+  font-weight: 500;
+}
+
+.verso-contact {
+  font-size: 6.5px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════
+   THÈMES COULEUR PAR SEXE
+══════════════════════════════════════════════ */
+
+/* — Bleu (Homme / M) ---------------------------------------- */
+.card-recto--blue .recto-header,
+.card-verso--blue .verso-header {
+  background: linear-gradient(135deg, #132744 0%, #1E3A5F 50%, #2563EB 100%);
+}
+.card-recto--blue .photo-wrap    { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
+.card-recto--blue .member-numero { color: #2563EB; }
+.card-recto--blue .member-badge  { background: rgba(37, 99, 235, 0.1); color: #1D4ED8; }
+
+/* Pied de carte ACTIF en bleu pour les hommes */
+.card-recto--blue .recto-footer--ACTIVE {
+  background: #eff6ff;
+  border-top-color: #93c5fd;
+}
+.card-recto--blue .recto-footer--ACTIVE .statut-label { color: #1d4ed8; }
+
+/* — Vert (Femme / F) ---------------------------------------- */
+.card-recto--green .recto-header,
+.card-verso--green .verso-header {
+  background: linear-gradient(135deg, #064E3B 0%, #065F46 50%, #059669 100%);
+}
+.card-recto--green .photo-wrap    { background: linear-gradient(135deg, #065F46, #059669); }
+.card-recto--green .member-numero { color: #059669; }
+.card-recto--green .member-badge  { background: rgba(5, 150, 105, 0.1); color: #047857; }
+
+/* — Neutre (sexe inconnu) ----------------------------------- */
+.card-recto--neutral .recto-header,
+.card-verso--neutral .verso-header {
+  background: linear-gradient(135deg, #334155 0%, #475569 50%, #64748b 100%);
+}
+.card-recto--neutral .photo-wrap    { background: linear-gradient(135deg, #475569, #64748b); }
+.card-recto--neutral .member-numero { color: #475569; }
+.card-recto--neutral .member-badge  { background: rgba(71, 85, 105, 0.1); color: #334155; }
+
+/* ══════════════════════════════════════════════
+   CONTRÔLES
+══════════════════════════════════════════════ */
+
+.card-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-flip {
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+.btn-flip:hover { background: #0f172a; }
+
+.btn-print {
+  background: transparent;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  font-family: inherit;
+}
+.btn-print:hover { border-color: #94a3b8; color: #334155; }
+
+/* ══════════════════════════════════════════════
+   IMPRESSION — Recto puis Verso empilés
+══════════════════════════════════════════════ */
+
+@media print {
+  /* Cache les contrôles */
+  .no-print,
+  .card-controls { display: none !important; }
+
+  /* Force l'impression des couleurs et dégradés */
+  .card-container,
+  .card-container * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .card-scene {
+    perspective: none;
+    max-width: 85.6mm;
+  }
+
+  /* Empile recto + verso en supprimant la 3D */
+  .card-flipper {
+    position: static !important;
+    aspect-ratio: unset !important;
+    height: auto !important;
+    transform: none !important;
+    transform-style: flat !important;
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+  }
+
+  /* Les deux faces deviennent des éléments statiques visibles */
+  .card-face {
+    position: static !important;
+    inset: unset !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    transform: none !important;
+    box-shadow: none;
+    border: 0.3mm solid #e2e8f0;
+    width: 85.6mm;
+    height: 53.98mm;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE MOBILE
+══════════════════════════════════════════════ */
+
+@media (max-width: 380px) {
+  .member-name   { font-size: 11px; }
+  .recto-org-name { font-size: 8px; }
+  .photo-wrap    { width: 58px; height: 58px; }
+  .photo-initials { font-size: 18px; }
+  .qr-img        { width: 92px; height: 92px; }
+}

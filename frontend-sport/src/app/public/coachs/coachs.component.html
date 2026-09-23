@@ -1,0 +1,96 @@
+<app-navbar></app-navbar>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-label">{{ lang.t('pub.coachs.hero_label') }}</div>
+    <h1 class="page-hero-title">{{ lang.t('pub.coachs.hero_title') }}</h1>
+    <p class="page-hero-subtitle">{{ lang.t('pub.coachs.hero_sub') }}</p>
+  </div>
+</section>
+
+<section class="coachs-main">
+  <div class="container">
+    @if (loading()) {
+      <div class="coachs-grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="coach-card skeleton-card">
+            <div class="coach-card-top">
+              <div class="skeleton skeleton-circle" style="width:80px;height:80px;"></div>
+              <div style="flex:1;">
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-text" style="width:60%;"></div>
+              </div>
+            </div>
+            <div style="padding:0 20px 20px;">
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text" style="width:80%;"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (coachs().length === 0) {
+      <div class="empty-state">
+        <span class="empty-state-icon">👤</span>
+        <h3>{{ lang.t('pub.coachs.empty') }}</h3>
+        <p>{{ lang.t('pub.coachs.empty_sub') }}</p>
+      </div>
+    } @else {
+      <div class="coachs-grid">
+        @for (coach of coachs(); track coach.id) {
+          <div class="coach-card">
+            <div class="coach-card-accent"></div>
+            <div class="coach-card-body">
+              @if (coach.photo) {
+                <img class="coach-avatar-img" [src]="getPhotoUrl(coach.photo)"
+                  alt="{{ coach.prenom }} {{ coach.nom }}"
+                  (click)="openZoom(coach.photo)" style="cursor:zoom-in;">
+              } @else {
+                <div class="coach-avatar" [attr.style]="getAvatarColor(coach)">{{ getInitials(coach) }}</div>
+              }
+              <h3 class="coach-name">{{ coach.prenom }} {{ coach.nom }}</h3>
+              @if (coach.specialite) {
+                <span class="badge badge-primary coach-specialty">{{ coach.specialite }}</span>
+              }
+              <div class="coach-details">
+                @if (coach.experience) {
+                  <div class="coach-detail-item">
+                    <span class="detail-icon">🏆</span>
+                    <span>{{ coach.experience }} {{ lang.t('pub.coachs.experience') }}</span>
+                  </div>
+                }
+                @if (coach.email) {
+                  <div class="coach-detail-item">
+                    <span class="detail-icon">📧</span>
+                    <span>{{ coach.email }}</span>
+                  </div>
+                }
+                @if (coach.telephone) {
+                  <div class="coach-detail-item">
+                    <span class="detail-icon">📞</span>
+                    <span>{{ coach.telephone }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+
+@if (zoomedPhoto()) {
+  <div class="lightbox-overlay" (click)="zoomedPhoto.set(null)">
+    <button class="lightbox-close" (click)="zoomedPhoto.set(null)">✕</button>
+    <img class="lightbox-img" [src]="zoomedPhoto()!" alt="Photo coach" (click)="$event.stopPropagation()">
+  </div>
+}
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>{{ lang.t('footer.rights') }}</p>
+    </div>
+  </div>
+</footer>

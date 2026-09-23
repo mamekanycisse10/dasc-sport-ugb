@@ -1,0 +1,308 @@
+.page-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+/* ── Header ── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.btn-retour {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-retour:hover { background: #f1f5f9; }
+
+.header-text h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.mois-badge {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+.mois-badge strong { color: #1e40af; }
+
+/* ── Barre Wave ── */
+.wave-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #1e40af;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.wave-icon { font-size: 18px; }
+.wave-sep  { color: #93c5fd; }
+.wave-ben  { color: #475569; }
+
+/* ── Intro ── */
+.page-intro {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ── Loading ── */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 0;
+  gap: 16px;
+  color: #64748b;
+}
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Erreur ── */
+.erreur-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff7f7;
+  border: 1px solid #fca5a5;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.err-icon { font-size: 26px; flex-shrink: 0; }
+.erreur-card strong { color: #b91c1c; display: block; }
+.erreur-card p { margin: 4px 0 0; color: #dc2626; font-size: 13px; }
+.btn-retry {
+  margin-left: auto;
+  padding: 8px 14px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ── Empty ── */
+.empty-state {
+  text-align: center;
+  padding: 64px 0;
+  color: #94a3b8;
+}
+.empty-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+.empty-state p { font-size: 15px; }
+
+/* ── Grille QR ── */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* ── Carte QR ── */
+.qr-card {
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.qr-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.12);
+}
+
+/* Montant header */
+.qr-montant-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: #fff;
+  padding: 16px;
+}
+.montant-icon { font-size: 22px; }
+.montant-val  { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+
+/* QR image zone */
+.qr-img-zone {
+  padding: 20px 20px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  padding: 8px;
+}
+.qr-vide {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #94a3b8;
+}
+.qr-vide span { font-size: 40px; margin-bottom: 8px; }
+.qr-vide p    { font-size: 13px; margin: 0; }
+
+/* Instructions */
+.scan-instruction {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  margin: 10px 0 4px;
+  padding: 0 16px;
+}
+.wave-num-display {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e40af;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+/* ── Formulaire confirmation ── */
+.confirm-zone {
+  width: 100%;
+  padding: 0 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.confirm-divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin-bottom: 4px;
+}
+.confirm-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+.confirm-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #1e293b;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+.confirm-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+.confirm-input:disabled { background: #f8fafc; color: #94a3b8; }
+
+.btn-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn-confirm:hover:not(:disabled) { background: #15803d; }
+.btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-spin {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Hint sans mois ── */
+.no-mois-hint {
+  text-align: center;
+  margin-top: 32px;
+  padding: 20px;
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  color: #92400e;
+  font-size: 14px;
+}
+.no-mois-hint p { margin: 0 0 12px; }
+.btn-link {
+  background: none;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 8px 18px;
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-link:hover { background: #fef3c7; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .qr-grid {
+    grid-template-columns: 1fr;
+  }
+  .qr-img {
+    width: calc(100vw - 100px);
+    height: calc(100vw - 100px);
+    max-width: 280px;
+    max-height: 280px;
+  }
+  .qr-vide {
+    width: calc(100vw - 100px);
+    height: calc(100vw - 100px);
+    max-width: 280px;
+    max-height: 280px;
+  }
+}

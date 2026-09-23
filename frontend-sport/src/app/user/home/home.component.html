@@ -1,0 +1,44 @@
+<div class="home-container">
+  <div class="slider-section">
+    <div class="slider-container">
+      <div class="slider">
+        <div class="slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide">
+          <img [src]="slide.image" [alt]="slide.title">
+          <div class="slide-content">
+            <h3>{{ slide.title }}</h3>
+            <p>{{ slide.description }}</p>
+          </div>
+        </div>
+      </div>
+      <button class="slider-btn prev" (click)="prevSlide()">&#10094;</button>
+      <button class="slider-btn next" (click)="nextSlide()">&#10095;</button>
+      <div class="slider-dots">
+        <span *ngFor="let slide of slides; let i = index" class="dot" [class.active]="i === currentSlide" (click)="goToSlide(i)"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-section">
+    <h1>Bienvenue à notre Salle de Sport DASC</h1>
+    <p>Découvrez nos activités et rejoignez-nous pour une vie saine et active</p>
+    <button class="btn-cta" (click)="navigateToActivites()">Voir les Activités</button>
+  </div>
+
+  <div class="features-section">
+    <div class="feature-card">
+      <div class="feature-icon">🏋️</div>
+      <h3>Équipement Moderne</h3>
+      <p>Salles entièrement équipées avec le matériel le plus récent</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👨‍🏫</div>
+      <h3>Coachs Professionnels</h3>
+      <p>Des instructeurs qualifiés pour vous accompagner</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🕐</div>
+      <h3>Horaires Flexibles</h3>
+      <p>Ouvert tous les jours avec des horaires adaptés à votre emploi du temps</p>
+    </div>
+  </div>
+</div>
