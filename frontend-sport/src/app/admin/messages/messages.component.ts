@@ -5,11 +5,12 @@ import { MessageService } from '../../core/services/message.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Message } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-messages-admin',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe, SlicePipe, FormsModule],
+  imports: [NgFor, NgIf, NgClass, DatePipe, SlicePipe, FormsModule, IconComponent],
   templateUrl: './messages.component.html',
   styleUrls: ['./messages.component.css']
 })

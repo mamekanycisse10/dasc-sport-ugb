@@ -7,7 +7,7 @@
   </div>
 } @else if (notFound() || !activite()) {
   <div class="empty-state">
-    <span class="empty-state-icon">🏋</span>
+    <span class="empty-state-icon"><app-icon name="dumbbell" [size]="18"></app-icon></span>
     <p>{{ lang.t('act.not_found') }}</p>
     <button class="btn btn-primary" (click)="retour()">{{ lang.t('act.back') }}</button>
   </div>
@@ -35,42 +35,42 @@
         <h2 class="detail-section-title">{{ lang.t('act.info') }}</h2>
         <div class="info-grid">
           <div class="info-card">
-            <span class="info-card-icon">🏆</span>
+            <span class="info-card-icon"><app-icon name="award" [size]="18"></app-icon></span>
             <div>
               <div class="info-card-label">{{ lang.t('act.coach') }}</div>
               <div class="info-card-value">{{ activite()!.coachNom || '—' }}</div>
             </div>
           </div>
           <div class="info-card">
-            <span class="info-card-icon">📍</span>
+            <span class="info-card-icon"><app-icon name="map-pin" [size]="16"></app-icon></span>
             <div>
               <div class="info-card-label">{{ lang.t('act.location') }}</div>
               <div class="info-card-value">{{ activite()!.salle || '—' }}</div>
             </div>
           </div>
           <div class="info-card">
-            <span class="info-card-icon">🎯</span>
+            <span class="info-card-icon"><app-icon name="badge-check" [size]="18"></app-icon></span>
             <div>
               <div class="info-card-label">{{ lang.t('act.level') }}</div>
               <div class="info-card-value">{{ getNiveauLabel(activite()!.niveau) }}</div>
             </div>
           </div>
           <div class="info-card">
-            <span class="info-card-icon">💰</span>
+            <span class="info-card-icon"><app-icon name="wallet" [size]="18"></app-icon></span>
             <div>
               <div class="info-card-label">{{ lang.t('act.price') }}</div>
               <div class="info-card-value">{{ activite()!.prix ? (activite()!.prix | number) + ' FCFA' : lang.t('act.free') }}</div>
             </div>
           </div>
           <div class="info-card">
-            <span class="info-card-icon">✅</span>
+            <span class="info-card-icon"><app-icon name="check-circle" [size]="18"></app-icon></span>
             <div>
               <div class="info-card-label">{{ lang.t('act.status') }}</div>
               <div class="info-card-value"><span class="badge" [ngClass]="statutClass()">{{ statutLabel() }}</span></div>
             </div>
           </div>
           <div class="info-card info-card-full">
-            <span class="info-card-icon">🕐</span>
+            <span class="info-card-icon"><app-icon name="clock" [size]="16"></app-icon></span>
             <div>
               <div class="info-card-label">{{ lang.t('act.schedule') }}</div>
               <div class="info-card-value" style="white-space:pre-line;">{{ displayHoraire() || '—' }}</div>

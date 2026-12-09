@@ -2,7 +2,7 @@
 
 /* Bannière */
 .ann-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -62,7 +62,7 @@
 
 /* Variantes de couleur par type */
 .ann-card.ann-type-urgent .ann-card-head   { background: linear-gradient(135deg, #991b1b, #dc2626); }
-.ann-card.ann-type-info .ann-card-head     { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+.ann-card.ann-type-info .ann-card-head     { background: linear-gradient(135deg, var(--ugb-navy-700), var(--ugb-navy-700)); }
 .ann-card.ann-type-evenement .ann-card-head { background: linear-gradient(135deg, #14532d, #16a34a); }
 .ann-card.ann-type-general .ann-card-head  { background: linear-gradient(135deg, #374151, #6b7280); }
 
@@ -73,7 +73,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: linear-gradient(135deg, #1E3A5F, #2563EB); /* fallback */
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700)); /* fallback */
 }
 
 .ann-type-badge {
@@ -134,7 +134,7 @@
   color: #94a3b8;
 }
 
-.ann-exp { color: #1E3A5F; font-weight: 600; }
+.ann-exp { color: var(--ugb-navy-900); font-weight: 600; }
 
 .ann-actions { display: flex; gap: 6px; }
 

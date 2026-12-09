@@ -10,7 +10,7 @@
 }
 
 .header h1 {
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   margin-bottom: 10px;
   font-size: 2.2rem;
   font-family: 'Poppins', sans-serif;
@@ -67,7 +67,7 @@
 }
 
 .activite-header {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   color: white;
   padding: 18px 20px;
   display: flex;
@@ -107,7 +107,7 @@
 }
 
 .lieu { color: #64748b; margin: 0; font-size: .88rem; }
-.lieu strong { color: #1E3A5F; }
+.lieu strong { color: var(--ugb-navy-900); }
 
 .activite-actions {
   display: flex;
@@ -189,7 +189,7 @@
 
 .modal-header h2 {
   margin: 0;
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   font-size: 1.2rem;
   font-family: 'Poppins', sans-serif;
 }
@@ -219,7 +219,7 @@
 .detail-statut { color: #64748b; margin: 10px 0; font-size: .88rem; }
 
 .detail-lieu strong,
-.detail-statut strong { color: #1E3A5F; }
+.detail-statut strong { color: var(--ugb-navy-900); }
 
 .modal-footer {
   padding: 16px 24px;
@@ -255,7 +255,7 @@
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #2563EB;
+  border-color: var(--ugb-navy-700);
   box-shadow: 0 0 0 3px rgba(37,99,235,.1);
 }
 
@@ -285,7 +285,7 @@
 .btn-save {
   padding: 10px 20px;
   border: none;
-  background: #1E3A5F;
+  background: var(--ugb-navy-900);
   color: white;
   border-radius: 8px;
   font-size: .875rem;
@@ -294,7 +294,7 @@
   transition: background .2s;
 }
 
-.btn-save:hover { background: #132744; }
+.btn-save:hover { background: #081C34; }
 
 .error-message {
   background: rgba(239,68,68,.08);

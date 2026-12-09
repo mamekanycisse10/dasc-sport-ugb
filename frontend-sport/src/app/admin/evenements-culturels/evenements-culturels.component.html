@@ -12,7 +12,7 @@
   <!-- Filtres -->
   <div class="filters-bar">
     <div class="search-box">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
       <input type="text" [placeholder]="lang.t('culture.search_ph')"
         [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
     </div>
@@ -30,7 +30,7 @@
     <div class="loading-state"><div class="spinner"></div></div>
   } @else if (filtered().length === 0) {
     <div class="empty-state">
-      <span class="empty-state-icon">🎭</span>
+      <span class="empty-state-icon"><app-icon name="palette" [size]="18"></app-icon></span>
       <h3>{{ lang.t('culture.adm.none') }}</h3>
       <button class="btn btn-primary" (click)="openAdd()">{{ lang.t('culture.adm.btn_add') }}</button>
     </div>
@@ -86,10 +86,10 @@
               <td>
                 <div class="action-btns">
                   @if (ev.inscriptionRequise) {
-                    <button class="btn-icon" title="{{ lang.t('culture.adm.btn_inscriptions') }}" (click)="openInscriptions(ev)">👥</button>
+                    <button class="btn-icon" title="{{ lang.t('culture.adm.btn_inscriptions') }}" (click)="openInscriptions(ev)"><app-icon name="users" [size]="18"></app-icon></button>
                   }
-                  <button class="btn-icon" title="{{ lang.t('adm.edit') }}" (click)="openEdit(ev)">✏️</button>
-                  <button class="btn-icon btn-icon-danger" title="{{ lang.t('adm.delete') }}" (click)="askDelete(ev)">🗑️</button>
+                  <button class="btn-icon" title="{{ lang.t('adm.edit') }}" (click)="openEdit(ev)"><app-icon name="pencil" [size]="16"></app-icon></button>
+                  <button class="btn-icon btn-icon-danger" title="{{ lang.t('adm.delete') }}" (click)="askDelete(ev)"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
             </tr>
@@ -106,7 +106,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ isEditing() ? lang.t('culture.adm.modal_edit_title') : lang.t('culture.adm.modal_add_title') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">
@@ -196,14 +196,14 @@
     <div class="modal modal-xl" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('culture.adm.inscriptions_title') }} — {{ inscriptionEvenement()?.titre }}</h3>
-        <button class="btn-close" (click)="closeInscriptions()">✕</button>
+        <button class="btn-close" (click)="closeInscriptions()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         @if (loadingInscriptions()) {
           <div class="loading-state"><div class="spinner"></div></div>
         } @else if (inscriptions().length === 0) {
           <div class="empty-state" style="padding: 32px 0;">
-            <span class="empty-state-icon">📋</span>
+            <span class="empty-state-icon"><app-icon name="file-text" [size]="18"></app-icon></span>
             <h3>{{ lang.t('culture.adm.no_inscriptions') }}</h3>
           </div>
         } @else {
@@ -251,7 +251,7 @@
     <div class="modal" style="max-width:480px;" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('adm.delete') }}</h3>
-        <button class="btn-close" (click)="cancelDelete()">✕</button>
+        <button class="btn-close" (click)="cancelDelete()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <p>{{ lang.t('culture.adm.delete_confirm_msg') }} <strong>{{ deleteTarget()?.titre }}</strong> ?</p>

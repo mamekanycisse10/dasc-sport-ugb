@@ -1,43 +1,8 @@
 /* ===== GOOGLE FONTS ===== */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* ===== CSS VARIABLES ===== */
-:root {
-  /* ── Palette principale ── */
-  --primary:       #1E3A5F;   /* Bleu foncé DASC */
-  --primary-light: #2563EB;   /* Bleu accent / liens */
-  --primary-dark:  #132744;   /* Bleu très foncé / hover */
-  --primary-bg:    #EFF6FF;   /* Fond bleu très clair */
-  --primary-100:   #DBEAFE;   /* Bleu léger (icônes, bg) */
-  /* ── Vert succès ── */
-  --secondary:       #22C55E; /* Vert principal */
-  --secondary-light: #4ADE80; /* Vert clair */
-  --success:         #22C55E; /* Alias succès */
-  --success-dark:    #15803D; /* Vert foncé (texte sur fond clair) */
-  --success-bg:      #F0FDF4; /* Fond vert très clair */
-  /* ── Blanc / Gris ── */
-  --white:    #FFFFFF;
-  --gray-50:  #F8FAFC;
-  --gray-100: #F1F5F9;
-  --gray-200: #E2E8F0;
-  --gray-300: #CBD5E1;
-  --gray-400: #94A3B8;
-  --gray-600: #475569;
-  --gray-800: #1E293B;
-  /* ── Alertes (usage restreint) ── */
-  --danger:      #EF4444;
-  --danger-dark: #DC2626;
-  --warning:     #F59E0B;
-  --sidebar-width: 260px;
-  --header-height: 64px;
-  --border-radius: 12px;
-  --border-radius-sm: 8px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
-  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-  --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-  --transition: all 0.3s ease;
-}
+/* ===== CSS VARIABLES (UGB) ===== */
+@import "./styles/ugb-theme.css";
 
 /* ===== RESET & BASE ===== */
 *, *::before, *::after {
@@ -1424,3 +1389,12 @@ select.form-control {
   .etudiant-content,
   .admin-content { padding: 0 !important; }
 }
+
+/* Status dot (remplace emojis) */
+.status-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;flex-shrink:0;}
+.status-dot--ok{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.12);}
+.status-dot--ko{background:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.12);}
+.status-dot--warn{background:#D97706;box-shadow:0 0 0 3px rgba(217,119,6,.12);}
+/* Icon alignment helpers */
+.btn app-icon,.sidebar-nav a app-icon,.nav-links a app-icon,.sidebar-nav-item app-icon{flex-shrink:0;}
+

@@ -1,7 +1,7 @@
 <!-- Bannière -->
 <div class="temoin-banner">
   <div>
-    <h1 class="temoin-title">⭐ {{ lang.t('adm.temoin.title') }}</h1>
+    <h1 class="temoin-title"><app-icon name="award" [size]="16"></app-icon> {{ lang.t('adm.temoin.title') }}</h1>
     <p class="temoin-sub">{{ filtered().length }} {{ lang.t('adm.temoin.found') }}</p>
   </div>
 </div>
@@ -9,7 +9,7 @@
 <!-- KPIs -->
 <div class="kpi-row">
   <div class="kpi-card kpi-blue">
-    <div class="kpi-icon">📋</div>
+    <div class="kpi-icon"><app-icon name="file-text" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ temoignages().length }}</div>
       <div class="kpi-label">{{ lang.t('adm.temoin.kpi_all') }}</div>
@@ -23,7 +23,7 @@
     </div>
   </div>
   <div class="kpi-card kpi-green">
-    <div class="kpi-icon">✅</div>
+    <div class="kpi-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ totalPublies() }}</div>
       <div class="kpi-label">{{ lang.t('adm.temoin.kpi_published') }}</div>
@@ -70,7 +70,7 @@
       } @else if (filtered().length === 0) {
         <tr>
           <td colspan="7" class="empty-state">
-            <span class="empty-state-icon">⭐</span>
+            <span class="empty-state-icon"><app-icon name="award" [size]="16"></app-icon></span>
             <p>{{ lang.t('adm.temoin.empty') }}</p>
           </td>
         </tr>
@@ -91,12 +91,12 @@
             <td>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 @if (t.statut === 'EN_ATTENTE' || t.statut === 'REFUSE') {
-                  <button class="btn btn-success btn-sm" (click)="publier(t)">✅</button>
+                  <button class="btn btn-success btn-sm" (click)="publier(t)"><app-icon name="check-circle" [size]="18"></app-icon></button>
                 }
                 @if (t.statut === 'EN_ATTENTE' || t.statut === 'PUBLIE') {
-                  <button class="btn btn-warning btn-sm" (click)="refuser(t)">❌</button>
+                  <button class="btn btn-warning btn-sm" (click)="refuser(t)"><app-icon name="x-circle" [size]="18"></app-icon></button>
                 }
-                <button class="btn btn-danger btn-sm" (click)="delete(t)">🗑</button>
+                <button class="btn btn-danger btn-sm" (click)="delete(t)"><app-icon name="trash-2" [size]="16"></app-icon></button>
               </div>
             </td>
           </tr>

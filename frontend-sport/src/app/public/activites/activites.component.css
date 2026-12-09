@@ -177,7 +177,7 @@
   height: 180px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1B3A6B, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   display: flex;
   align-items: center;
   justify-content: center;

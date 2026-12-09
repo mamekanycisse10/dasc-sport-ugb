@@ -33,7 +33,7 @@
         <input class="form-control" [class.error]="f('sujet').invalid && f('sujet').touched"
           formControlName="sujet" [placeholder]="lang.t('messages.subject_ph')">
         @if (f('sujet').invalid && f('sujet').touched) {
-          <span class="form-error">⚠ {{ lang.t('common.req_short') }}</span>
+          <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.req_short') }}</span>
         }
       </div>
       <div class="form-group">
@@ -41,7 +41,7 @@
         <textarea class="form-control" [class.error]="f('contenu').invalid && f('contenu').touched"
           formControlName="contenu" rows="5" [placeholder]="lang.t('messages.content_ph')"></textarea>
         @if (f('contenu').invalid && f('contenu').touched) {
-          <span class="form-error">⚠ {{ lang.t('common.req_short') }}</span>
+          <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.req_short') }}</span>
         }
       </div>
       <div style="display:flex;gap:12px;justify-content:flex-end;">
@@ -58,7 +58,7 @@
   <div style="padding:40px;text-align:center;color:var(--gray-400);">{{ lang.t('messages.loading') }}</div>
 } @else if (messages().length === 0) {
   <div class="empty-state" style="margin-top:40px;">
-    <span class="empty-state-icon">💬</span>
+    <span class="empty-state-icon"><app-icon name="message-square" [size]="18"></app-icon></span>
     <p>{{ lang.t('messages.empty') }}</p>
     <button class="btn btn-primary" (click)="showForm.set(true)">{{ lang.t('messages.send_first') }}</button>
   </div>

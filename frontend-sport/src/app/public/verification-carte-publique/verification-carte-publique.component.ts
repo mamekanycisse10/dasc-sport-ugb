@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { NgClass } from '@angular/common';
 import { timeout } from 'rxjs/operators';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 interface VerificationPubliqueResult {
   valide: boolean;
@@ -27,7 +28,7 @@ type Etat = 'chargement' | 'valide' | 'invalide' | 'erreur_reseau' | 'token_manq
 @Component({
   selector: 'app-verification-carte-publique',
   standalone: true,
-  imports: [NgClass],
+  imports: [NgClass, IconComponent],
   templateUrl: './verification-carte-publique.component.html',
   styleUrls: ['./verification-carte-publique.component.css']
 })

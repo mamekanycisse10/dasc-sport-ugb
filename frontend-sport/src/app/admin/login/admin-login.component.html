@@ -12,7 +12,7 @@
       </div>
 
       <div class="admin-badge">
-        <span class="badge-icon">🔐</span>
+        <span class="badge-icon"><app-icon name="lock" [size]="18"></app-icon></span>
         <span>{{ lang.t('adm.login.badge') }}</span>
       </div>
 
@@ -50,7 +50,7 @@
               autocomplete="current-password"
             >
             <button type="button" class="password-toggle" (click)="showPassword.update(v => !v)">
-              {{ showPassword() ? '🙈' : '👁' }}
+              @if (showPassword()) { <app-icon name="eye-off" [size]="16"></app-icon> } @else { <app-icon name="eye" [size]="16"></app-icon> }
             </button>
           </div>
           @if (passwordCtrl.touched && passwordCtrl.errors?.['required']) {

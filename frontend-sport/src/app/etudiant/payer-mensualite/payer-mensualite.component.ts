@@ -7,11 +7,12 @@ import { MensualiteService } from '../../core/services/mensualite.service';
 import { ToastService } from '../../core/services/toast.service';
 import { QrCodeWave, WaveConfig, ConfirmerPaiementScan } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-payer-mensualite',
   standalone: true,
-  imports: [DecimalPipe, FormsModule],
+  imports: [DecimalPipe, FormsModule, IconComponent],
   templateUrl: './payer-mensualite.component.html',
   styleUrls: ['./payer-mensualite.component.css']
 })

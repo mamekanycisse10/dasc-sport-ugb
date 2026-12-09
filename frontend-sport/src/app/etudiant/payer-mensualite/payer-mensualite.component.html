@@ -14,7 +14,7 @@
   <!-- ── BARRE WAVE ── -->
   @if (waveConfig()?.numeroWave) {
     <div class="wave-bar">
-      <span class="wave-icon">📱</span>
+      <span class="wave-icon"><app-icon name="phone" [size]="16"></app-icon></span>
       <span>{{ lang.t('etu.payer.wave_num') }}&nbsp;<strong>{{ waveConfig()!.numeroWave }}</strong></span>
       @if (waveConfig()!.beneficiaire) {
         <span class="wave-sep">—</span>
@@ -39,7 +39,7 @@
   <!-- ── ERREUR ── -->
   @if (!loading() && erreur()) {
     <div class="erreur-card">
-      <span class="err-icon">⚠️</span>
+      <span class="err-icon"><app-icon name="alert-triangle" [size]="18"></app-icon></span>
       <div>
         <strong>{{ lang.t('etu.payer.error_title') }}</strong>
         <p>{{ erreur() }}</p>
@@ -52,7 +52,7 @@
   @if (!loading() && !erreur()) {
     @if (qrCodes().length === 0) {
       <div class="empty-state">
-        <span class="empty-icon">📷</span>
+        <span class="empty-icon"><app-icon name="camera" [size]="18"></app-icon></span>
         <p>{{ lang.t('etu.payer.empty') }}<br>{{ lang.t('etu.payer.empty_contact') }}</p>
       </div>
     } @else {
@@ -62,7 +62,7 @@
 
             <!-- Montant -->
             <div class="qr-montant-header">
-              <span class="montant-icon">💰</span>
+              <span class="montant-icon"><app-icon name="wallet" [size]="18"></app-icon></span>
               <span class="montant-val">{{ qr.montant | number:'1.0-0' }} FCFA</span>
             </div>
 
@@ -72,7 +72,7 @@
                 <img [src]="qr.image" [alt]="'QR Wave ' + qr.montant + ' FCFA'" class="qr-img" />
               } @else {
                 <div class="qr-vide">
-                  <span>📷</span>
+                  <span><app-icon name="camera" [size]="18"></app-icon></span>
                   <p>{{ lang.t('etu.payer.qr_unavailable') }}</p>
                 </div>
               }
@@ -81,7 +81,7 @@
             <!-- Instruction scan -->
             <p class="scan-instruction">{{ lang.t('etu.payer.scan') }}</p>
             @if (waveConfig()?.numeroWave) {
-              <p class="wave-num-display">📱 {{ waveConfig()!.numeroWave }}</p>
+              <p class="wave-num-display"><app-icon name="phone" [size]="16"></app-icon> {{ waveConfig()!.numeroWave }}</p>
             }
 
             <!-- Formulaire de confirmation (si contexte mois disponible) -->

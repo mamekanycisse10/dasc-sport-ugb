@@ -6,11 +6,12 @@ import { ActiviteService } from '../../core/services/activite.service';
 import { Activite } from '../../core/models/models';
 import { getPhotoActivite, getDescriptionParDefaut } from '../../core/utils/activite-contenu';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiant-activite-detail',
   standalone: true,
-  imports: [NgClass, DecimalPipe],
+  imports: [NgClass, DecimalPipe, IconComponent],
   templateUrl: './activite-detail.component.html',
   styleUrls: ['./activite-detail.component.css']
 })

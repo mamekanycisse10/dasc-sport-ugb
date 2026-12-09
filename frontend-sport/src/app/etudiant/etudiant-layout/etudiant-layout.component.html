@@ -12,7 +12,7 @@
     </a>
 
     <div class="sidebar-user">
-      <div class="avatar" style="background:rgba(16,185,129,0.3);color:#34D399;flex-shrink:0;">
+      <div class="avatar" style="background:rgba(197,155,39,0.22);color:#F2D98A;flex-shrink:0;">
         {{ getInitials() }}
       </div>
       <div class="sidebar-user-info">
@@ -23,47 +23,47 @@
 
     <nav class="sidebar-nav">
       <a routerLink="/espace-etudiant/profil" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">👤</span>
+        <span class="nav-icon"><app-icon name="user" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.profil') }}</span>
       </a>
       <a routerLink="/espace-etudiant/reservations" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">📅</span>
+        <span class="nav-icon"><app-icon name="calendar" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.reservations') }}</span>
       </a>
       <a routerLink="/espace-etudiant/activites" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">🏋</span>
+        <span class="nav-icon"><app-icon name="dumbbell" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.activities') }}</span>
       </a>
       <a routerLink="/espace-etudiant/paiements" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">💳</span>
+        <span class="nav-icon"><app-icon name="credit-card" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.paiements') }}</span>
       </a>
       <a routerLink="/espace-etudiant/annonces" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">📢</span>
+        <span class="nav-icon"><app-icon name="megaphone" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.annonces') }}</span>
       </a>
       <a routerLink="/espace-etudiant/messages" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">💬</span>
+        <span class="nav-icon"><app-icon name="mail" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.messages') }}</span>
         @if (reponsesRecues().length > 0) {
           <span class="sidebar-nav-badge">{{ reponsesRecues().length }}</span>
         }
       </a>
       <a routerLink="/espace-etudiant/historique" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">📜</span>
+        <span class="nav-icon"><app-icon name="history" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.historique') }}</span>
       </a>
       <a routerLink="/espace-etudiant/carte-membre" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">🎫</span>
+        <span class="nav-icon"><app-icon name="id-card" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.carte') }}</span>
       </a>
       <div class="sidebar-divider"></div>
       <a routerLink="/home" class="sidebar-nav-item" (click)="closeSidebar()">
-        <span class="nav-icon">🏠</span>
+        <span class="nav-icon"><app-icon name="home" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.back') }}</span>
       </a>
       <button class="sidebar-nav-item logout-btn" (click)="logout()">
-        <span class="nav-icon">🚪</span>
+        <span class="nav-icon"><app-icon name="log-out" [size]="18"></app-icon></span>
         <span>{{ lang.t('etudiant.logout') }}</span>
       </button>
     </nav>
@@ -77,10 +77,9 @@
       <div class="topbar-title">{{ lang.t('etudiant.title') }}</div>
       <div class="topbar-right">
 
-        <!-- Cloche notifications (messages + culture) -->
         <div class="notif-wrapper">
-          <button class="notif-btn" (click)="toggleNotif()">
-            🔔
+          <button class="notif-btn" (click)="toggleNotif()" aria-label="Notifications">
+            <app-icon name="bell" [size]="20"></app-icon>
             @if (notifCount() > 0) {
               <span class="notif-badge">{{ notifCount() > 9 ? '9+' : notifCount() }}</span>
             }
@@ -97,29 +96,27 @@
                   <div class="notif-empty">{{ lang.t('notif.empty') }}</div>
                 }
 
-                <!-- ── Nouveaux événements culturels ── -->
                 @for (ev of cultureNotif.nouveauxEvenements(); track ev.id) {
                   <button class="notif-item notif-item--culture" (click)="onCultureNotifClick()">
-                    <span class="notif-icon">🎭</span>
+                    <span class="notif-icon"><app-icon name="palette" [size]="18"></app-icon></span>
                     <div class="notif-content">
                       <p class="notif-message">
                         {{ lang.t('notif.new_culture') }} <strong>{{ ev.titre }}</strong>
                       </p>
                       @if (ev.date) {
-                        <span class="notif-date">📅 {{ ev.date | date:'dd/MM/yyyy' }}</span>
+                        <span class="notif-date"><app-icon name="calendar" [size]="12"></app-icon> {{ ev.date | date:'dd/MM/yyyy' }}</span>
                       }
                       @if (ev.lieu) {
-                        <span class="notif-meta">📍 {{ ev.lieu }}</span>
+                        <span class="notif-meta"><app-icon name="map-pin" [size]="12"></app-icon> {{ ev.lieu }}</span>
                       }
                       <span class="notif-cta">{{ lang.t('notif.see_event') }}</span>
                     </div>
                   </button>
                 }
 
-                <!-- ── Réponses aux messages (canal existant) ── -->
                 @for (m of reponsesRecues(); track m.id) {
                   <a class="notif-item" routerLink="/espace-etudiant/messages" (click)="notifOpen.set(false)">
-                    <span class="notif-icon">💬</span>
+                    <span class="notif-icon"><app-icon name="mail" [size]="18"></app-icon></span>
                     <div class="notif-content">
                       <p class="notif-message">{{ lang.t('notif.reply_prefix') }} <strong>{{ m.sujet }}</strong></p>
                       <span class="notif-date">{{ m.dateReponse | date:'dd/MM/yyyy HH:mm' }}</span>

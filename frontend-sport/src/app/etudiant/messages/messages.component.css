@@ -93,7 +93,7 @@
 }
 
 .msg-bubble-etudiant .msg-bubble-label {
-  color: #2563eb;
+  color: var(--ugb-navy-700);
 }
 
 .msg-bubble-etudiant p {

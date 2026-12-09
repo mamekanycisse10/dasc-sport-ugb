@@ -9,11 +9,12 @@ import { MessageService } from '../../core/services/message.service';
 import { UtilisateurService } from '../../core/services/utilisateur.service';
 import { LanguageService } from '../../core/services/language.service';
 import { CultureNotificationService } from '../../core/services/culture-notification.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiant-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, NgClass, DatePipe],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, NgClass, DatePipe, IconComponent],
   templateUrl: './etudiant-layout.component.html',
   styleUrls: ['./etudiant-layout.component.css']
 })

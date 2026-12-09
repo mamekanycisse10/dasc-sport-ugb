@@ -2,7 +2,7 @@
 
   <!-- Logo / En-tête -->
   <div class="verif-pub-header">
-    <div class="verif-pub-logo">🏋</div>
+    <div class="verif-pub-logo"><app-icon name="dumbbell" [size]="18"></app-icon></div>
     <div>
       <h1 class="verif-pub-title">{{ lang.t('verif.pub.title') }}</h1>
       <p class="verif-pub-sub">{{ lang.t('verif.pub.sub') }}</p>
@@ -21,7 +21,7 @@
   <!-- ══ TOKEN MANQUANT ══ -->
   @if (etat() === 'token_manquant') {
     <div class="verif-pub-card center-card">
-      <div class="pub-icon-big">⚠️</div>
+      <div class="pub-icon-big"><app-icon name="alert-triangle" [size]="18"></app-icon></div>
       <h2 class="pub-titre invalide">{{ lang.t('verif.pub.invalid_qr') }}</h2>
       <p class="pub-motif">{{ lang.t('verif.pub.invalid_qr_sub') }}</p>
       <p class="pub-hint">{{ lang.t('verif.pub.scan_again') }}</p>
@@ -31,7 +31,7 @@
   <!-- ══ ERREUR RÉSEAU ══ -->
   @if (etat() === 'erreur_reseau') {
     <div class="verif-pub-card center-card">
-      <div class="pub-icon-big">📡</div>
+      <div class="pub-icon-big"><app-icon name="wifi" [size]="40"></app-icon></div>
       <h2 class="pub-titre reseau">{{ lang.t('verif.pub.server_down') }}</h2>
       <p class="pub-motif">{{ erreurMessage() }}</p>
       <button class="pub-btn-retry" (click)="retenter()">{{ lang.t('verif.pub.retry') }}</button>
@@ -43,7 +43,7 @@
     @let r = resultat();
     <div class="verif-pub-card" [ngClass]="bannerClass">
       <div class="pub-banner-top">
-        <span class="pub-badge-icon">🟢</span>
+        <span class="pub-badge-icon"><span class="status-dot status-dot--ok"></span></span>
         <div>
           <div class="pub-banner-titre">{{ lang.t('verif.pub.valid_banner') }}</div>
           <div class="pub-banner-sub">{{ lang.t('verif.pub.valid_access') }}</div>
@@ -96,7 +96,7 @@
     @let r = resultat();
     <div class="verif-pub-card" [ngClass]="bannerClass">
       <div class="pub-banner-top">
-        <span class="pub-badge-icon">🔴</span>
+        <span class="pub-badge-icon"><span class="status-dot status-dot--ko"></span></span>
         <div>
           <div class="pub-banner-titre">{{ lang.t('verif.pub.invalid_banner') }}</div>
           @if (r?.motifInvalidite) {

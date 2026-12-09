@@ -1,7 +1,7 @@
 <!-- ── EN-TÊTE ── -->
 <div class="hist-header">
   <div class="hist-header-left">
-    <h1 class="hist-title">📜 {{ lang.t('etu.pay.title') }}</h1>
+    <h1 class="hist-title"><app-icon name="history" [size]="18"></app-icon> {{ lang.t('etu.pay.title') }}</h1>
     <p class="hist-sub">{{ lang.t('etu.pay.sub') }}</p>
   </div>
   @if (!loading() && paiements().length > 0) {
@@ -20,7 +20,7 @@
 
 <!-- ── ACCÈS PAIEMENT QR ── -->
 <div class="qr-access-bar">
-  <span class="qr-access-icon">📱</span>
+  <span class="qr-access-icon"><app-icon name="phone" [size]="16"></app-icon></span>
   <div class="qr-access-body">
     <div class="qr-access-top">
       <strong>{{ lang.t('etu.pay.qr_title') }}</strong>
@@ -46,7 +46,7 @@
   @if (paiements().length === 0) {
     <!-- État vide -->
     <div class="empty-hist">
-      <span class="empty-icon">📜</span>
+      <span class="empty-icon"><app-icon name="history" [size]="18"></app-icon></span>
       <h3>{{ lang.t('etu.pay.empty') }}</h3>
       <p>{{ lang.t('etu.pay.empty_sub') }}</p>
     </div>
@@ -84,12 +84,12 @@
                 </td>
                 <td>
                   <div class="row-actions">
-                    <button class="icon-btn blue" (click)="voirRecu(p)" [title]="lang.t('etu.pay.see_detail')">👁</button>
+                    <button class="icon-btn blue" (click)="voirRecu(p)" [title]="lang.t('etu.pay.see_detail')"><app-icon name="eye" [size]="16"></app-icon></button>
                     @if (p.statut === 'PAYE') {
-                      <button class="icon-btn green" (click)="telechargerRecu(p)" [title]="lang.t('etu.pay.download')">🧾</button>
+                      <button class="icon-btn green" (click)="telechargerRecu(p)" [title]="lang.t('etu.pay.download')"><app-icon name="file-text" [size]="18"></app-icon></button>
                     }
                     @if (p.preuvePath) {
-                      <a class="icon-btn gray" [href]="getFileUrl(p.preuvePath)" download [title]="lang.t('etu.pay.download_proof')">📄</a>
+                      <a class="icon-btn gray" [href]="getFileUrl(p.preuvePath)" download [title]="lang.t('etu.pay.download_proof')"><app-icon name="file-text" [size]="18"></app-icon></a>
                     }
                   </div>
                 </td>
@@ -110,7 +110,7 @@
 
       <div class="modal-header">
         <h3>{{ lang.t('etu.pay.detail_type') }} #{{ recuAffiche()!.id }}</h3>
-        <button class="btn-close" (click)="fermerRecu()">✕</button>
+        <button class="btn-close" (click)="fermerRecu()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
 
       <div class="modal-body">

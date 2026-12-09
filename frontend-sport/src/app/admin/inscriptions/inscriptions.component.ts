@@ -2,11 +2,12 @@ import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { NgClass, DatePipe } from '@angular/common';
 import { UtilisateurService, Utilisateur } from '../../core/services/utilisateur.service';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-admin-inscriptions',
   standalone: true,
-  imports: [NgClass, DatePipe],
+  imports: [NgClass, DatePipe, IconComponent],
   templateUrl: './inscriptions.component.html',
   styleUrls: ['./inscriptions.component.css']
 })

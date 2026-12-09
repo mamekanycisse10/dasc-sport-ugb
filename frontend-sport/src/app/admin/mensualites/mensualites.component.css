@@ -16,7 +16,7 @@
   box-shadow: 0 4px 14px rgba(0,0,0,.1);
 }
 
-.stat-blue   { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
+.stat-blue   { background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700)); }
 .stat-green  { background: linear-gradient(135deg, #15803D, #22C55E); }
 .stat-red    { background: linear-gradient(135deg, #B91C1C, #EF4444); }
 .stat-teal   { background: linear-gradient(135deg, #0F766E, #14B8A6); }
@@ -51,7 +51,7 @@
   border: 1px solid var(--gray-200, #e2e8f0);
   border-radius: 14px;
   padding: 20px;
-  border-top: 3px solid #2563EB;
+  border-top: 3px solid var(--ugb-navy-700);
 }
 
 .qr-mois-title {

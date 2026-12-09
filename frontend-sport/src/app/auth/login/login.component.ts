@@ -8,11 +8,12 @@ import { LanguageService } from '../../core/services/language.service';
 import { GoogleAuthAngularService } from '../../core/services/google-auth.service';
 import { NativeAuthService } from '../../core/services/native-auth.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterLink, NgIf, ReactiveFormsModule],
+  imports: [RouterLink, NgIf, ReactiveFormsModule, IconComponent],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })

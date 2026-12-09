@@ -6,11 +6,12 @@ import { CoachService } from '../../core/services/coach.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Activite, Coach } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-activites-admin',
   standalone: true,
-  imports: [NgFor, NgIf, DecimalPipe, FormsModule, ReactiveFormsModule],
+  imports: [NgFor, NgIf, DecimalPipe, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './activites.component.html',
   styleUrls: ['./activites.component.css']
 })

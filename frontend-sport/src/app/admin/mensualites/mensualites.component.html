@@ -10,28 +10,28 @@
 @if (stats()) {
   <div class="stats-grid">
     <div class="stat-card stat-blue">
-      <div class="stat-icon">👥</div>
+      <div class="stat-icon"><app-icon name="users" [size]="18"></app-icon></div>
       <div class="stat-info">
         <p class="stat-label">{{ lang.t('adm.mens.stat_members') }}</p>
         <h3 class="stat-value">{{ stats()!.totalMembres }}</h3>
       </div>
     </div>
     <div class="stat-card stat-green">
-      <div class="stat-icon">✅</div>
+      <div class="stat-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
       <div class="stat-info">
         <p class="stat-label">{{ lang.t('adm.mens.stat_paid') }}</p>
         <h3 class="stat-value">{{ stats()!.payesCount }}</h3>
       </div>
     </div>
     <div class="stat-card stat-red">
-      <div class="stat-icon">❌</div>
+      <div class="stat-icon"><app-icon name="x-circle" [size]="18"></app-icon></div>
       <div class="stat-info">
         <p class="stat-label">{{ lang.t('adm.mens.stat_unpaid') }}</p>
         <h3 class="stat-value">{{ stats()!.impayesCount }}</h3>
       </div>
     </div>
     <div class="stat-card stat-teal">
-      <div class="stat-icon">💵</div>
+      <div class="stat-icon"><app-icon name="wallet" [size]="18"></app-icon></div>
       <div class="stat-info">
         <p class="stat-label">{{ lang.t('adm.mens.stat_collected') }}</p>
         <h3 class="stat-value">{{ stats()!.montantEncaisse | number:'1.0-0' }} F</h3>
@@ -45,7 +45,7 @@
       </div>
     </div>
     <div class="stat-card stat-purple">
-      <div class="stat-icon">📈</div>
+      <div class="stat-icon"><app-icon name="activity" [size]="18"></app-icon></div>
       <div class="stat-info">
         <p class="stat-label">{{ lang.t('adm.mens.stat_rate') }}</p>
         <h3 class="stat-value">{{ stats()!.tauxPaiement | number:'1.0-1' }}%</h3>
@@ -139,7 +139,7 @@
 
           <!-- Ajouter un QR -->
           <div class="qr-card qr-add">
-            <span style="font-size:2rem;">📱</span>
+            <span style="font-size:2rem;"><app-icon name="phone" [size]="16"></app-icon></span>
             <input class="form-control" type="number" min="1"
               [placeholder]="lang.t('adm.pay.qr_amount_ph')"
               [value]="nouveauQrMontant()"

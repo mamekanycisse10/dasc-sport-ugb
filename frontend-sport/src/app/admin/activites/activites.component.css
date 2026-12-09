@@ -2,7 +2,7 @@
 
 /* Bannière */
 .act-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -122,7 +122,7 @@
 
 .act-badge-level {
   background: #dbeafe;
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   font-size: .72rem;
   font-weight: 700;
   padding: 3px 10px;
@@ -173,7 +173,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: #fff;
   font-size: .72rem;
   font-weight: 700;
@@ -188,7 +188,7 @@
   font-size: .8rem;
   color: #475569;
   background: #fafafa;
-  border-left: 3px solid #2563EB;
+  border-left: 3px solid var(--ugb-navy-700);
   padding: 6px 10px;
   border-radius: 0 6px 6px 0;
   white-space: pre-line;
@@ -224,7 +224,7 @@
 .planning-row:not(.planning-row-header) .planning-day { background: #f8fafc; }
 
 .planning-row input.form-control { border: none; border-radius: 0; border-left: 1px solid #e2e8f0; }
-.planning-row input.form-control:focus { box-shadow: none; outline: 2px solid #2563EB; outline-offset: -2px; }
+.planning-row input.form-control:focus { box-shadow: none; outline: 2px solid var(--ugb-navy-700); outline-offset: -2px; }
 
 @media (max-width: 640px) {
   .act-banner { flex-direction: column; align-items: flex-start; gap: 16px; }

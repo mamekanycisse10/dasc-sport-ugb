@@ -8,11 +8,12 @@ import { AuthService } from '../../core/services/auth.service';
 import { Activite, Reservation } from '../../core/models/models';
 import { getCouleurActivite } from '../../core/utils/couleur-activite';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiant-activites',
   standalone: true,
-  imports: [NgClass, DecimalPipe, FormsModule],
+  imports: [NgClass, DecimalPipe, FormsModule, IconComponent],
   templateUrl: './activites.component.html',
   styleUrls: ['./activites.component.css']
 })
@@ -81,7 +82,7 @@ export class EtudiantActivitesComponent implements OnInit {
     if (n.includes('musculation'))
       return { imgUrl: 'assets/sports/musculation.jpg', gradient: 'linear-gradient(135deg,#1a1a2e,#374151)', emoji: '🏋️' };
     if (n.includes('fitness'))
-      return { imgUrl: 'assets/sports/fitness.jpg', gradient: 'linear-gradient(135deg,#0f172a,#1e3a5f)', emoji: '💪' };
+      return { imgUrl: 'assets/sports/fitness.jpg', gradient: 'linear-gradient(135deg,#0f172a,var(--ugb-navy-900))', emoji: '💪' };
     if (n.includes('futsal') || n.includes('foot'))
       return { imgUrl: 'assets/sports/futsal.jpg', gradient: 'linear-gradient(135deg,#14532d,#16a34a)', emoji: '⚽' };
     if (n.includes('basket'))
@@ -103,10 +104,10 @@ export class EtudiantActivitesComponent implements OnInit {
     if (n.includes('badminton'))
       return { imgUrl: 'assets/sports/badminton.jpg', gradient: 'linear-gradient(135deg,#14532d,#65a30d)', emoji: '🏸' };
     if (n.includes('cours'))
-      return { imgUrl: 'assets/sports/cours.jpg', gradient: 'linear-gradient(135deg,#1e3a5f,#2563eb)', emoji: '📋' };
+      return { imgUrl: 'assets/sports/cours.jpg', gradient: 'linear-gradient(135deg,var(--ugb-navy-900),var(--ugb-navy-700))', emoji: '📋' };
     if (n.includes('location'))
       return { imgUrl: 'assets/sports/location.jpg', gradient: 'linear-gradient(135deg,#1e293b,#475569)', emoji: '🏟️' };
-    return { imgUrl: 'assets/sports/sport.jpg', gradient: 'linear-gradient(135deg,#1e3a5f,#2563eb)', emoji: '🏅' };
+    return { imgUrl: 'assets/sports/sport.jpg', gradient: 'linear-gradient(135deg,var(--ugb-navy-900),var(--ugb-navy-700))', emoji: '🏅' };
   }
 
   formatDuree(heures: number | undefined): string {

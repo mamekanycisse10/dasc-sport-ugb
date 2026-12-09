@@ -1,7 +1,7 @@
 <!-- Bannière violette -->
 <div class="act-banner">
   <div>
-    <h1 class="act-title">🏋 {{ lang.t('adm.act.title') }}</h1>
+    <h1 class="act-title"><app-icon name="dumbbell" [size]="18"></app-icon> {{ lang.t('adm.act.title') }}</h1>
     <p class="act-sub">{{ filtered().length }} {{ lang.t('adm.act.found') }}</p>
   </div>
   <button class="act-add-btn" (click)="openAdd()">{{ lang.t('adm.act.add') }}</button>
@@ -10,14 +10,14 @@
 <!-- KPI -->
 <div class="kpi-row">
   <div class="kpi-card kpi-navy">
-    <div class="kpi-icon">🏋</div>
+    <div class="kpi-icon"><app-icon name="dumbbell" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ activites().length }}</div>
       <div class="kpi-label">{{ lang.t('adm.act.total') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-blue">
-    <div class="kpi-icon">🏆</div>
+    <div class="kpi-icon"><app-icon name="award" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ coachs().length }}</div>
       <div class="kpi-label">{{ lang.t('adm.act.coaches') }}</div>
@@ -28,7 +28,7 @@
 <!-- Recherche -->
 <div class="toolbar">
   <div class="search-box">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
     <input type="text" [placeholder]="lang.t('adm.act.search')"
       [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
   </div>
@@ -43,7 +43,7 @@
   </div>
 } @else if (filtered().length === 0) {
   <div class="act-empty">
-    <span>🏋</span>
+    <span><app-icon name="dumbbell" [size]="18"></app-icon></span>
     <p>{{ lang.t('adm.act.empty') }}</p>
   </div>
 } @else {
@@ -55,8 +55,8 @@
           <div class="act-card-top">
             <h3 class="act-nom">{{ a.nom }}</h3>
             <div class="act-card-actions">
-              <button class="act-btn edit" (click)="openEdit(a)" title="Modifier">✏️</button>
-              <button class="act-btn del" (click)="openDeleteConfirm(a)" title="Supprimer">🗑️</button>
+              <button class="act-btn edit" (click)="openEdit(a)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
+              <button class="act-btn del" (click)="openDeleteConfirm(a)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
             </div>
           </div>
 
@@ -69,7 +69,7 @@
               <span class="act-badge-level">{{ getNiveauLabel(a.niveau) }}</span>
             }
             @if (a.salle) {
-              <span class="act-badge-salle">📍 {{ a.salle }}</span>
+              <span class="act-badge-salle"><app-icon name="map-pin" [size]="16"></app-icon> {{ a.salle }}</span>
             }
           </div>
 
@@ -87,7 +87,7 @@
           }
 
           @if (a.horaire) {
-            <div class="act-horaire">🕐 {{ truncate(a._horaire, 60) }}</div>
+            <div class="act-horaire"><app-icon name="clock" [size]="16"></app-icon> {{ truncate(a._horaire, 60) }}</div>
           }
         </div>
         <!-- Pied de carte : publication -->
@@ -116,7 +116,7 @@
 @if (showDeleteConfirm()) {
   <div class="modal-overlay" (click)="cancelDelete()">
     <div class="confirm-modal" (click)="$event.stopPropagation()">
-      <div class="confirm-icon">⚠️</div>
+      <div class="confirm-icon"><app-icon name="alert-triangle" [size]="18"></app-icon></div>
       <h3 class="confirm-title">{{ lang.t('adm.act.delete_title') }}</h3>
       <p class="confirm-msg">
         {{ lang.t('adm.coach.delete_msg') }}<br>
@@ -137,7 +137,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ isEditing() ? lang.t('adm.act.modal_edit') : lang.t('adm.act.modal_add') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">

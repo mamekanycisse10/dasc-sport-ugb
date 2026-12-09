@@ -5,7 +5,7 @@
 }
 
 .user-header {
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: white;
   padding: 16px 0;
   box-shadow: 0 2px 8px rgba(30,58,95,.25);

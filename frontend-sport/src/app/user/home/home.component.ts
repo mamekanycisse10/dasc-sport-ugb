@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 interface Slide {
   image: string;
@@ -11,7 +12,7 @@ interface Slide {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

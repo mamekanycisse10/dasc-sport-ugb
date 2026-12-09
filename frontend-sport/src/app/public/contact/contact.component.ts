@@ -6,11 +6,12 @@ import { NavbarComponent } from '../navbar/navbar.component';
 import { MessageService } from '../../core/services/message.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [RouterLink, NgIf, FormsModule, ReactiveFormsModule, NavbarComponent],
+  imports: [RouterLink, NgIf, FormsModule, ReactiveFormsModule, NavbarComponent, IconComponent],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })

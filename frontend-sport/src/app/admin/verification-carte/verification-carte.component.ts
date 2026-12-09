@@ -13,6 +13,7 @@ import { DatePipe, NgClass } from '@angular/common';
 import { CarteMembre } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 interface VerificationResultat {
   accesAutorise: boolean;
@@ -38,7 +39,7 @@ type Etat = 'idle' | 'scanning' | 'loading' | 'result';
 @Component({
   selector: 'app-verification-carte',
   standalone: true,
-  imports: [FormsModule, NgClass, DatePipe],
+  imports: [FormsModule, NgClass, DatePipe, IconComponent],
   templateUrl: './verification-carte.component.html',
   styleUrls: ['./verification-carte.component.css']
 })

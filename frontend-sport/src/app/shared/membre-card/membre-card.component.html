@@ -43,19 +43,19 @@
 
             @if (carte.activitePrincipale) {
               <div class="info-row">
-                <span class="info-icon">🏋</span>
+                <span class="info-icon"><app-icon name="dumbbell" [size]="18"></app-icon></span>
                 <span class="info-text">{{ carte.activitePrincipale }}</span>
               </div>
             }
             @if (carte.faculte) {
               <div class="info-row">
-                <span class="info-icon">🎓</span>
+                <span class="info-icon"><app-icon name="graduation-cap" [size]="18"></app-icon></span>
                 <span class="info-text">{{ carte.faculte }}</span>
               </div>
             }
             @if (carte.matricule) {
               <div class="info-row">
-                <span class="info-icon">🪪</span>
+                <span class="info-icon"><app-icon name="id-card" [size]="18"></app-icon></span>
                 <span class="info-text mono">{{ carte.matricule }}</span>
               </div>
             }

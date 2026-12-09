@@ -318,7 +318,7 @@
 }
 
 .th-group-membre {
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: #fff;
   border-radius: 0;
 }
@@ -405,7 +405,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: #fff;
   font-size: .78rem;
   font-weight: 700;

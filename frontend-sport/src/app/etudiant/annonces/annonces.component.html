@@ -20,7 +20,7 @@
   </div>
 } @else if (annonces().length === 0) {
   <div class="empty-state">
-    <span class="empty-state-icon">📢</span>
+    <span class="empty-state-icon"><app-icon name="megaphone" [size]="18"></app-icon></span>
     <p>{{ lang.t('etu.annonces.empty') }}</p>
   </div>
 } @else {
@@ -33,7 +33,7 @@
               <span class="badge" [ngClass]="getTypeClass(annonce.type)">{{ getTypeLabel(annonce.type) }}</span>
             }
             @if (annonce.dateCreation) {
-              <span class="annonce-date">📅 {{ annonce.dateCreation | date:'dd/MM/yyyy' }}</span>
+              <span class="annonce-date"><app-icon name="calendar" [size]="18"></app-icon> {{ annonce.dateCreation | date:'dd/MM/yyyy' }}</span>
             }
           </div>
         </div>

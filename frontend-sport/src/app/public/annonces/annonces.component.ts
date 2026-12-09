@@ -7,6 +7,7 @@ import { EvenementCulturelService } from '../../core/services/evenement-culturel
 import { Annonce, EvenementCulturel } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { forkJoin } from 'rxjs';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 type UnifiedItem =
   | { kind: 'annonce';    data: Annonce;           sortDate: number }
@@ -15,7 +16,7 @@ type UnifiedItem =
 @Component({
   selector: 'app-annonces-public',
   standalone: true,
-  imports: [RouterLink, NgFor, NgIf, NgClass, DatePipe, SlicePipe, DecimalPipe, NavbarComponent],
+  imports: [RouterLink, NgFor, NgIf, NgClass, DatePipe, SlicePipe, DecimalPipe, NavbarComponent, IconComponent],
   templateUrl: './annonces.component.html',
   styleUrls: ['./annonces.component.css']
 })

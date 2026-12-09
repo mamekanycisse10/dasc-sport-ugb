@@ -1,7 +1,7 @@
 /* ═══ HISTORIQUE ═══ */
 
 .hist-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -39,8 +39,8 @@
 .hist-refresh-btn:hover { background: rgba(255, 255, 255, .25); }
 
 /* Accent sur le tableau */
-.ugb-table-wrapper { border-top: 3px solid #2563EB; }
+.ugb-table-wrapper { border-top: 3px solid var(--ugb-navy-700); }
 
-.ugb-table thead th { color: #1E3A5F; }
+.ugb-table thead th { color: var(--ugb-navy-900); }
 
 .details-text { font-size: .8rem; color: var(--gray-600); }

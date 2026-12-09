@@ -8,11 +8,12 @@ import { Etudiant, CarteMembre } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { MembreCardComponent } from '../../shared/membre-card/membre-card.component';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiants',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, FormsModule, ReactiveFormsModule, MembreCardComponent],
+  imports: [NgFor, NgIf, NgClass, FormsModule, ReactiveFormsModule, MembreCardComponent, IconComponent],
   templateUrl: './etudiants.component.html',
   styleUrls: ['./etudiants.component.css']
 })

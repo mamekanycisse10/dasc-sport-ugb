@@ -4,11 +4,12 @@ import { ReservationService } from '../../core/services/reservation.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Reservation } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiant-historique',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe],
+  imports: [NgFor, NgIf, NgClass, DatePipe, IconComponent],
   templateUrl: './historique.component.html',
   styleUrls: ['./historique.component.css']
 })

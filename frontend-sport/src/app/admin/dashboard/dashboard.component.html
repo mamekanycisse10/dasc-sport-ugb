@@ -24,7 +24,7 @@
 
     <div class="stat-card">
       <div class="icon-wrapper color-blue">
-        <span>👥</span>
+        <span><app-icon name="users" [size]="18"></app-icon></span>
       </div>
       <div class="stat-info">
         <span class="stat-value">{{ stats()?.totalEtudiants ?? '–' }}</span>
@@ -35,7 +35,7 @@
 
     <div class="stat-card">
       <div class="icon-wrapper color-orange">
-        <span>📅</span>
+        <span><app-icon name="calendar" [size]="18"></app-icon></span>
       </div>
       <div class="stat-info">
         <span class="stat-value">{{ stats()?.reservationsEnAttente ?? '–' }}</span>
@@ -46,7 +46,7 @@
 
     <div class="stat-card">
       <div class="icon-wrapper color-green">
-        <span>💬</span>
+        <span><app-icon name="message-square" [size]="18"></app-icon></span>
       </div>
       <div class="stat-info">
         <span class="stat-value">{{ stats()?.messagesNonLus ?? '–' }}</span>
@@ -57,7 +57,7 @@
 
     <div class="stat-card">
       <div class="icon-wrapper color-purple">
-        <span>📢</span>
+        <span><app-icon name="megaphone" [size]="18"></app-icon></span>
       </div>
       <div class="stat-info">
         <span class="stat-value">{{ stats()?.totalAnnonces ?? '–' }}</span>
@@ -81,7 +81,9 @@
         <ul class="activity-list">
           @for (item of activiteRecente(); track $index) {
             <li class="activity-item">
-              <span class="activity-icon {{ item.color }}">{{ item.icon }}</span>
+              <span class="activity-icon {{ item.color }}">
+                <app-icon [name]="item.icon" [size]="16"></app-icon>
+              </span>
               <span class="activity-text">{{ item.text }}</span>
               @if (item.date) {
                 <span class="activity-date">{{ item.date | date:'dd/MM' }}</span>
@@ -97,19 +99,19 @@
       <h2 class="section-title">{{ lang.t('adm.dash.quick') }}</h2>
       <div class="actions-grid">
         <a routerLink="/admin/etudiants/nouveau" class="action-btn blue">
-          <span class="action-icon">➕</span>
+          <span class="action-icon"><app-icon name="plus" [size]="18"></app-icon></span>
           <span>{{ lang.t('adm.dash.add_member') }}</span>
         </a>
         <a routerLink="/admin/reservations" class="action-btn orange">
-          <span class="action-icon">📋</span>
+          <span class="action-icon"><app-icon name="file-text" [size]="18"></app-icon></span>
           <span>{{ lang.t('adm.dash.manage_res') }}</span>
         </a>
         <a routerLink="/admin/messages" class="action-btn green">
-          <span class="action-icon">✉️</span>
+          <span class="action-icon"><app-icon name="mail" [size]="18"></app-icon></span>
           <span>{{ lang.t('adm.dash.view_msg') }}</span>
         </a>
         <a routerLink="/admin/annonces/nouvelle" class="action-btn purple">
-          <span class="action-icon">📣</span>
+          <span class="action-icon"><app-icon name="megaphone" [size]="18"></app-icon></span>
           <span>{{ lang.t('adm.dash.pub_ann_btn') }}</span>
         </a>
       </div>

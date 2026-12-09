@@ -6,11 +6,12 @@ import { ToastService } from '../../core/services/toast.service';
 import { Coach } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-coachs',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, FormsModule, ReactiveFormsModule],
+  imports: [NgFor, NgIf, NgClass, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './coachs.component.html',
   styleUrls: ['./coachs.component.css']
 })

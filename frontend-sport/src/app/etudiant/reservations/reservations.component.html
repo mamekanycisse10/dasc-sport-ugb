@@ -42,7 +42,7 @@
       } @else if (filtered().length === 0) {
         <tr>
           <td colspan="8" class="empty-state">
-            <span class="empty-state-icon">📅</span>
+            <span class="empty-state-icon"><app-icon name="calendar" [size]="18"></app-icon></span>
             <p>{{ lang.t('reserv.empty') }}</p>
           </td>
         </tr>
@@ -85,7 +85,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ isEditing() ? lang.t('reserv.modal_edit') : lang.t('reserv.modal_new') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">
@@ -95,7 +95,7 @@
               <input class="form-control" [class.error]="f('organisation').touched && f('organisation').invalid"
                 formControlName="organisation" [placeholder]="lang.t('reserv.org_ph')">
               @if (f('organisation').touched && f('organisation').errors?.['required']) {
-                <span class="form-error">⚠ {{ lang.t('common.req_short') }}</span>
+                <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.req_short') }}</span>
               }
             </div>
             <div class="form-group">
@@ -103,7 +103,7 @@
               <input class="form-control" [class.error]="f('responsable').touched && f('responsable').invalid"
                 formControlName="responsable" [placeholder]="lang.t('reserv.responsible_ph')">
               @if (f('responsable').touched && f('responsable').errors?.['required']) {
-                <span class="form-error">⚠ {{ lang.t('common.req_short') }}</span>
+                <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.req_short') }}</span>
               }
             </div>
             <div class="form-group">
@@ -115,7 +115,7 @@
               <input class="form-control" [class.error]="f('typeEvenement').touched && f('typeEvenement').invalid"
                 formControlName="typeEvenement" [placeholder]="lang.t('reserv.event_type_ph')">
               @if (f('typeEvenement').touched && f('typeEvenement').errors?.['required']) {
-                <span class="form-error">⚠ {{ lang.t('common.req_short') }}</span>
+                <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.req_short') }}</span>
               }
             </div>
             <div class="form-group" style="grid-column:1/-1;">
@@ -125,7 +125,7 @@
                 @for (e of typesEspace; track e) { <option [value]="e">{{ e }}</option> }
               </select>
               @if (f('typeEspace').touched && f('typeEspace').errors?.['required']) {
-                <span class="form-error">⚠ {{ lang.t('common.req_short') }}</span>
+                <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.req_short') }}</span>
               }
             </div>
             <div class="form-group" style="grid-column:1/-1;">
@@ -172,7 +172,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('reserv.detail_title') }}{{ detailReservation()!.id }}</h3>
-        <button class="btn-close" (click)="closeDetail()">✕</button>
+        <button class="btn-close" (click)="closeDetail()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">

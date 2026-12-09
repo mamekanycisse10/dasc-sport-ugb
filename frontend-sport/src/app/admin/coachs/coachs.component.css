@@ -2,7 +2,7 @@
 
 /* Bannière */
 .coach-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -60,7 +60,7 @@
 
 /* En-tête de carte */
 .coach-card-head {
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   padding: 22px 20px;
   display: flex;
   align-items: center;

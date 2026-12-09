@@ -1,7 +1,7 @@
 <!-- Bannière -->
 <div class="etu-banner">
   <div>
-    <h1 class="etu-title">👥 {{ lang.t('adm.etu.title') }}</h1>
+    <h1 class="etu-title"><app-icon name="users" [size]="18"></app-icon> {{ lang.t('adm.etu.title') }}</h1>
     <p class="etu-sub">{{ filtered().length }} {{ lang.t('adm.etu.found') }}</p>
   </div>
   <button class="etu-add-btn" (click)="openAdd()">{{ lang.t('adm.etu.add') }}</button>
@@ -10,28 +10,28 @@
 <!-- KPI -->
 <div class="kpi-row">
   <div class="kpi-card kpi-blue">
-    <div class="kpi-icon">👥</div>
+    <div class="kpi-icon"><app-icon name="users" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ etudiants().length }}</div>
       <div class="kpi-label">{{ lang.t('adm.etu.total') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-purple">
-    <div class="kpi-icon">🎓</div>
+    <div class="kpi-icon"><app-icon name="graduation-cap" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ listeEtudiants().length }}</div>
       <div class="kpi-label">{{ lang.t('adm.etu.tab_students') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-green">
-    <div class="kpi-icon">✅</div>
+    <div class="kpi-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ totalActifs() }}</div>
       <div class="kpi-label">{{ lang.t('adm.etu.active') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-orange">
-    <div class="kpi-icon">⏸️</div>
+    <div class="kpi-icon"><app-icon name="pause-circle" [size]="22"></app-icon></div>
     <div>
       <div class="kpi-value">{{ totalInactifs() }}</div>
       <div class="kpi-label">{{ lang.t('adm.etu.inactive') }}</div>
@@ -42,11 +42,11 @@
 <!-- Onglets -->
 <div class="member-tabs">
   <button class="member-tab" [class.active]="activeTab() === 'etudiants'" (click)="setTab('etudiants')">
-    🎓 {{ lang.t('adm.etu.tab_students') }}
+    <app-icon name="graduation-cap" [size]="18"></app-icon> {{ lang.t('adm.etu.tab_students') }}
     <span class="tab-count">{{ listeEtudiants().length }}</span>
   </button>
   <button class="member-tab" [class.active]="activeTab() === 'autres'" (click)="setTab('autres')">
-    👥 {{ lang.t('adm.etu.tab_others') }}
+    <app-icon name="users" [size]="18"></app-icon> {{ lang.t('adm.etu.tab_others') }}
     <span class="tab-count">{{ listeAutres().length }}</span>
   </button>
 </div>
@@ -54,7 +54,7 @@
 <!-- Toolbar -->
 <div class="toolbar">
   <div class="search-box">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
     <input type="text" [placeholder]="lang.t('adm.etu.search')" [value]="searchTerm()"
       (input)="searchTerm.set($any($event.target).value); page.set(1)">
   </div>
@@ -102,7 +102,7 @@
       } @else if (paginated().length === 0) {
         <tr>
           <td [attr.colspan]="colCount()" class="empty-state">
-            <span class="empty-state-icon">{{ activeTab() === 'etudiants' ? '🎓' : '👥' }}</span>
+            <span class="empty-state-icon">@if (activeTab() === 'etudiants') { <app-icon name="graduation-cap" [size]="22"></app-icon> } @else { <app-icon name="users" [size]="22"></app-icon> }</span>
             <p>{{ lang.t('adm.etu.empty') }}</p>
           </td>
         </tr>
@@ -136,9 +136,9 @@
             <td><span class="badge" [ngClass]="getStatutClass(e.statut || 'ACTIF')">{{ lang.t('etu.stat.' + (e.statut || 'ACTIF')) }}</span></td>
             <td>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-outline btn-sm" title="Voir la carte" (click)="voirCarte(e)">🎫</button>
-                <button class="btn btn-outline btn-sm" (click)="openEdit(e)">✏️</button>
-                <button class="btn btn-danger btn-sm" (click)="delete(e.id!)">🗑️</button>
+                <button class="btn btn-outline btn-sm" title="Voir la carte" (click)="voirCarte(e)"><app-icon name="ticket" [size]="18"></app-icon></button>
+                <button class="btn btn-outline btn-sm" (click)="openEdit(e)"><app-icon name="pencil" [size]="16"></app-icon></button>
+                <button class="btn btn-danger btn-sm" (click)="delete(e.id!)"><app-icon name="trash-2" [size]="16"></app-icon></button>
               </div>
             </td>
           </tr>
@@ -168,8 +168,8 @@
   <div class="modal-overlay" (click)="fermerCarte()">
     <div class="modal modal--carte" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h3>🎫 Carte de membre</h3>
-        <button class="btn-close" (click)="fermerCarte()">✕</button>
+        <h3><app-icon name="ticket" [size]="18"></app-icon> Carte de membre</h3>
+        <button class="btn-close" (click)="fermerCarte()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;">
         @if (loadingCarte()) {
@@ -190,7 +190,7 @@
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ isEditing() ? lang.t('adm.etu.modal_edit') : lang.t('adm.etu.modal_add') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">

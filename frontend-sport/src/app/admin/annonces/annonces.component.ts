@@ -5,11 +5,12 @@ import { AnnonceService } from '../../core/services/annonce.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Annonce } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-annonces-admin',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe, FormsModule, ReactiveFormsModule],
+  imports: [NgFor, NgIf, NgClass, DatePipe, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './annonces.component.html',
   styleUrls: ['./annonces.component.css']
 })

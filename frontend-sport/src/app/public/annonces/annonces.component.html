@@ -25,7 +25,7 @@
       </div>
     } @else if (items().length === 0) {
       <div class="empty-state">
-        <span class="empty-state-icon">📢</span>
+        <span class="empty-state-icon"><app-icon name="megaphone" [size]="18"></app-icon></span>
         <h3>{{ lang.t('pub.annonces.empty') }}</h3>
         <p>{{ lang.t('pub.annonces.empty_sub') }}</p>
       </div>
@@ -42,7 +42,7 @@
                     <span class="badge" [ngClass]="getTypeClass(a.type)">{{ getTypeLabel(a.type) }}</span>
                   }
                   @if (a.datePublication || a.dateCreation) {
-                    <span class="annonce-date">📅 {{ (a.datePublication || a.dateCreation) | date:'dd/MM/yyyy' }}</span>
+                    <span class="annonce-date"><app-icon name="calendar" [size]="18"></app-icon> {{ (a.datePublication || a.dateCreation) | date:'dd/MM/yyyy' }}</span>
                   }
                 </div>
               </div>
@@ -73,9 +73,9 @@
             <div class="annonce-card annonce-card--evenement">
               <div class="annonce-card-header">
                 <div class="annonce-meta">
-                  <span class="badge badge-purple">🎭 {{ e.categorie || 'Événement culturel' }}</span>
+                  <span class="badge badge-purple"><app-icon name="palette" [size]="18"></app-icon> {{ e.categorie || 'Événement culturel' }}</span>
                   @if (e.date) {
-                    <span class="annonce-date">📅 {{ e.date | date:'dd/MM/yyyy' }}</span>
+                    <span class="annonce-date"><app-icon name="calendar" [size]="18"></app-icon> {{ e.date | date:'dd/MM/yyyy' }}</span>
                   }
                 </div>
               </div>
@@ -87,10 +87,10 @@
                       <span class="evenement-meta-chip">⏰ {{ e.heureDebut }}{{ e.heureFin ? ' – ' + e.heureFin : '' }}</span>
                     }
                     @if (e.lieu) {
-                      <span class="evenement-meta-chip">📍 {{ e.lieu }}</span>
+                      <span class="evenement-meta-chip"><app-icon name="map-pin" [size]="16"></app-icon> {{ e.lieu }}</span>
                     }
                     @if (e.organisateur) {
-                      <span class="evenement-meta-chip">👤 {{ e.organisateur }}</span>
+                      <span class="evenement-meta-chip"><app-icon name="user" [size]="18"></app-icon> {{ e.organisateur }}</span>
                     }
                   </div>
                 }

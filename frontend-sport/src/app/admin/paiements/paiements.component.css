@@ -18,7 +18,7 @@
 
 .kpi-card.kpi-green  { background: linear-gradient(135deg, #15803D, #22C55E); }
 .kpi-card.kpi-orange { background: linear-gradient(135deg, #374151, #6B7280); }
-.kpi-card.kpi-blue   { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
+.kpi-card.kpi-blue   { background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700)); }
 
 .kpi-icon   { font-size: 2rem; }
 .kpi-value  { font-size: 1.6rem; font-weight: 800; line-height: 1; }
@@ -58,7 +58,7 @@
 }
 .tab-btn.active {
   background: #fff;
-  color: var(--primary, #1b3a6b);
+  color: var(--primary, var(--ugb-navy-900));
   box-shadow: 0 1px 4px rgba(0,0,0,.1);
   font-weight: 600;
 }
@@ -124,7 +124,7 @@
   height: 34px;
   border-radius: 50%;
   background: #dbeafe;
-  color: #1d4ed8;
+  color: var(--ugb-navy-800);
   font-size: .75rem;
   font-weight: 700;
   display: flex;
@@ -188,9 +188,9 @@
 }
 .pag-btn:disabled { opacity: .4; cursor: default; }
 .pag-btn.active {
-  background: var(--primary, #1b3a6b);
+  background: var(--primary, var(--ugb-navy-900));
   color: #fff;
-  border-color: var(--primary, #1b3a6b);
+  border-color: var(--primary, var(--ugb-navy-900));
 }
 .pag-btn:not(:disabled):not(.active):hover { background: #f1f5f9; }
 

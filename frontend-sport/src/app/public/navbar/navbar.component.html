@@ -11,7 +11,8 @@
       <a routerLink="/coachs" routerLinkActive="active" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.coaches') }}</a>
       <a routerLink="/annonces" routerLinkActive="active" class="navbar-link" (click)="mobileMenuOpen.set(false)">{{ lang.t('nav.announcements') }}</a>
       <a routerLink="/culture" routerLinkActive="active" class="navbar-link culture-nav-link" (click)="mobileMenuOpen.set(false)">
-        🎭 {{ lang.t('nav.culture') }}
+        <app-icon name="palette" [size]="16"></app-icon>
+        <span>{{ lang.t('nav.culture') }}</span>
         @if (cultureCount() > 0) {
           <span class="culture-badge">{{ cultureCount() > 9 ? '9+' : cultureCount() }}</span>
         }
@@ -29,23 +30,25 @@
               <div class="user-avatar">{{ getUserInitials() }}</div>
             }
             <span class="user-name">{{ authService.currentUser()?.prenom }}</span>
-            <span class="dropdown-arrow" [ngClass]="{ 'rotated': userDropdownOpen() }">▾</span>
+            <span class="dropdown-arrow" [ngClass]="{ 'rotated': userDropdownOpen() }">
+              <app-icon name="chevron-down" [size]="14"></app-icon>
+            </span>
           </button>
           @if (userDropdownOpen()) {
             <div class="user-dropdown-menu">
               <button class="user-dropdown-item" (click)="goToEspace()">
-                <span>👤</span>
+                <app-icon name="user" [size]="16"></app-icon>
                 <span>{{ authService.isAdmin() ? lang.t('nav.admin') : lang.t('nav.myspace') }}</span>
               </button>
               @if (authService.isAdmin()) {
                 <a routerLink="/admin/dashboard" class="user-dropdown-item" (click)="userDropdownOpen.set(false)">
-                  <span>📊</span>
+                  <app-icon name="layout-dashboard" [size]="16"></app-icon>
                   <span>{{ lang.t('nav.dashboard') }}</span>
                 </a>
               }
               <div class="dropdown-divider"></div>
               <button class="user-dropdown-item danger" (click)="logout()">
-                <span>🚪</span>
+                <app-icon name="log-out" [size]="16"></app-icon>
                 <span>{{ lang.t('nav.logout') }}</span>
               </button>
             </div>

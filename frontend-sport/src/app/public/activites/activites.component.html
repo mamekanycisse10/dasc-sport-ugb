@@ -12,7 +12,7 @@
   <div class="container">
     <div class="filters-bar">
       <div class="search-box">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
         <input type="text" [placeholder]="lang.t('pub.activites.search_ph')"
           [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
       </div>
@@ -50,7 +50,7 @@
       </div>
     } @else if (filtered().length === 0) {
       <div class="empty-state">
-        <span class="empty-state-icon">🏋</span>
+        <span class="empty-state-icon"><app-icon name="dumbbell" [size]="18"></app-icon></span>
         <h3>{{ lang.t('pub.activites.none_found') }}</h3>
         <p>{{ lang.t('pub.activites.change_filters') }}</p>
         <button class="btn btn-primary" (click)="searchTerm.set(''); filterNiveau.set('')">
@@ -122,7 +122,7 @@
           <span style="font-size:2rem;">{{ getActivityIcon(selectedActivite()!.nom) }}</span>
           <h3 style="color:#fff;margin:0;">{{ selectedActivite()!.nom }}</h3>
         </div>
-        <button class="btn-close" (click)="closeDetail()" style="color:#fff;opacity:0.8;">✕</button>
+        <button class="btn-close" (click)="closeDetail()" style="color:#fff;opacity:0.8;"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <div class="detail-grid">

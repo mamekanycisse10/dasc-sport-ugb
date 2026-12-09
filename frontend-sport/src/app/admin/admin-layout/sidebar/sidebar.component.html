@@ -1,61 +1,77 @@
 <aside class="sidebar">
   <div class="sidebar-header">
-    <h2>Salle de Sport</h2>
+    <div class="sidebar-brand-mark">
+      <app-icon name="dumbbell" [size]="22" className="brand-icon"></app-icon>
+    </div>
+    <div>
+      <h2>Salle de Sport</h2>
+      <p class="sidebar-brand-sub">DASC · UGB</p>
+    </div>
   </div>
 
   <nav class="sidebar-nav">
     <ul>
       <li>
         <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          📊 {{ lang.t('admin.nav.dashboard') }}
+          <app-icon name="layout-dashboard" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.dashboard') }}</span>
         </a>
       </li>
       <li class="nav-section-label">{{ lang.t('admin.nav.section.people') }}</li>
       <li>
         <a routerLink="/admin/etudiants" routerLinkActive="active">
-          👥 {{ lang.t('admin.nav.students') }}
+          <app-icon name="graduation-cap" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.students') }}</span>
         </a>
       </li>
       <li>
         <a routerLink="/admin/utilisateurs" routerLinkActive="active">
-          🔑 {{ lang.t('admin.nav.users') }}
+          <app-icon name="users" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.users') }}</span>
         </a>
       </li>
       <li class="nav-section-label">{{ lang.t('admin.nav.section.content') }}</li>
       <li>
         <a routerLink="/admin/activites" routerLinkActive="active">
-          🏃 {{ lang.t('admin.nav.activities') }}
+          <app-icon name="dumbbell" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.activities') }}</span>
         </a>
       </li>
       <li>
         <a routerLink="/admin/coachs" routerLinkActive="active">
-          🎽 {{ lang.t('admin.nav.coaches') }}
+          <app-icon name="user" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.coaches') }}</span>
         </a>
       </li>
       <li>
         <a routerLink="/admin/annonces" routerLinkActive="active">
-          📢 {{ lang.t('admin.nav.announcements') }}
+          <app-icon name="megaphone" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.announcements') }}</span>
         </a>
       </li>
       <li class="nav-section-label">{{ lang.t('admin.nav.section.monitoring') }}</li>
       <li>
         <a routerLink="/admin/reservations" routerLinkActive="active">
-          📅 {{ lang.t('admin.nav.reservations') }}
+          <app-icon name="calendar" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.reservations') }}</span>
         </a>
       </li>
       <li>
         <a routerLink="/admin/paiements" routerLinkActive="active">
-          💰 {{ lang.t('admin.nav.payments') }}
+          <app-icon name="credit-card" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.payments') }}</span>
         </a>
       </li>
       <li>
         <a routerLink="/admin/messages" routerLinkActive="active">
-          ✉️ {{ lang.t('admin.nav.messages') }}
+          <app-icon name="mail" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.messages') }}</span>
         </a>
       </li>
       <li>
         <a routerLink="/admin/historique" routerLinkActive="active">
-          📋 {{ lang.t('admin.nav.history') }}
+          <app-icon name="history" [size]="18"></app-icon>
+          <span>{{ lang.t('admin.nav.history') }}</span>
         </a>
       </li>
     </ul>

@@ -10,13 +10,13 @@
 <div class="member-type-tabs">
   <button class="mtype-tab" [class.mtype-active]="memberTypeTab() === 'ETUDIANT'"
     (click)="setMemberTypeTab('ETUDIANT')">
-    <span class="mtype-icon">🎓</span>
+    <span class="mtype-icon"><app-icon name="graduation-cap" [size]="18"></app-icon></span>
     <span class="mtype-label">{{ lang.t('adm.insc.act.tab_students') }}</span>
     <span class="mtype-badge">{{ etudiantCount() }}</span>
   </button>
   <button class="mtype-tab" [class.mtype-active]="memberTypeTab() === 'AUTRE'"
     (click)="setMemberTypeTab('AUTRE')">
-    <span class="mtype-icon">👥</span>
+    <span class="mtype-icon"><app-icon name="users" [size]="18"></app-icon></span>
     <span class="mtype-label">{{ lang.t('adm.insc.act.tab_others') }}</span>
     <span class="mtype-badge">{{ autreMeembreCount() }}</span>
   </button>
@@ -25,7 +25,7 @@
 <!-- ══ KPI ══ -->
 <div class="kpi-row">
   <div class="kpi-card kpi-blue">
-    <div class="kpi-icon">📋</div>
+    <div class="kpi-icon"><app-icon name="file-text" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ totalInscriptions() }}</div>
       <div class="kpi-label">{{ lang.t('adm.insc.act.total') }}</div>
@@ -39,14 +39,14 @@
     </div>
   </div>
   <div class="kpi-card kpi-green">
-    <div class="kpi-icon">✅</div>
+    <div class="kpi-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ validees() }}</div>
       <div class="kpi-label">{{ lang.t('adm.insc.act.validated') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-red">
-    <div class="kpi-icon">❌</div>
+    <div class="kpi-icon"><app-icon name="x-circle" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ refusees() }}</div>
       <div class="kpi-label">{{ lang.t('adm.insc.act.refused') }}</div>
@@ -78,7 +78,7 @@
       title="Sélectionner le mois et l'année"
       (change)="onMoisAnneeChange($any($event.target).value)">
     <div class="search-box">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
       <input type="text" [placeholder]="lang.t('adm.insc.act.search_ph')"
         [value]="searchTerm()" (input)="setSearch($any($event.target).value)">
     </div>
@@ -103,10 +103,10 @@
           <th [attr.colspan]="memberTypeTab() === 'ETUDIANT' ? 3 : 2" class="th-group th-group-membre">{{ lang.t('adm.insc.act.col_member') }}</th>
           <th colspan="4" class="th-group th-group-inscription">{{ lang.t('adm.insc.act.col_inscription') }}</th>
           <th colspan="12" class="th-group th-group-mensualites">
-            📅 Mensualités {{ suiviAnnee() }}
+            <app-icon name="calendar" [size]="18"></app-icon> Mensualités {{ suiviAnnee() }}
             @if (loadingSuivi()) { <span class="loading-dot">…</span> }
           </th>
-          <th class="th-group th-group-actions">⚙️ Actions</th>
+          <th class="th-group th-group-actions"><app-icon name="settings" [size]="18"></app-icon> Actions</th>
         </tr>
         <!-- Ligne 2 : Colonnes -->
         <tr class="thead-cols">
@@ -137,7 +137,7 @@
         } @else if (mergedPaginated().length === 0) {
           <tr>
             <td [attr.colspan]="memberTypeTab() === 'ETUDIANT' ? 20 : 19" class="empty-cell">
-              <span class="empty-icon">📋</span>
+              <span class="empty-icon"><app-icon name="file-text" [size]="18"></app-icon></span>
               <p>{{ lang.t('adm.insc.act.empty') }}</p>
             </td>
           </tr>
@@ -171,7 +171,7 @@
 
               <!-- ─── Activité ─── -->
               <td class="cell-activite">
-                <span class="activite-tag">🏋 {{ row.inscription.activiteNom || '—' }}</span>
+                <span class="activite-tag"><app-icon name="dumbbell" [size]="18"></app-icon> {{ row.inscription.activiteNom || '—' }}</span>
               </td>
 
               <!-- ─── Prix ─── -->
@@ -223,31 +223,31 @@
                       (click)="valider(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
                       title="Valider">
-                      @if (updatingId() === row.inscription.id) { ⏳ } @else { ✔ }
+                      @if (updatingId() === row.inscription.id) { ⏳ } @else { <app-icon name="check" [size]="16"></app-icon> }
                     </button>
                     <button class="btn btn-danger btn-xs"
                       (click)="refuser(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
                       title="Refuser">
-                      @if (updatingId() === row.inscription.id) { ⏳ } @else { ✘ }
+                      @if (updatingId() === row.inscription.id) { <app-icon name="refresh-cw" [size]="14"></app-icon> } @else { <app-icon name="x" [size]="14"></app-icon> }
                     </button>
                   } @else if (row.inscription.statut === 'VALIDEE') {
                     <button class="btn btn-outline btn-xs btn-warning-outline"
                       (click)="refuser(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
                       title="Révoquer">
-                      ↩
+                      <app-icon name="arrow-left" [size]="16"></app-icon>
                     </button>
                   } @else if (row.inscription.statut === 'REFUSEE') {
                     <button class="btn btn-outline btn-xs btn-success-outline"
                       (click)="valider(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
                       title="Valider quand même">
-                      ✔
+                      <app-icon name="check" [size]="16"></app-icon>
                     </button>
                   }
-                  <button class="btn-icon-hist" (click)="openHistoriqueFromRow(row)" title="Historique mensualités">📋</button>
-                  <button class="btn-icon-del"  (click)="requestDelete(row.inscription)" title="Supprimer">🗑</button>
+                  <button class="btn-icon-hist" (click)="openHistoriqueFromRow(row)" title="Historique mensualités"><app-icon name="file-text" [size]="18"></app-icon></button>
+                  <button class="btn-icon-del"  (click)="requestDelete(row.inscription)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
 
@@ -291,7 +291,7 @@
             </p>
           }
         </div>
-        <button class="btn-close" (click)="closePayer()">✕</button>
+        <button class="btn-close" (click)="closePayer()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="formPaiement" (ngSubmit)="submitPaiement()">
         <div class="modal-body">
@@ -359,7 +359,7 @@
             <p class="modal-sub">{{ historiqueEtudiant()!.etudiantPrenom }} {{ historiqueEtudiant()!.etudiantNom }}</p>
           }
         </div>
-        <button class="btn-close" (click)="closeHistorique()">✕</button>
+        <button class="btn-close" (click)="closeHistorique()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         @if (loadingHistorique()) {
@@ -411,7 +411,7 @@
     <div class="modal modal-sm" (click)="$event.stopPropagation()">
       <div class="modal-header" style="background:var(--danger);border-radius:12px 12px 0 0;">
         <h3 style="color:#fff;margin:0;">{{ lang.t('adm.insc.act.delete_title') }}</h3>
-        <button class="btn-close" (click)="cancelDelete()" style="color:#fff;">✕</button>
+        <button class="btn-close" (click)="cancelDelete()" style="color:#fff;"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body" style="text-align:center;padding:28px 24px;">
         <p style="margin-bottom:8px;font-weight:600;">{{ lang.t('adm.insc.act.delete_sub') }}</p>

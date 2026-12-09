@@ -8,11 +8,12 @@ import { ToastService } from '../../core/services/toast.service';
 import { UtilisateurService } from '../../core/services/utilisateur.service';
 import { LanguageService } from '../../core/services/language.service';
 import { InscriptionService } from '../../core/services/inscription.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, NgIf, NgClass, DatePipe],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, NgIf, NgClass, DatePipe, IconComponent],
   templateUrl: './admin-layout.component.html',
   styleUrls: ['./admin-layout.component.css']
 })

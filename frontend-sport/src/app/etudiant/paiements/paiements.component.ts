@@ -9,6 +9,7 @@ import { Paiement, Etudiant } from '../../core/models/models';
 import { environment } from '../../../environments/environment';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 const PRIMARY_RGB: [number, number, number]   = [27, 58, 107];
 const SECONDARY_RGB: [number, number, number] = [16, 185, 129];
@@ -16,7 +17,7 @@ const SECONDARY_RGB: [number, number, number] = [16, 185, 129];
 @Component({
   selector: 'app-etudiant-paiements',
   standalone: true,
-  imports: [NgClass, DatePipe, DecimalPipe],
+  imports: [NgClass, DatePipe, DecimalPipe, IconComponent],
   templateUrl: './paiements.component.html',
   styleUrls: ['./paiements.component.css']
 })

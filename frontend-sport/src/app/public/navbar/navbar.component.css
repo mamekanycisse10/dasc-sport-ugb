@@ -3,7 +3,7 @@
   top: 0;
   z-index: 200;
   background: var(--white);
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid rgba(197,155,39,0.22);
   box-shadow: 0 1px 8px rgba(0,0,0,0.06);
 }
 
@@ -54,7 +54,7 @@
 .navbar-link:hover,
 .navbar-link.active {
   color: var(--primary);
-  background: rgba(30,58,95,0.08);
+  background: rgba(11,37,69,0.06);
 }
 
 .navbar-actions {
@@ -87,7 +87,7 @@
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--primary);
+  border: 2px solid var(--ugb-gold-500);
   display: block;
 }
 
@@ -288,7 +288,7 @@
   height: 18px;
   padding: 0 4px;
   border-radius: 50px;
-  background: #EF4444;
+  background: var(--ugb-gold-600); color:#fff;
   color: #fff;
   font-size: 0.62rem;
   font-weight: 700;

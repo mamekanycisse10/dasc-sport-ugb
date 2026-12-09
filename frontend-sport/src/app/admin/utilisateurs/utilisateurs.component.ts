@@ -5,13 +5,14 @@ import { UtilisateurService, Utilisateur } from '../../core/services/utilisateur
 import { AuthService } from '../../core/services/auth.service';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 type Filtre = 'tous' | 'en-ligne' | 'hors-ligne' | 'admin' | 'etudiants';
 
 @Component({
   selector: 'app-utilisateurs',
   standalone: true,
-  imports: [NgClass, DatePipe, FormsModule],
+  imports: [NgClass, DatePipe, FormsModule, IconComponent],
   templateUrl: './utilisateurs.component.html',
   styleUrls: ['./utilisateurs.component.css']
 })

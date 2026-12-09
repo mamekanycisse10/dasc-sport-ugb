@@ -5,11 +5,12 @@ import { PaiementService } from '../../core/services/paiement.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LanguageService } from '../../core/services/language.service';
 import { MensualiteStats, QrCodeWave, WaveConfig } from '../../core/models/models';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-mensualites-admin',
   standalone: true,
-  imports: [NgIf, NgClass, DecimalPipe, DatePipe],
+  imports: [NgIf, NgClass, DecimalPipe, DatePipe, IconComponent],
   templateUrl: './mensualites.component.html',
   styleUrls: ['./mensualites.component.css']
 })

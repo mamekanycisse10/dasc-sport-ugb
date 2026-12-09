@@ -14,7 +14,7 @@
       </div>
 
       <div class="student-badge">
-        <span>🎓</span>
+        <span><app-icon name="graduation-cap" [size]="18"></app-icon></span>
         <span>{{ lang.t('login.badge') }}</span>
       </div>
 
@@ -48,13 +48,13 @@
 
           @if (emailCtrl.touched && emailCtrl.errors?.['required']) {
             <span class="form-error">
-              ⚠ {{ lang.t('login.email_req') }}
+              <app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('login.email_req') }}
             </span>
           }
 
           @if (emailCtrl.touched && emailCtrl.errors?.['email']) {
             <span class="form-error">
-              ⚠ {{ lang.t('login.email_invalid') }}
+              <app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('login.email_invalid') }}
             </span>
           }
         </div>
@@ -80,14 +80,14 @@
               class="password-toggle"
               (click)="showPassword.update(v => !v)"
             >
-              {{ showPassword() ? '🙈' : '👁' }}
+              @if (showPassword()) { <app-icon name="eye-off" [size]="16"></app-icon> } @else { <app-icon name="eye" [size]="16"></app-icon> }
             </button>
 
           </div>
 
           @if (passwordCtrl.touched && passwordCtrl.errors?.['required']) {
             <span class="form-error">
-              ⚠ {{ lang.t('login.pwd_req') }}
+              <app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('login.pwd_req') }}
             </span>
           }
         </div>
@@ -178,7 +178,7 @@
           routerLink="/admin/login"
           class="admin-link"
         >
-          🔐 {{ lang.t('login.admin') }}
+          <app-icon name="lock" [size]="18"></app-icon> {{ lang.t('login.admin') }}
         </a>
 
         <a

@@ -19,7 +19,7 @@
   </div>
 } @else if (sorted().length === 0) {
   <div class="empty-state">
-    <span class="empty-state-icon">📜</span>
+    <span class="empty-state-icon"><app-icon name="history" [size]="18"></app-icon></span>
     <p>{{ lang.t('historique.empty') }}</p>
     <p style="font-size:0.85rem;">{{ lang.t('historique.empty_sub') }}</p>
   </div>
@@ -37,18 +37,18 @@
               <span class="badge" [ngClass]="getStatutClass(res.statut || '')">{{ getStatutLabel(res.statut || '') }}</span>
             </div>
             @if (res.dateReservation) {
-              <span class="timeline-date">📅 {{ res.dateReservation | date:'dd/MM/yyyy à HH:mm' }}</span>
+              <span class="timeline-date"><app-icon name="calendar" [size]="18"></app-icon> {{ res.dateReservation | date:'dd/MM/yyyy à HH:mm' }}</span>
             }
             @if (res.activite) {
               <div class="timeline-details">
                 @if (res.activite.coach) {
-                  <span>👤 {{ res.activite.coach.prenom }} {{ res.activite.coach.nom }}</span>
+                  <span><app-icon name="user" [size]="18"></app-icon> {{ res.activite.coach.prenom }} {{ res.activite.coach.nom }}</span>
                 }
                 @if (res.activite.horaire) {
-                  <span>🕐 {{ res.activite['_horaire'] }}</span>
+                  <span><app-icon name="clock" [size]="16"></app-icon> {{ res.activite['_horaire'] }}</span>
                 }
                 @if (res.activite.prix) {
-                  <span>💰 {{ res.activite.prix }} FCFA</span>
+                  <span><app-icon name="wallet" [size]="18"></app-icon> {{ res.activite.prix }} FCFA</span>
                 }
               </div>
             }

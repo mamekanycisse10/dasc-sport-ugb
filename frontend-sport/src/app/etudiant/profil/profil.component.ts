@@ -7,11 +7,12 @@ import { ToastService } from '../../core/services/toast.service';
 import { Etudiant } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-profil',
   standalone: true,
-  imports: [NgIf, NgClass, FormsModule, ReactiveFormsModule],
+  imports: [NgIf, NgClass, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './profil.component.html',
   styleUrls: ['./profil.component.css']
 })

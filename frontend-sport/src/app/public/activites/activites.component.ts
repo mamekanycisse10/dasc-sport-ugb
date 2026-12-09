@@ -9,11 +9,12 @@ import { InscriptionService } from '../../core/services/inscription.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Activite } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-activites-public',
   standalone: true,
-  imports: [RouterLink, NgFor, NgIf, NgClass, DecimalPipe, SlicePipe, FormsModule, NavbarComponent],
+  imports: [RouterLink, NgFor, NgIf, NgClass, DecimalPipe, SlicePipe, FormsModule, NavbarComponent, IconComponent],
   templateUrl: './activites.component.html',
   styleUrls: ['./activites.component.css']
 })
@@ -94,7 +95,7 @@ export class ActivitesPublicComponent implements OnInit {
     if (n.includes('musculation'))
       return { imgUrl: 'assets/sports/musculation.jpg', gradient: 'linear-gradient(135deg,#1a1a2e,#374151)', emoji: '🏋️' };
     if (n.includes('fitness'))
-      return { imgUrl: 'assets/sports/fitness.jpg', gradient: 'linear-gradient(135deg,#0f172a,#1e3a5f)', emoji: '💪' };
+      return { imgUrl: 'assets/sports/fitness.jpg', gradient: 'linear-gradient(135deg,#0f172a,var(--ugb-navy-900))', emoji: '💪' };
     if (n.includes('futsal') || n.includes('foot'))
       return { imgUrl: 'assets/sports/futsal.jpg', gradient: 'linear-gradient(135deg,#14532d,#16a34a)', emoji: '⚽' };
     if (n.includes('basket'))
@@ -116,16 +117,16 @@ export class ActivitesPublicComponent implements OnInit {
     if (n.includes('badminton'))
       return { imgUrl: 'assets/sports/badminton.jpg', gradient: 'linear-gradient(135deg,#14532d,#65a30d)', emoji: '🏸' };
     if (n.includes('cours'))
-      return { imgUrl: 'assets/sports/cours.jpg', gradient: 'linear-gradient(135deg,#1e3a5f,#2563eb)', emoji: '📋' };
+      return { imgUrl: 'assets/sports/cours.jpg', gradient: 'linear-gradient(135deg,var(--ugb-navy-900),var(--ugb-navy-700))', emoji: '📋' };
     if (n.includes('location'))
       return { imgUrl: 'assets/sports/location.jpg', gradient: 'linear-gradient(135deg,#1e293b,#475569)', emoji: '🏟️' };
-    return { imgUrl: 'assets/sports/sport.jpg', gradient: 'linear-gradient(135deg,#1e3a5f,#2563eb)', emoji: '🏅' };
+    return { imgUrl: 'assets/sports/sport.jpg', gradient: 'linear-gradient(135deg,var(--ugb-navy-900),var(--ugb-navy-700))', emoji: '🏅' };
   }
 
   getActivityGradient(nom: string): string {
     const n = nom?.toLowerCase() || '';
     if (n.includes('yoga')) return 'linear-gradient(135deg, #7C3AED, #A855F7)';
-    if (n.includes('musculation') || n.includes('fitness')) return 'linear-gradient(135deg, #1B3A6B, #2563EB)';
+    if (n.includes('musculation') || n.includes('fitness')) return 'linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700))';
     if (n.includes('football')) return 'linear-gradient(135deg, #059669, #10B981)';
     if (n.includes('basket')) return 'linear-gradient(135deg, #D97706, #F59E0B)';
     if (n.includes('tennis')) return 'linear-gradient(135deg, #DC2626, #EF4444)';
@@ -133,7 +134,7 @@ export class ActivitesPublicComponent implements OnInit {
     if (n.includes('boxe') || n.includes('karate')) return 'linear-gradient(135deg, #9D174D, #EC4899)';
     if (n.includes('danse')) return 'linear-gradient(135deg, #B45309, #F59E0B)';
     const colors = [
-      'linear-gradient(135deg, #1B3A6B, #2563EB)',
+      'linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700))',
       'linear-gradient(135deg, #059669, #34D399)',
       'linear-gradient(135deg, #7C3AED, #A78BFA)',
       'linear-gradient(135deg, #D97706, #FCD34D)',

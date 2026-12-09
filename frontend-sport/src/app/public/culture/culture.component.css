@@ -1,6 +1,6 @@
 /* ===== HERO ===== */
 .culture-hero {
-  background: linear-gradient(145deg, #132744 0%, #1E3A5F 42%, #2563EB 100%);
+  background: linear-gradient(145deg, #081C34 0%, var(--ugb-navy-900) 42%, var(--ugb-navy-700) 100%);
   color: var(--white);
   padding: 80px 24px;
   text-align: center;
@@ -79,7 +79,7 @@
 .event-card-header {
   height: 180px;
   position: relative;
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   display: flex;
   align-items: center;
   justify-content: center;

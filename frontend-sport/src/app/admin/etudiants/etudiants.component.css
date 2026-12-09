@@ -2,7 +2,7 @@
 
 /* Bannière d'en-tête */
 .etu-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -69,13 +69,13 @@
 }
 
 .member-tab:hover {
-  color: #2563eb;
+  color: var(--ugb-navy-700);
   background: rgba(37,99,235,.05);
 }
 
 .member-tab.active {
-  color: #2563eb;
-  border-bottom-color: #2563eb;
+  color: var(--ugb-navy-700);
+  border-bottom-color: var(--ugb-navy-700);
   background: rgba(37,99,235,.06);
 }
 
@@ -95,7 +95,7 @@
 
 .member-tab.active .tab-count {
   background: rgba(37,99,235,.15);
-  color: #2563eb;
+  color: var(--ugb-navy-700);
 }
 
 /* ═══ TYPE BADGE ═══ */
@@ -108,7 +108,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   background: rgba(37,99,235,.08);
-  color: #2563eb;
+  color: var(--ugb-navy-700);
   white-space: nowrap;
 }
 
@@ -135,7 +135,7 @@
 
 /* Tableau avec accent bleu */
 .ugb-table-wrapper {
-  border-top: 3px solid #2563eb;
+  border-top: 3px solid var(--ugb-navy-700);
 }
 
 .ugb-table thead {
@@ -143,7 +143,7 @@
 }
 
 .ugb-table thead th {
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   border-bottom-color: rgba(37,99,235,.2);
 }
 
@@ -153,8 +153,8 @@
 
 /* Pagination active en bleu */
 .page-btn.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--ugb-navy-700);
+  border-color: var(--ugb-navy-700);
 }
 
 @media (max-width: 640px) {

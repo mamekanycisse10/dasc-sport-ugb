@@ -16,7 +16,7 @@
         <div class="contact-form-card">
           @if (sent()) {
             <div class="success-state">
-              <div class="success-icon">✅</div>
+              <div class="success-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
               <h3>{{ lang.t('contact.success') }}</h3>
               <p>{{ lang.t('contact.success_desc') }}</p>
               <button class="btn btn-primary" (click)="resetForm()">{{ lang.t('contact.send_another') }}</button>
@@ -34,7 +34,7 @@
                   <input class="form-control" [class.error]="f('nomExpediteur').invalid && f('nomExpediteur').touched"
                     formControlName="nomExpediteur" placeholder="Aminata Fall">
                   @if (f('nomExpediteur').invalid && f('nomExpediteur').touched) {
-                    <span class="form-error">⚠ {{ lang.t('common.required') }}</span>
+                    <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.required') }}</span>
                   }
                 </div>
                 <div class="form-group">
@@ -42,7 +42,7 @@
                   <input class="form-control" [class.error]="f('emailExpediteur').invalid && f('emailExpediteur').touched"
                     formControlName="emailExpediteur" type="email" placeholder="aminata@ugb.edu.sn">
                   @if (f('emailExpediteur').invalid && f('emailExpediteur').touched) {
-                    <span class="form-error">⚠ {{ lang.t('common.required') }}</span>
+                    <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.required') }}</span>
                   }
                 </div>
               </div>
@@ -52,7 +52,7 @@
                 <input class="form-control" [class.error]="f('sujet').invalid && f('sujet').touched"
                   formControlName="sujet" [placeholder]="lang.t('contact.msg_placeholder')">
                 @if (f('sujet').invalid && f('sujet').touched) {
-                  <span class="form-error">⚠ {{ lang.t('common.required') }}</span>
+                  <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.required') }}</span>
                 }
               </div>
 
@@ -61,7 +61,7 @@
                 <textarea class="form-control" [class.error]="f('contenu').invalid && f('contenu').touched"
                   formControlName="contenu" rows="6" [placeholder]="lang.t('contact.msg_detail')"></textarea>
                 @if (f('contenu').invalid && f('contenu').touched) {
-                  <span class="form-error">⚠ {{ lang.t('common.required') }}</span>
+                  <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('common.required') }}</span>
                 }
               </div>
 
@@ -69,7 +69,7 @@
                 @if (sending()) {
                   <span class="spinner-sm"></span> {{ lang.t('contact.sending') }}
                 } @else {
-                  ✉️ {{ lang.t('contact.btn') }}
+                  <app-icon name="mail" [size]="18"></app-icon> {{ lang.t('contact.btn') }}
                 }
               </button>
             </form>
@@ -83,28 +83,28 @@
           <p class="contact-info-desc">{{ lang.t('contact.info_desc') }}</p>
           <div class="info-list">
             <div class="info-item">
-              <div class="info-icon info-icon-blue">📍</div>
+              <div class="info-icon info-icon-blue"><app-icon name="map-pin" [size]="16"></app-icon></div>
               <div class="info-content">
                 <strong>{{ lang.t('contact.address') }}</strong>
                 <p>Université Gaston Berger<br>Saint-Louis, Sénégal</p>
               </div>
             </div>
             <div class="info-item">
-              <div class="info-icon info-icon-green">📞</div>
+              <div class="info-icon info-icon-green"><app-icon name="phone" [size]="16"></app-icon></div>
               <div class="info-content">
                 <strong>{{ lang.t('contact.phone') }}</strong>
                 <p>+221 77 XXX XX XX</p>
               </div>
             </div>
             <div class="info-item">
-              <div class="info-icon info-icon-purple">📧</div>
+              <div class="info-icon info-icon-purple"><app-icon name="mail" [size]="16"></app-icon></div>
               <div class="info-content">
                 <strong>{{ lang.t('contact.email_label') }}</strong>
                 <p>salledesportdasc&#64;gmail.com</p>
               </div>
             </div>
             <div class="info-item">
-              <div class="info-icon info-icon-orange">🕐</div>
+              <div class="info-icon info-icon-orange"><app-icon name="clock" [size]="16"></app-icon></div>
               <div class="info-content">
                 <strong>{{ lang.t('contact.hours') }}</strong>
                 <p>{{ lang.t('contact.hours_val') }}<br>{{ lang.t('contact.hours_sun') }}</p>
@@ -114,7 +114,7 @@
         </div>
         <div class="map-placeholder">
           <div class="map-inner">
-            <span class="map-pin">📍</span>
+            <span class="map-pin"><app-icon name="map-pin" [size]="16"></app-icon></span>
             <p>Campus UGB, Saint-Louis</p>
             <small>Université Gaston Berger</small>
           </div>

@@ -6,6 +6,7 @@ import { MensualiteService } from '../../core/services/mensualite.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 import {
   InscriptionActivite,
   MensualiteSuivi,
@@ -24,7 +25,7 @@ interface MergedRow {
 @Component({
   selector: 'app-inscriptions-activites-admin',
   standalone: true,
-  imports: [NgClass, DatePipe, DecimalPipe, FormsModule, ReactiveFormsModule],
+  imports: [NgClass, DatePipe, DecimalPipe, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './inscriptions-activites.component.html',
   styleUrls: ['./inscriptions-activites.component.css']
 })

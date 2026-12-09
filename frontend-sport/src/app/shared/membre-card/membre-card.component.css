@@ -73,7 +73,7 @@
   flex-shrink: 0;
   color: white;
   /* Couleur par défaut — remplacée par les thèmes */
-  background: linear-gradient(135deg, #132744 0%, #1E3A5F 50%, #2563EB 100%);
+  background: linear-gradient(135deg, #081C34 0%, var(--ugb-navy-900) 50%, var(--ugb-navy-700) 100%);
 }
 
 .recto-logo-area {
@@ -141,7 +141,7 @@
   align-items: center;
   justify-content: center;
   /* Par défaut bleu — remplacé par le thème */
-  background: linear-gradient(135deg, #1E3A5F, #2563EB);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
 }
 
 .photo-img {
@@ -182,7 +182,7 @@
   font-family: 'Courier New', monospace;
   letter-spacing: 0.06em;
   margin: 0 0 5px;
-  color: #2563EB; /* Par défaut bleu */
+  color: var(--ugb-navy-700); /* Par défaut bleu */
 }
 
 .member-badge {
@@ -193,7 +193,7 @@
   border-radius: 100px;
   margin-bottom: 6px;
   background: rgba(37, 99, 235, 0.1); /* Par défaut bleu */
-  color: #1D4ED8;
+  color: var(--ugb-navy-800);
 }
 
 .info-row {
@@ -274,7 +274,7 @@
   flex-shrink: 0;
   color: white;
   text-align: center;
-  background: linear-gradient(135deg, #132744 0%, #1E3A5F 50%, #2563EB 100%);
+  background: linear-gradient(135deg, #081C34 0%, var(--ugb-navy-900) 50%, var(--ugb-navy-700) 100%);
 }
 
 .verso-org {
@@ -396,18 +396,18 @@
 /* — Bleu (Homme / M) ---------------------------------------- */
 .card-recto--blue .recto-header,
 .card-verso--blue .verso-header {
-  background: linear-gradient(135deg, #132744 0%, #1E3A5F 50%, #2563EB 100%);
+  background: linear-gradient(135deg, #081C34 0%, var(--ugb-navy-900) 50%, var(--ugb-navy-700) 100%);
 }
-.card-recto--blue .photo-wrap    { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
-.card-recto--blue .member-numero { color: #2563EB; }
-.card-recto--blue .member-badge  { background: rgba(37, 99, 235, 0.1); color: #1D4ED8; }
+.card-recto--blue .photo-wrap    { background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700)); }
+.card-recto--blue .member-numero { color: var(--ugb-navy-700); }
+.card-recto--blue .member-badge  { background: rgba(37, 99, 235, 0.1); color: var(--ugb-navy-800); }
 
 /* Pied de carte ACTIF en bleu pour les hommes */
 .card-recto--blue .recto-footer--ACTIVE {
   background: #eff6ff;
   border-top-color: #93c5fd;
 }
-.card-recto--blue .recto-footer--ACTIVE .statut-label { color: #1d4ed8; }
+.card-recto--blue .recto-footer--ACTIVE .statut-label { color: var(--ugb-navy-800); }
 
 /* — Vert (Femme / F) ---------------------------------------- */
 .card-recto--green .recto-header,

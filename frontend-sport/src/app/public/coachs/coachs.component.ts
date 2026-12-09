@@ -6,11 +6,12 @@ import { CoachService } from '../../core/services/coach.service';
 import { Coach } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-coachs-public',
   standalone: true,
-  imports: [RouterLink, NgFor, NgIf, NavbarComponent],
+  imports: [RouterLink, NgFor, NgIf, NavbarComponent, IconComponent],
   templateUrl: './coachs.component.html',
   styleUrls: ['./coachs.component.css']
 })
@@ -45,7 +46,7 @@ export class CoachsPublicComponent implements OnInit {
 
   getAvatarColor(coach: Coach): string {
     const colors = [
-      { bg: 'rgba(27,58,107,0.15)', color: '#1B3A6B' },
+      { bg: 'rgba(27,58,107,0.15)', color: 'var(--ugb-navy-900)' },
       { bg: 'rgba(16,185,129,0.15)', color: '#059669' },
       { bg: 'rgba(124,58,237,0.15)', color: '#7C3AED' },
       { bg: 'rgba(249,115,22,0.15)', color: '#EA580C' },

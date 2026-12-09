@@ -11,6 +11,7 @@ import { ActiviteService } from '../../core/services/activite.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Paiement, Reservation, Etudiant, Activite, QrCodeWave, WaveConfig } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 type Tri = 'date' | 'montant' | 'etudiant';
 const PRIMARY_RGB: [number, number, number] = [27, 58, 107];
@@ -18,7 +19,7 @@ const PRIMARY_RGB: [number, number, number] = [27, 58, 107];
 @Component({
   selector: 'app-paiements',
   standalone: true,
-  imports: [NgClass, DatePipe, DecimalPipe, FormsModule, ReactiveFormsModule],
+  imports: [NgClass, DatePipe, DecimalPipe, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './paiements.component.html',
   styleUrls: ['./paiements.component.css']
 })

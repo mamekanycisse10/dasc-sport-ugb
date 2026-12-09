@@ -10,7 +10,7 @@
 <!-- KPI -->
 <div class="kpi-row">
   <div class="kpi-card kpi-green">
-    <div class="kpi-icon">💰</div>
+    <div class="kpi-icon"><app-icon name="wallet" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ totalRevenus() | number }} FCFA</div>
       <div class="kpi-label">{{ lang.t('adm.pay.total') }}</div>
@@ -24,7 +24,7 @@
     </div>
   </div>
   <div class="kpi-card kpi-blue">
-    <div class="kpi-icon">✅</div>
+    <div class="kpi-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ countByStatut('PAYE') }}</div>
       <div class="kpi-label">{{ lang.t('adm.pay.paid') }}</div>
@@ -45,7 +45,7 @@
     }
   </div>
   <div class="search-box">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
     <input type="text" [placeholder]="lang.t('adm.pay.search')"
       [value]="searchTerm()" (input)="setSearch($any($event.target).value)">
   </div>
@@ -73,7 +73,7 @@
         } @else if (paginated().length === 0) {
           <tr>
             <td colspan="6" class="empty-cell">
-              <span style="font-size:2rem;">💳</span>
+              <span style="font-size:2rem;"><app-icon name="credit-card" [size]="18"></app-icon></span>
               <p>{{ lang.t('adm.pay.empty') }}</p>
             </td>
           </tr>
@@ -92,8 +92,8 @@
               <td><span class="badge" [ngClass]="getStatutClass(p.statut)">{{ getStatutLabel(p.statut) }}</span></td>
               <td>
                 <div class="row-actions">
-                  <button class="icon-btn blue" (click)="openDetail(p)" title="Voir le détail">👁</button>
-                  <button class="icon-btn red" (click)="requestDelete(p)" title="Supprimer">🗑</button>
+                  <button class="icon-btn blue" (click)="openDetail(p)" title="Voir le détail"><app-icon name="eye" [size]="16"></app-icon></button>
+                  <button class="icon-btn red" (click)="requestDelete(p)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
             </tr>
@@ -165,7 +165,7 @@
 
           <!-- Ajouter un QR -->
           <div class="qr-card qr-add">
-            <span style="font-size:2rem;">📱</span>
+            <span style="font-size:2rem;"><app-icon name="phone" [size]="16"></app-icon></span>
             <input class="form-control" type="number" min="1" [placeholder]="lang.t('adm.pay.qr_amount_ph')"
               [value]="nouveauQrMontant()" (input)="nouveauQrMontant.set($any($event.target).value ? +$any($event.target).value : null)">
             <label class="btn btn-outline btn-sm qr-btn">
@@ -186,7 +186,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('adm.pay.new_title') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">
@@ -271,7 +271,7 @@
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('adm.pay.detail_title') }}{{ detailPaiement()!.id }}</h3>
-        <button class="btn-close" (click)="closeDetail()">✕</button>
+        <button class="btn-close" (click)="closeDetail()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <div class="detail-grid">
@@ -338,7 +338,7 @@
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('adm.pay.delete_title') }}</h3>
-        <button class="btn-close" (click)="cancelDelete()">✕</button>
+        <button class="btn-close" (click)="cancelDelete()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <p>{{ lang.t('adm.pay.delete_confirm') }} <strong>#{{ deleteTarget()!.id }}</strong> {{ lang.t('adm.pay.delete_of') }} <strong>{{ deleteTarget()!.etudiantPrenom }} {{ deleteTarget()!.etudiantNom }}</strong> ?</p>

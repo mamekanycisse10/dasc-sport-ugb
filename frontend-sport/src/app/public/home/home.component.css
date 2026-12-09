@@ -1040,7 +1040,7 @@
 
 /* ===== TÉMOIGNAGES DYNAMIQUES ===== */
 .btn-temoignage {
-  background: linear-gradient(135deg, #1B3A6B 0%, #2563eb 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   color: #fff;
   border: none;
   padding: 14px 32px;
@@ -1079,7 +1079,7 @@
 .modal-temoin-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 22px 28px;
-  background: linear-gradient(135deg, #1B3A6B 0%, #2563eb 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   color: #fff;
 }
 .modal-temoin-header h3 { margin: 0; font-size: 1.2rem; font-weight: 700; }
@@ -1099,7 +1099,7 @@
   padding: 10px 14px; font-size: 0.95rem; width: 100%; box-sizing: border-box;
   outline: none; transition: border-color 0.2s; resize: vertical; font-family: inherit;
 }
-.input-temoin:focus { border-color: #2563eb; }
+.input-temoin:focus { border-color: var(--ugb-navy-700); }
 
 /* Étoiles interactives */
 .star-rating { display: flex; gap: 6px; }
@@ -1112,7 +1112,7 @@
 .star-pick:hover { transform: scale(1.2); }
 
 .btn-temoin-submit {
-  background: linear-gradient(135deg, #1B3A6B 0%, #2563eb 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   color: #fff; border: none;
   padding: 13px 28px; border-radius: 10px;
   font-size: 1rem; font-weight: 700; cursor: pointer;

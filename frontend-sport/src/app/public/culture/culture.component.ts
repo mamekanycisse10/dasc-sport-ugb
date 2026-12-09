@@ -10,11 +10,12 @@ import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LanguageService } from '../../core/services/language.service';
 import { EvenementCulturel } from '../../core/models/models';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-culture',
   standalone: true,
-  imports: [NgIf, NgClass, DatePipe, DecimalPipe, RouterLink, FormsModule, NavbarComponent],
+  imports: [NgIf, NgClass, DatePipe, DecimalPipe, RouterLink, FormsModule, NavbarComponent, IconComponent],
   templateUrl: './culture.component.html',
   styleUrls: ['./culture.component.css']
 })

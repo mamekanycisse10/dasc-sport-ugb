@@ -6,11 +6,12 @@ import { EtudiantService } from '../../core/services/etudiant.service';
 import { LanguageService } from '../../core/services/language.service';
 import { CultureNotificationService } from '../../core/services/culture-notification.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, NgIf, NgClass],
+  imports: [RouterLink, RouterLinkActive, NgIf, NgClass, IconComponent],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })

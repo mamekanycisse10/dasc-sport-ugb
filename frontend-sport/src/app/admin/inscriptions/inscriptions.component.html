@@ -3,27 +3,27 @@
     <h1 class="page-title">{{ lang.t('adm.insc.title') }}</h1>
     <p class="page-subtitle">{{ lang.t('adm.insc.sub') }}</p>
   </div>
-  <button class="btn btn-outline" (click)="load()">🔄 {{ lang.t('adm.refresh') }}</button>
+  <button class="btn btn-outline" (click)="load()"><app-icon name="refresh-cw" [size]="16"></app-icon> {{ lang.t('adm.refresh') }}</button>
 </div>
 
 <!-- Stats cards -->
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
   <div class="stat-card">
-    <div class="stat-icon" style="background:rgba(37,99,235,0.1);color:#2563eb;">👥</div>
+    <div class="stat-icon" style="background:rgba(37,99,235,0.1);color:#2563eb;"><app-icon name="users" [size]="18"></app-icon></div>
     <div class="stat-info">
       <p class="stat-label">{{ lang.t('adm.insc.total') }}</p>
       <h3 class="stat-value">{{ total() }}</h3>
     </div>
   </div>
   <div class="stat-card">
-    <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;">🟢</div>
+    <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><span class="status-dot status-dot--ok"></span></div>
     <div class="stat-info">
       <p class="stat-label">{{ lang.t('adm.insc.connected') }}</p>
       <h3 class="stat-value">{{ actifs() }}</h3>
     </div>
   </div>
   <div class="stat-card">
-    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;">🔑</div>
+    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><app-icon name="lock" [size]="18"></app-icon></div>
     <div class="stat-info">
       <p class="stat-label">{{ lang.t('adm.insc.connexions') }}</p>
       <h3 class="stat-value">{{ totalConnexions() }}</h3>
@@ -51,7 +51,7 @@
       } @else if (utilisateurs().length === 0) {
         <tr>
           <td colspan="6" class="empty-state">
-            <span class="empty-state-icon">👥</span>
+            <span class="empty-state-icon"><app-icon name="users" [size]="18"></app-icon></span>
             <p>{{ lang.t('adm.insc.empty') }}</p>
           </td>
         </tr>

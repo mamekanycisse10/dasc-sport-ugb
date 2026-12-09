@@ -1,6 +1,6 @@
 :host {
-  --navy:    #1E3A5F;
-  --blue:    #2563EB;
+  --navy:    var(--ugb-navy-900);
+  --blue:    var(--ugb-navy-700);
   --green:   #22C55E;
   --green-d: #15803D;
   --gray:    #6B7280;
@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, var(--navy) 0%, #1e4fa0 100%);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--ugb-navy-700) 100%);
   color: #fff;
   border-radius: var(--radius);
   padding: 24px 28px;
@@ -241,10 +241,10 @@
 
 .action-icon { font-size: 1.4rem; }
 
-.action-btn.blue   { background: #dbeafe; color: #1E3A5F; }
+.action-btn.blue   { background: #dbeafe; color: var(--ugb-navy-900); }
 .action-btn.orange { background: #f1f5f9; color: #374151; }
 .action-btn.green  { background: #dcfce7; color: #15803D; }
-.action-btn.purple { background: #dbeafe; color: #2563EB; }
+.action-btn.purple { background: #dbeafe; color: var(--ugb-navy-700); }
 
 /* ── Tableau réservations ── */
 .reservations-section { margin-top: 0; }
@@ -286,7 +286,7 @@
   height: 32px;
   border-radius: 50%;
   background: #dbeafe;
-  color: #1d4ed8;
+  color: var(--ugb-navy-800);
   font-size: .78rem;
   font-weight: 700;
   display: flex;

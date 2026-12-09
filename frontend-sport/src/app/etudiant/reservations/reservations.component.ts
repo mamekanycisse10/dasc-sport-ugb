@@ -7,11 +7,12 @@ import { ToastService } from '../../core/services/toast.service';
 import { Reservation } from '../../core/models/models';
 import { parseReservationNotes, buildReservationNotes, splitDateHeure } from '../../core/utils/reservation-notes';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiant-reservations',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe, FormsModule, ReactiveFormsModule],
+  imports: [NgFor, NgIf, NgClass, DatePipe, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './reservations.component.html',
   styleUrls: ['./reservations.component.css']
 })

@@ -2,7 +2,7 @@
 
 /* Bannière */
 .mbr-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -43,7 +43,7 @@
 .content { padding: 0; }
 
 .content h1 {
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   margin-bottom: 20px;
   font-family: 'Poppins', sans-serif;
 }
@@ -75,7 +75,7 @@
 }
 
 .members-table th {
-  background: #1E3A5F;
+  background: var(--ugb-navy-900);
   color: #fff;
   padding: 12px 16px;
   text-align: left;
@@ -118,7 +118,7 @@
 
 /* Boutons actions */
 .btn-add {
-  background: #1E3A5F;
+  background: var(--ugb-navy-900);
   color: #fff;
   border: none;
   padding: 10px 20px;
@@ -129,11 +129,11 @@
   margin-bottom: 20px;
   transition: background .2s;
 }
-.btn-add:hover { background: #132744; }
+.btn-add:hover { background: #081C34; }
 
 .btn-edit {
   background: #dbeafe;
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   border: none;
   padding: 6px 12px;
   border-radius: 6px;
@@ -179,7 +179,7 @@
 }
 
 .modal-content h2 {
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   margin-top: 0;
   margin-bottom: 24px;
   font-family: 'Poppins', sans-serif;
@@ -210,7 +210,7 @@
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #2563EB;
+  border-color: var(--ugb-navy-700);
   box-shadow: 0 0 0 3px rgba(37,99,235,.12);
 }
 
@@ -234,7 +234,7 @@
 .btn-cancel:hover { background: #e2e8f0; }
 
 .btn-save {
-  background: #1E3A5F;
+  background: var(--ugb-navy-900);
   color: #fff;
   border: none;
   padding: 10px 20px;
@@ -243,4 +243,4 @@
   font-weight: 600;
   transition: background .2s;
 }
-.btn-save:hover { background: #132744; }
+.btn-save:hover { background: #081C34; }

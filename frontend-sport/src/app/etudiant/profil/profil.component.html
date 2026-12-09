@@ -26,12 +26,12 @@
         }
         <div class="profil-avatar-overlay">
           <label class="photo-overlay-btn" [class.photo-loading]="uploading()" [title]="lang.t('profil.change_photo_title')">
-            @if (uploading()) { ⏳ } @else { 📷 }
+            @if (uploading()) { ⏳ } @else { <app-icon name="camera" [size]="18"></app-icon> }
             <input type="file" accept="image/*" style="display:none" (change)="onPhotoSelected($event)" [disabled]="uploading() || deleting()">
           </label>
           @if (photoUrl()) {
             <button class="photo-overlay-btn photo-delete-btn" (click)="removePhoto()" [disabled]="deleting() || uploading()">
-              @if (deleting()) { ⏳ } @else { 🗑️ }
+              @if (deleting()) { ⏳ } @else { <app-icon name="trash-2" [size]="16"></app-icon> }
             </button>
           }
         </div>

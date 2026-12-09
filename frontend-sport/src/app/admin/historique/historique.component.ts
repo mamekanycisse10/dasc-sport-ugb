@@ -5,11 +5,12 @@ import { HistoriqueService } from '../../core/services/historique.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Historique } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-historique',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe, FormsModule],
+  imports: [NgFor, NgIf, NgClass, DatePipe, FormsModule, IconComponent],
   templateUrl: './historique.component.html',
   styleUrls: ['./historique.component.css']
 })

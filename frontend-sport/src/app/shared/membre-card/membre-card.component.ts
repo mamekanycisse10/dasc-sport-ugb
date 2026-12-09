@@ -3,11 +3,12 @@ import { NgIf, DatePipe } from '@angular/common';
 import { CarteMembre } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { environment } from '../../../environments/environment';
+import { IconComponent } from '../ui/icon/icon.component';
 
 @Component({
   selector: 'app-membre-card',
   standalone: true,
-  imports: [NgIf, DatePipe],
+  imports: [NgIf, DatePipe, IconComponent],
   templateUrl: './membre-card.component.html',
   styleUrls: ['./membre-card.component.css']
 })

@@ -1,7 +1,7 @@
 <!-- Bannière verte -->
 <div class="coach-banner">
   <div>
-    <h1 class="coach-title">🎽 {{ lang.t('adm.coach.title') }}</h1>
+    <h1 class="coach-title"><app-icon name="user" [size]="18"></app-icon> {{ lang.t('adm.coach.title') }}</h1>
     <p class="coach-sub">{{ filtered().length }} {{ lang.t('adm.coach.found') }}</p>
   </div>
   <button class="coach-add-btn" (click)="openAdd()">{{ lang.t('adm.coach.add') }}</button>
@@ -10,21 +10,21 @@
 <!-- KPI -->
 <div class="kpi-row">
   <div class="kpi-card kpi-green">
-    <div class="kpi-icon">🎽</div>
+    <div class="kpi-icon"><app-icon name="user" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ coachs().length }}</div>
       <div class="kpi-label">{{ lang.t('adm.coach.total') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-navy">
-    <div class="kpi-icon">✅</div>
+    <div class="kpi-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
     <div>
       <div class="kpi-value">{{ totalActifs() }}</div>
       <div class="kpi-label">{{ lang.t('adm.coach.active') }}</div>
     </div>
   </div>
   <div class="kpi-card kpi-orange">
-    <div class="kpi-icon">⏸️</div>
+    <div class="kpi-icon"><app-icon name="pause-circle" [size]="22"></app-icon></div>
     <div>
       <div class="kpi-value">{{ coachs().length - totalActifs() }}</div>
       <div class="kpi-label">{{ lang.t('adm.coach.inactive') }}</div>
@@ -35,7 +35,7 @@
 <!-- Recherche -->
 <div class="toolbar">
   <div class="search-box">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
     <input type="text" [placeholder]="lang.t('adm.coach.search')"
       [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
   </div>
@@ -50,7 +50,7 @@
   </div>
 } @else if (filtered().length === 0) {
   <div class="coach-empty">
-    <span>🎽</span>
+    <span><app-icon name="user" [size]="18"></app-icon></span>
     <p>{{ lang.t('adm.coach.empty') }}</p>
   </div>
 } @else {
@@ -66,7 +66,7 @@
             }
             <div class="profil-avatar-overlay">
               <label class="photo-overlay-btn" (click)="$event.stopPropagation()">
-                @if (uploadingPhotoId() === c.id) { ⏳ } @else { 📷 }
+                @if (uploadingPhotoId() === c.id) { ⏳ } @else { <app-icon name="camera" [size]="18"></app-icon> }
                 <input type="file" accept="image/*" style="display:none"
                   (change)="onPhotoSelected(c.id!, $event)"
                   [disabled]="uploadingPhotoId() === c.id || deletingPhotoId() === c.id">
@@ -75,7 +75,7 @@
                 <button class="photo-overlay-btn"
                   (click)="$event.stopPropagation(); removePhoto(c.id!)"
                   [disabled]="deletingPhotoId() === c.id || uploadingPhotoId() === c.id">
-                  @if (deletingPhotoId() === c.id) { ⏳ } @else { 🗑️ }
+                  @if (deletingPhotoId() === c.id) { ⏳ } @else { <app-icon name="trash-2" [size]="16"></app-icon> }
                 </button>
               }
             </div>
@@ -90,10 +90,10 @@
             <div class="coach-row"><span>⏱</span><span>{{ c.experience }} {{ lang.t('adm.coach.experience_suffix') }}</span></div>
           }
           @if (c.email) {
-            <div class="coach-row"><span>✉️</span><span>{{ c.email }}</span></div>
+            <div class="coach-row"><span><app-icon name="mail" [size]="18"></app-icon></span><span>{{ c.email }}</span></div>
           }
           @if (c.telephone) {
-            <div class="coach-row"><span>📱</span><span>{{ c.telephone }}</span></div>
+            <div class="coach-row"><span><app-icon name="phone" [size]="16"></app-icon></span><span>{{ c.telephone }}</span></div>
           }
         </div>
         <div class="coach-card-foot">
@@ -103,8 +103,8 @@
               {{ c.statut === 'ACTIF' ? lang.t('adm.active') : lang.t('adm.inactive') }}
             </span>
             <div class="foot-actions">
-              <button class="icon-btn icon-btn--edit" (click)="openEdit(c)" title="Modifier">✏️</button>
-              <button class="icon-btn icon-btn--del" (click)="openDeleteConfirm(c)" title="Supprimer">🗑️</button>
+              <button class="icon-btn icon-btn--edit" (click)="openEdit(c)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
+              <button class="icon-btn icon-btn--del" (click)="openDeleteConfirm(c)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
             </div>
           </div>
           <!-- Publication -->
@@ -134,7 +134,7 @@
 <!-- LIGHTBOX -->
 @if (zoomedPhoto()) {
   <div class="lightbox-overlay" (click)="zoomedPhoto.set(null)">
-    <button class="lightbox-close" (click)="zoomedPhoto.set(null)">✕</button>
+    <button class="lightbox-close" (click)="zoomedPhoto.set(null)"><app-icon name="x" [size]="16"></app-icon></button>
     <img class="lightbox-img" [src]="zoomedPhoto()!" alt="Photo" (click)="$event.stopPropagation()">
   </div>
 }
@@ -143,7 +143,7 @@
 @if (showDeleteConfirm()) {
   <div class="modal-overlay" (click)="cancelDelete()">
     <div class="confirm-modal" (click)="$event.stopPropagation()">
-      <div class="confirm-icon">⚠️</div>
+      <div class="confirm-icon"><app-icon name="alert-triangle" [size]="18"></app-icon></div>
       <h3 class="confirm-title">{{ lang.t('adm.coach.delete_title') }}</h3>
       <p class="confirm-msg">
         {{ lang.t('adm.coach.delete_msg') }}<br>
@@ -164,7 +164,7 @@
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ isEditing() ? lang.t('adm.coach.modal_edit') : lang.t('adm.coach.modal_add') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">

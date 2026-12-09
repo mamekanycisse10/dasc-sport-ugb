@@ -1,10 +1,10 @@
 <!-- Bannière ardoise -->
 <div class="hist-banner">
   <div>
-    <h1 class="hist-title">📋 {{ lang.t('adm.hist.title') }}</h1>
+    <h1 class="hist-title"><app-icon name="file-text" [size]="18"></app-icon> {{ lang.t('adm.hist.title') }}</h1>
     <p class="hist-sub">{{ historique().length }} {{ lang.t('adm.hist.found') }}</p>
   </div>
-  <button class="hist-refresh-btn" (click)="load()">🔄 {{ lang.t('adm.hist.refresh') }}</button>
+  <button class="hist-refresh-btn" (click)="load()"><app-icon name="refresh-cw" [size]="16"></app-icon> {{ lang.t('adm.hist.refresh') }}</button>
 </div>
 
 <div class="toolbar">
@@ -34,7 +34,7 @@
           <tr><td colspan="6"><div class="skeleton" style="height:40px;"></div></td></tr>
         }
       } @else if (paginated().length === 0) {
-        <tr><td colspan="6" class="empty-state"><span class="empty-state-icon">📜</span><p>{{ lang.t('adm.hist.empty') }}</p></td></tr>
+        <tr><td colspan="6" class="empty-state"><span class="empty-state-icon"><app-icon name="history" [size]="18"></app-icon></span><p>{{ lang.t('adm.hist.empty') }}</p></td></tr>
       } @else {
         @for (h of paginated(); track h.id) {
           <tr>
@@ -48,7 +48,7 @@
               </span>
             </td>
             <td>
-              <button class="btn btn-danger btn-sm" (click)="delete(h.id!)">🗑️</button>
+              <button class="btn btn-danger btn-sm" (click)="delete(h.id!)"><app-icon name="trash-2" [size]="16"></app-icon></button>
             </td>
           </tr>
         }

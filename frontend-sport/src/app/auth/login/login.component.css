@@ -36,6 +36,7 @@
   padding: 40px;
   box-shadow: 0 25px 60px rgba(0,0,0,0.3);
   animation: scaleIn 0.3s ease;
+  border-top: 4px solid var(--ugb-gold-500, #C59B27);
 }
 
 .auth-logo {
@@ -184,6 +185,41 @@
   }
 }
 
+@media (max-height: 850px) and (min-width: 481px) {
+  .auth-page {
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .auth-card {
+    padding: 28px 32px;
+  }
+  .auth-logo {
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+  }
+  .logo-ugb {
+    height: 64px;
+  }
+  .student-badge {
+    margin-bottom: 10px;
+  }
+  .auth-title {
+    font-size: 1.55rem;
+    margin-bottom: 4px;
+  }
+  .auth-subtitle {
+    margin-bottom: 18px;
+  }
+  .auth-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    gap: 8px;
+  }
+  .auth-separator {
+    margin: 14px 0 12px;
+  }
+}
+
 .logo-ugb {
   height: 80px;
   width: auto;
@@ -194,9 +230,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: var(--ugb-gold-050, #FBF6E8);
+  border: 1px solid var(--ugb-gold-400, #E0B43B);
+  color: var(--ugb-gold-700, #8C6614);
   font-size: 0.78rem;
   font-weight: 600;
   padding: 6px 14px;
@@ -206,7 +242,7 @@
 
 .admin-link {
   font-size: 0.8rem;
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   font-weight: 600;
   text-decoration: none;
 }

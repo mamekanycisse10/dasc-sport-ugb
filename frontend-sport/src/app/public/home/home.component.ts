@@ -12,11 +12,12 @@ import { ToastService } from '../../core/services/toast.service';
 import { AuthService } from '../../core/services/auth.service';
 import { LanguageService } from '../../core/services/language.service';
 import { Coach, Annonce, Temoignage, EvenementCulturel } from '../../core/models/models';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, NgFor, NgIf, NgClass, SlicePipe, DatePipe, DecimalPipe, FormsModule, NavbarComponent],
+  imports: [RouterLink, NgFor, NgIf, NgClass, SlicePipe, DatePipe, DecimalPipe, FormsModule, NavbarComponent, IconComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })

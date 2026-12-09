@@ -55,7 +55,7 @@
 
       <!-- Recherche -->
       <div class="search-box">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
         <input type="text" [placeholder]="lang.t('adm.users.search')"
                (input)="onSearchInput($event)">
       </div>
@@ -105,7 +105,7 @@
               <tr>
                 <td colspan="8" class="empty-cell">
                   <div class="empty-state-inner">
-                    <div class="empty-icon">👤</div>
+                    <div class="empty-icon"><app-icon name="user" [size]="18"></app-icon></div>
                     <p>{{ lang.t('adm.users.empty') }}</p>
                   </div>
                 </td>
@@ -169,14 +169,14 @@
                   <!-- ACTIONS -->
                   <td>
                     <div class="action-wrap">
-                      <button class="act-btn act-view" (click)="ouvrirProfil(u)" title="Voir le profil">👁</button>
+                      <button class="act-btn act-view" (click)="ouvrirProfil(u)" title="Voir le profil"><app-icon name="eye" [size]="16"></app-icon></button>
                       <button class="act-btn"
                         [class.act-lock]="u.actif"
                         [class.act-unlock]="!u.actif"
                         (click)="toggleActif(u)">
-                        {{ u.actif ? '🔒' : '🔓' }}
+                        @if (u.actif) { <app-icon name="lock" [size]="18"></app-icon> } @else { <app-icon name="shield-check" [size]="18"></app-icon> }
                       </button>
-                      <button class="act-btn act-del" (click)="supprimerUser(u)">🗑</button>
+                      <button class="act-btn act-del" (click)="supprimerUser(u)"><app-icon name="trash-2" [size]="16"></app-icon></button>
                     </div>
                   </td>
 
@@ -210,7 +210,7 @@
 
     @if (connectes().length === 0) {
       <div class="connectes-empty">
-        <div class="connectes-empty-icon">💤</div>
+        <div class="connectes-empty-icon"><app-icon name="clock" [size]="18"></app-icon></div>
         <p>{{ lang.t('adm.users.nobody_online') }}</p>
         <span>{{ lang.t('adm.users.will_appear') }}</span>
       </div>
@@ -268,7 +268,7 @@
   <div class="modal-overlay" (click)="fermerProfil()">
     <div class="modal-box" (click)="$event.stopPropagation()">
 
-      <button class="modal-close" (click)="fermerProfil()">✕</button>
+      <button class="modal-close" (click)="fermerProfil()"><app-icon name="x" [size]="16"></app-icon></button>
 
       @if (profilLoading()) {
         <div class="modal-skeleton">

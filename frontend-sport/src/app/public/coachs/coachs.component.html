@@ -30,7 +30,7 @@
       </div>
     } @else if (coachs().length === 0) {
       <div class="empty-state">
-        <span class="empty-state-icon">👤</span>
+        <span class="empty-state-icon"><app-icon name="user" [size]="18"></app-icon></span>
         <h3>{{ lang.t('pub.coachs.empty') }}</h3>
         <p>{{ lang.t('pub.coachs.empty_sub') }}</p>
       </div>
@@ -54,19 +54,19 @@
               <div class="coach-details">
                 @if (coach.experience) {
                   <div class="coach-detail-item">
-                    <span class="detail-icon">🏆</span>
+                    <span class="detail-icon"><app-icon name="award" [size]="18"></app-icon></span>
                     <span>{{ coach.experience }} {{ lang.t('pub.coachs.experience') }}</span>
                   </div>
                 }
                 @if (coach.email) {
                   <div class="coach-detail-item">
-                    <span class="detail-icon">📧</span>
+                    <span class="detail-icon"><app-icon name="mail" [size]="16"></app-icon></span>
                     <span>{{ coach.email }}</span>
                   </div>
                 }
                 @if (coach.telephone) {
                   <div class="coach-detail-item">
-                    <span class="detail-icon">📞</span>
+                    <span class="detail-icon"><app-icon name="phone" [size]="16"></app-icon></span>
                     <span>{{ coach.telephone }}</span>
                   </div>
                 }
@@ -82,7 +82,7 @@
 
 @if (zoomedPhoto()) {
   <div class="lightbox-overlay" (click)="zoomedPhoto.set(null)">
-    <button class="lightbox-close" (click)="zoomedPhoto.set(null)">✕</button>
+    <button class="lightbox-close" (click)="zoomedPhoto.set(null)"><app-icon name="x" [size]="16"></app-icon></button>
     <img class="lightbox-img" [src]="zoomedPhoto()!" alt="Photo coach" (click)="$event.stopPropagation()">
   </div>
 }

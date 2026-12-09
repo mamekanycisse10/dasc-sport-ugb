@@ -4,11 +4,12 @@ import { TemoignageService } from '../../core/services/temoignage.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LanguageService } from '../../core/services/language.service';
 import { Temoignage } from '../../core/models/models';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-temoignages-admin',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe],
+  imports: [NgFor, NgIf, NgClass, DatePipe, IconComponent],
   templateUrl: './temoignages.component.html',
   styleUrls: ['./temoignages.component.css']
 })

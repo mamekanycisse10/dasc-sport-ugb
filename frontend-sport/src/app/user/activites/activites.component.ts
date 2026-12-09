@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ActiviteService, Activite } from '../../admin/shared/services/activite.service';
 import { MembreService, Membre } from '../../admin/shared/services/membre.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-user-activites',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './activites.component.html',
   styleUrl: './activites.component.css'
 })

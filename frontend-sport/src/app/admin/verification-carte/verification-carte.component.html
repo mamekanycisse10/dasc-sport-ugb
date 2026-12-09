@@ -10,7 +10,7 @@
       <p class="verif-sub">{{ lang.t('verif.sub') }}</p>
     </div>
     <button class="btn-historique" (click)="toggleHistorique()">
-      📋 {{ showHistorique() ? lang.t('verif.btn_hist_hide') : lang.t('verif.btn_hist_show') }}
+      <app-icon name="file-text" [size]="18"></app-icon> {{ showHistorique() ? lang.t('verif.btn_hist_hide') : lang.t('verif.btn_hist_show') }}
     </button>
   </div>
 
@@ -43,7 +43,7 @@
         <!-- Bouton scanner -->
         @if (scannerSupporte) {
           <button class="btn-scan-main" (click)="demarrerScan()">
-            <span class="scan-btn-icon">📷</span>
+            <span class="scan-btn-icon"><app-icon name="camera" [size]="18"></app-icon></span>
             <div class="scan-btn-text">
               <span class="scan-btn-label">{{ lang.t('verif.btn_scan') }}</span>
               <span class="scan-btn-sub">{{ lang.t('verif.btn_scan_sub') }}</span>
@@ -62,7 +62,7 @@
         <!-- Saisie manuelle -->
         <div class="manual-form">
           <div class="manual-input-wrap">
-            <span class="manual-icon">🔍</span>
+            <span class="manual-icon"><app-icon name="search" [size]="18"></app-icon></span>
             <input
               class="manual-input"
               type="text"
@@ -81,7 +81,7 @@
         </div>
 
         @if (erreurMsg) {
-          <div class="alert-camera-error">⚠️ {{ erreurMsg }}</div>
+          <div class="alert-camera-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ erreurMsg }}</div>
         }
       </div>
     }

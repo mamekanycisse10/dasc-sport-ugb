@@ -1,11 +1,11 @@
 <!-- Bannière teal -->
 <div class="res-banner">
   <div>
-    <h1 class="res-title">📅 {{ lang.t('adm.res.title') }}</h1>
+    <h1 class="res-title"><app-icon name="calendar" [size]="18"></app-icon> {{ lang.t('adm.res.title') }}</h1>
     <p class="res-sub">{{ reservations().length }} {{ lang.t('adm.res.found') }}</p>
   </div>
   <div style="display:flex;gap:10px;">
-    <button class="res-refresh-btn" (click)="load()">🔄 {{ lang.t('adm.refresh') }}</button>
+    <button class="res-refresh-btn" (click)="load()"><app-icon name="refresh-cw" [size]="16"></app-icon> {{ lang.t('adm.refresh') }}</button>
     <button class="res-add-btn" (click)="openAdd()">{{ lang.t('adm.res.add') }}</button>
   </div>
 </div>
@@ -13,7 +13,7 @@
 <!-- KPI teal -->
 <div class="res-kpi-row">
   <div class="res-kpi res-kpi-teal">
-    <div class="res-kpi-icon">📅</div>
+    <div class="res-kpi-icon"><app-icon name="calendar" [size]="18"></app-icon></div>
     <div>
       <div class="res-kpi-val">{{ reservations().length }}</div>
       <div class="res-kpi-lbl">{{ lang.t('adm.res.total') }}</div>
@@ -27,14 +27,14 @@
     </div>
   </div>
   <div class="res-kpi res-kpi-green">
-    <div class="res-kpi-icon">✅</div>
+    <div class="res-kpi-icon"><app-icon name="check-circle" [size]="18"></app-icon></div>
     <div>
       <div class="res-kpi-val">{{ countByStatut('VALIDEE') }}</div>
       <div class="res-kpi-lbl">{{ lang.t('adm.res.validated') }}</div>
     </div>
   </div>
   <div class="res-kpi res-kpi-red">
-    <div class="res-kpi-icon">❌</div>
+    <div class="res-kpi-icon"><app-icon name="x-circle" [size]="18"></app-icon></div>
     <div>
       <div class="res-kpi-val">{{ countByStatut('REFUSEE') }}</div>
       <div class="res-kpi-lbl">{{ lang.t('adm.res.refused') }}</div>
@@ -45,7 +45,7 @@
 <!-- Recherche -->
 <div class="toolbar">
   <div class="search-box">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
     <input type="text" [placeholder]="lang.t('adm.res.search')"
       [value]="searchTerm()" (input)="setSearch($any($event.target).value)">
   </div>
@@ -86,7 +86,7 @@
         } @else if (paginated().length === 0) {
           <tr>
             <td colspan="8" class="empty-state">
-              <span class="empty-state-icon">📅</span>
+              <span class="empty-state-icon"><app-icon name="calendar" [size]="18"></app-icon></span>
               <p>{{ lang.t('adm.res.empty') }}</p>
             </td>
           </tr>
@@ -105,19 +105,19 @@
               <td>
                 <button class="details-link" (click)="openDetail(r)">
                   <span>{{ notesDe(r).typeEvenement || lang.t('adm.res.event_default') }}</span>
-                  <span title="Voir les détails">👁</span>
+                  <span title="Voir les détails"><app-icon name="eye" [size]="16"></app-icon></span>
                 </button>
               </td>
               <td><span class="badge" [ngClass]="getStatutClass(r.statut || '')">{{ getStatutLabel(r.statut || '') }}</span></td>
               <td>
                 <div class="actions-cell">
-                  <button class="btn btn-primary btn-sm" (click)="openDetail(r)" title="Voir">👁</button>
+                  <button class="btn btn-primary btn-sm" (click)="openDetail(r)" title="Voir"><app-icon name="eye" [size]="16"></app-icon></button>
                   @if (r.statut === 'EN_ATTENTE') {
-                    <button class="btn btn-gray btn-sm" (click)="openEdit(r)" title="Modifier">✏</button>
-                    <button class="btn btn-secondary btn-sm" (click)="valider(r.id!)" title="Valider">✅</button>
-                    <button class="btn btn-danger btn-sm" (click)="refuser(r.id!)" title="Refuser">❌</button>
+                    <button class="btn btn-gray btn-sm" (click)="openEdit(r)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
+                    <button class="btn btn-secondary btn-sm" (click)="valider(r.id!)" title="Valider"><app-icon name="check-circle" [size]="18"></app-icon></button>
+                    <button class="btn btn-danger btn-sm" (click)="refuser(r.id!)" title="Refuser"><app-icon name="x-circle" [size]="18"></app-icon></button>
                   }
-                  <button class="btn btn-dark-red btn-sm" (click)="requestDelete(r)" title="Supprimer">🗑</button>
+                  <button class="btn btn-dark-red btn-sm" (click)="requestDelete(r)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
             </tr>
@@ -149,7 +149,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ isEditing() ? lang.t('adm.res.modal_edit') : lang.t('adm.res.modal_add') }}</h3>
-        <button class="btn-close" (click)="closeModal()">✕</button>
+        <button class="btn-close" (click)="closeModal()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">
@@ -266,7 +266,7 @@
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('adm.res.detail_title') }}{{ detailReservation()!.id }}</h3>
-        <button class="btn-close" (click)="closeDetail()">✕</button>
+        <button class="btn-close" (click)="closeDetail()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
@@ -329,7 +329,7 @@
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ lang.t('adm.res.delete_title') }}</h3>
-        <button class="btn-close" (click)="cancelDelete()">✕</button>
+        <button class="btn-close" (click)="cancelDelete()"><app-icon name="x" [size]="16"></app-icon></button>
       </div>
       <div class="modal-body">
         <p>{{ lang.t('adm.res.delete_confirm') }} <strong>#{{ deleteTarget()!.id }}</strong> ({{ deleteTarget()!.organisation || '—' }}) ?</p>

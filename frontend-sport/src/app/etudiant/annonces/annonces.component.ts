@@ -3,11 +3,12 @@ import { NgFor, NgIf, NgClass, DatePipe, SlicePipe } from '@angular/common';
 import { AnnonceService } from '../../core/services/annonce.service';
 import { Annonce } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-etudiant-annonces',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, DatePipe, SlicePipe],
+  imports: [NgFor, NgIf, NgClass, DatePipe, SlicePipe, IconComponent],
   templateUrl: './annonces.component.html',
   styleUrls: ['./annonces.component.css']
 })

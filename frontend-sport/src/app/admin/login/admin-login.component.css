@@ -10,7 +10,7 @@
 .admin-login-bg {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, #0f1f47 0%, #1B3A6B 50%, #1e4db7 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-900) 50%, var(--ugb-navy-700) 100%);
   z-index: 0;
 }
 
@@ -34,7 +34,7 @@
   border-radius: 20px;
   padding: 40px;
   box-shadow: 0 25px 60px rgba(0,0,0,0.4);
-  border-top: 4px solid #1B3A6B;
+  border-top: 4px solid var(--ugb-gold-500, #C59B27);
 }
 
 .admin-logo {
@@ -50,7 +50,7 @@
   font-family: 'Poppins', sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #1B3A6B;
+  color: var(--ugb-navy-900);
   margin-bottom: 2px;
 }
 
@@ -65,7 +65,7 @@
   gap: 8px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: var(--ugb-navy-800);
   font-size: 0.78rem;
   font-weight: 600;
   padding: 6px 14px;
@@ -115,7 +115,7 @@
   margin-top: 12px;
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #1B3A6B, #1e4db7);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: white;
   border: none;
   border-radius: 10px;
@@ -130,7 +130,7 @@
 }
 
 .btn-admin-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0f2347, #1B3A6B);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-900));
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(27,58,107,0.4);
 }
@@ -170,7 +170,7 @@
   color: #9ca3af;
   text-decoration: none;
 }
-.back-home:hover { color: #1B3A6B; }
+.back-home:hover { color: var(--ugb-navy-900); }
 
 .logo-ugb {
   height: 60px;

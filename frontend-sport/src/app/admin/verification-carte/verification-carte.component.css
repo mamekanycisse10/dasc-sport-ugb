@@ -234,7 +234,7 @@
   background: white;
   transition: border-color 0.18s;
 }
-.manual-input-wrap:focus-within { border-color: #2563eb; }
+.manual-input-wrap:focus-within { border-color: var(--ugb-navy-700); }
 
 .manual-icon { font-size: 0.9rem; color: #94a3b8; flex-shrink: 0; }
 
@@ -250,7 +250,7 @@
 }
 
 .btn-verify {
-  background: #2563eb;
+  background: var(--ugb-navy-700);
   color: white;
   border: none;
   border-radius: 8px;
@@ -262,7 +262,7 @@
   white-space: nowrap;
   transition: background 0.18s;
 }
-.btn-verify:hover:not(:disabled) { background: #1d4ed8; }
+.btn-verify:hover:not(:disabled) { background: var(--ugb-navy-800); }
 .btn-verify:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Erreur caméra */
@@ -292,7 +292,7 @@
   width: 48px;
   height: 48px;
   border: 4px solid #e2e8f0;
-  border-top-color: #2563eb;
+  border-top-color: var(--ugb-navy-700);
   border-radius: 50%;
   animation: spin 0.75s linear infinite;
 }
@@ -430,7 +430,7 @@
   font-family: 'Courier New', monospace;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #2563eb;
+  color: var(--ugb-navy-700);
   letter-spacing: 0.05em;
   margin: 0 0 2px;
 }

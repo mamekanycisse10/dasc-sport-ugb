@@ -6,11 +6,12 @@ import { InscriptionCulturelleService } from '../../core/services/inscription-cu
 import { ToastService } from '../../core/services/toast.service';
 import { EvenementCulturel, InscriptionCulturelle } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-evenements-culturels-admin',
   standalone: true,
-  imports: [NgIf, NgClass, DatePipe, DecimalPipe, FormsModule, ReactiveFormsModule],
+  imports: [NgIf, NgClass, DatePipe, DecimalPipe, FormsModule, ReactiveFormsModule, IconComponent],
   templateUrl: './evenements-culturels.component.html',
   styleUrls: ['./evenements-culturels.component.css']
 })

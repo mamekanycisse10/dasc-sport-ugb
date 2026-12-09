@@ -7,6 +7,7 @@ import { EtudiantService }    from '../../core/services/etudiant.service';
 import { ToastService }       from '../../core/services/toast.service';
 import { DashboardStats, Reservation, Etudiant } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 interface ActivityItem {
   icon:  string;
@@ -18,7 +19,7 @@ interface ActivityItem {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, IconComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
@@ -41,7 +42,7 @@ export class DashboardComponent implements OnInit {
 
     this.recentMembres().slice(0, 3).forEach(m => {
       items.push({
-        icon:  '👤',
+        icon: 'user',
         text:  `Nouveau membre inscrit : ${m.prenom} ${m.nom}`,
         date:  m.dateInscription,
         color: 'blue'
@@ -50,7 +51,7 @@ export class DashboardComponent implements OnInit {
 
     this.reservationsEnAttente().slice(0, 2).forEach(r => {
       items.push({
-        icon:  '📅',
+        icon:  'calendar',
         text:  `Réservation en attente — ${r.activite?.nom ?? 'activité'}`,
         date:  r.dateReservation,
         color: 'orange'
@@ -58,10 +59,10 @@ export class DashboardComponent implements OnInit {
     });
 
     if (s && s.messagesNonLus > 0) {
-      items.push({ icon: '💬', text: `${s.messagesNonLus} message(s) en attente de réponse`, date: null, color: 'green' });
+      items.push({ icon: 'message-square', text: `${s.messagesNonLus} message(s) en attente de réponse`, date: null, color: 'green' });
     }
     if (s && s.totalAnnonces > 0) {
-      items.push({ icon: '📢', text: `${s.totalAnnonces} annonce(s) active(s) publiée(s)`, date: null, color: 'purple' });
+      items.push({ icon: 'megaphone', text: `${s.totalAnnonces} annonce(s) active(s) publiée(s)`, date: null, color: 'purple' });
     }
 
     return items.slice(0, 6);

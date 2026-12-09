@@ -38,7 +38,7 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
 }
-.chip-blue .chip-val { color: #1d4ed8; }
+.chip-blue .chip-val { color: var(--ugb-navy-800); }
 
 .chip-green {
   background: #f0fdf4;
@@ -56,7 +56,7 @@
   gap: 14px;
   background: linear-gradient(135deg, #eff6ff, #dbeafe);
   border: 1px solid #bfdbfe;
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid var(--ugb-navy-700);
   border-radius: 14px;
   padding: 16px 20px;
   margin-bottom: 24px;
@@ -76,7 +76,7 @@
 
 .qr-access-top strong {
   font-size: .95rem;
-  color: #1e3a5f;
+  color: var(--ugb-navy-900);
 }
 
 .qr-access-body p {
@@ -130,7 +130,7 @@
 .table-card {
   background: #fff;
   border: 1px solid #e2e8f0;
-  border-top: 3px solid #2563eb;
+  border-top: 3px solid var(--ugb-navy-700);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -308,8 +308,8 @@
   border: none;
   transition: opacity .15s, background .15s;
 }
-.btn-primary { background: #2563eb; color: #fff; }
-.btn-primary:hover { background: #1d4ed8; }
+.btn-primary { background: var(--ugb-navy-700); color: #fff; }
+.btn-primary:hover { background: var(--ugb-navy-800); }
 .btn-outline { background: #fff; color: #475569; border: 1px solid #cbd5e1; }
 .btn-outline:hover { background: #f8fafc; }
 .btn-sm { padding: 6px 12px; font-size: .8rem; }

@@ -2,7 +2,7 @@
 
 /* Bannière */
 .res-banner {
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  background: linear-gradient(135deg, var(--ugb-navy-900) 0%, var(--ugb-navy-700) 100%);
   border-radius: 14px;
   padding: 24px 28px;
   display: flex;
@@ -59,7 +59,7 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
 }
 
-.res-kpi-teal   { background: linear-gradient(135deg, #1E3A5F, #2563EB); }
+.res-kpi-teal   { background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700)); }
 .res-kpi-orange { background: linear-gradient(135deg, #374151, #6B7280); }
 .res-kpi-green  { background: linear-gradient(135deg, #15803D, #22C55E); }
 .res-kpi-red    { background: linear-gradient(135deg, #B91C1C, #EF4444); }
@@ -70,11 +70,11 @@
 
 /* Tableau avec accent bleu */
 .ugb-table-wrapper {
-  border-top: 3px solid #2563EB;
+  border-top: 3px solid var(--ugb-navy-700);
 }
 
 .ugb-table thead th {
-  color: #1E3A5F;
+  color: var(--ugb-navy-900);
   border-bottom-color: rgba(37,99,235,.2);
 }
 
@@ -126,7 +126,7 @@
 
 /* Colonnes triables */
 .th-sortable { cursor: pointer; user-select: none; white-space: nowrap; transition: color .15s; }
-.th-sortable:hover { color: #1E3A5F; }
+.th-sortable:hover { color: var(--ugb-navy-900); }
 .tri-icon { font-size: .75rem; opacity: .6; margin-left: 2px; }
 
 .details-link {
@@ -137,7 +137,7 @@
   border: none;
   padding: 0;
   font-size: .85rem;
-  color: #2563EB;
+  color: var(--ugb-navy-700);
   cursor: pointer;
   max-width: 160px;
 }

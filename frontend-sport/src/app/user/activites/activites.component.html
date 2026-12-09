@@ -9,7 +9,7 @@
   </div>
 
   <div *ngIf="errorMessage()" class="error">
-    <p>⚠️ {{ errorMessage() }}</p>
+    <p><app-icon name="alert-triangle" [size]="18"></app-icon> {{ errorMessage() }}</p>
   </div>
 
   <div *ngIf="!isLoading() && activites().length > 0" class="activites-grid">

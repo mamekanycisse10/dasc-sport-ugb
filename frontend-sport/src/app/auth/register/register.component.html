@@ -36,27 +36,27 @@
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.nom') }} *</label>
             <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" type="text" formControlName="nom" placeholder="Diallo">
-            @if (f('nom').touched && f('nom').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            @if (f('nom').touched && f('nom').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.prenom') }} *</label>
             <input class="form-control" [class.error]="f('prenom').touched && f('prenom').invalid" type="text" formControlName="prenom" placeholder="Mamadou">
-            @if (f('prenom').touched && f('prenom').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            @if (f('prenom').touched && f('prenom').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label">{{ lang.t('register.email') }} *</label>
           <input class="form-control" [class.error]="f('email').touched && f('email').invalid" type="email" formControlName="email" placeholder="mamadou@ugb.edu.sn">
-          @if (f('email').touched && f('email').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.email_req') }}</span> }
-          @if (f('email').touched && f('email').errors?.['email']) { <span class="form-error">⚠ {{ lang.t('register.email_invalid') }}</span> }
+          @if (f('email').touched && f('email').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.email_req') }}</span> }
+          @if (f('email').touched && f('email').errors?.['email']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.email_invalid') }}</span> }
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.phone') }} *</label>
             <input class="form-control" [class.error]="f('telephone').touched && f('telephone').invalid" type="tel" formControlName="telephone" placeholder="+221 77 000 00 00">
-            @if (f('telephone').touched && f('telephone').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            @if (f('telephone').touched && f('telephone').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.sexe') }} *</label>
@@ -64,7 +64,7 @@
               <option value="">{{ lang.t('register.sexe_select') }}</option>
               @for (s of sexes; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
             </select>
-            @if (f('sexe').touched && f('sexe').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            @if (f('sexe').touched && f('sexe').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
         </div>
 
@@ -75,19 +75,19 @@
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.matricule') }} *</label>
             <input class="form-control" [class.error]="f('matricule').touched && f('matricule').invalid" type="text" formControlName="matricule" placeholder="UGB2024001">
-            @if (f('matricule').touched && f('matricule').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            @if (f('matricule').touched && f('matricule').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">{{ lang.t('register.faculty') }} *</label>
               <input class="form-control" [class.error]="f('faculte').touched && f('faculte').invalid" type="text" formControlName="faculte" placeholder="UFR Sciences Appliquées">
-              @if (f('faculte').touched && f('faculte').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+              @if (f('faculte').touched && f('faculte').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
             </div>
             <div class="form-group">
               <label class="form-label">{{ lang.t('register.dept') }} *</label>
               <input class="form-control" [class.error]="f('departement').touched && f('departement').invalid" type="text" formControlName="departement" placeholder="Informatique">
-              @if (f('departement').touched && f('departement').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+              @if (f('departement').touched && f('departement').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
             </div>
           </div>
 
@@ -97,7 +97,7 @@
               <option value="">{{ lang.t('register.level_select') }}</option>
               @for (n of niveaux; track n) { <option [value]="n">{{ n }}</option> }
             </select>
-            @if (f('niveau').touched && f('niveau').errors?.['required']) { <span class="form-error">⚠ {{ lang.t('register.required') }}</span> }
+            @if (f('niveau').touched && f('niveau').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
         }
 
@@ -107,17 +107,17 @@
             <label class="form-label">{{ lang.t('register.password') }} *</label>
             <div class="password-input">
               <input class="form-control" [class.error]="f('password').touched && f('password').invalid" [type]="showPassword() ? 'text' : 'password'" formControlName="password" placeholder="••••••••">
-              <button type="button" class="password-toggle" (click)="showPassword.update(v => !v)">{{ showPassword() ? '🙈' : '👁' }}</button>
+              <button type="button" class="password-toggle" (click)="showPassword.update(v => !v)">@if (showPassword()) { <app-icon name="eye-off" [size]="16"></app-icon> } @else { <app-icon name="eye" [size]="16"></app-icon> }</button>
             </div>
-            @if (f('password').touched && f('password').errors?.['minlength']) { <span class="form-error">⚠ {{ lang.t('register.pwd_min') }}</span> }
+            @if (f('password').touched && f('password').errors?.['minlength']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.pwd_min') }}</span> }
           </div>
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.confirm') }} *</label>
             <div class="password-input">
               <input class="form-control" [class.error]="f('confirmPassword').touched && f('confirmPassword').invalid" [type]="showConfirm() ? 'text' : 'password'" formControlName="confirmPassword" placeholder="••••••••">
-              <button type="button" class="password-toggle" (click)="showConfirm.update(v => !v)">{{ showConfirm() ? '🙈' : '👁' }}</button>
+              <button type="button" class="password-toggle" (click)="showConfirm.update(v => !v)">@if (showConfirm()) { <app-icon name="eye-off" [size]="16"></app-icon> } @else { <app-icon name="eye" [size]="16"></app-icon> }</button>
             </div>
-            @if (f('confirmPassword').touched && f('confirmPassword').errors?.['passwordMismatch']) { <span class="form-error">⚠ {{ lang.t('register.pwd_mismatch') }}</span> }
+            @if (f('confirmPassword').touched && f('confirmPassword').errors?.['passwordMismatch']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.pwd_mismatch') }}</span> }
           </div>
         </div>
 
