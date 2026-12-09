@@ -163,7 +163,7 @@ const T: Record<Lang, Record<string, string>> = {
     'login.google_loading': 'Connexion Google en cours...',
     'login.google_conflict': 'Un compte existe déjà avec cet email. Connectez-vous avec votre email et mot de passe.',
     'login.google_err': 'Erreur lors de la connexion Google. Réessayez.',
-    'login.google_not_signed_in': 'Connectez-vous à Chrome avec un compte Google, puis réessayez.',
+    'login.google_not_signed_in': 'Fenêtre Google non affichée. Assurez-vous d\'être connecté à Chrome avec un compte Google.',
     // Mot de passe oublié
     'auth.forgot.title': 'Mot de passe oublié',
     'auth.forgot.sub': 'Saisissez votre email pour recevoir un lien de réinitialisation',
@@ -1298,7 +1298,7 @@ const T: Record<Lang, Record<string, string>> = {
     'login.google_loading': 'Signing in with Google...',
     'login.google_conflict': 'An account already exists with this email. Please sign in with your email and password.',
     'login.google_err': 'Google sign-in error. Please try again.',
-    'login.google_not_signed_in': 'Please sign in to Chrome with a Google account, then try again.',
+    'login.google_not_signed_in': 'Google window not displayed. Make sure you are signed in to Chrome with a Google account.',
     // Forgot password
     'auth.forgot.title': 'Forgot password',
     'auth.forgot.sub': 'Enter your email to receive a password reset link',

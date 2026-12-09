@@ -56,9 +56,10 @@ export class GoogleAuthAngularService {
     window.google.accounts.id.initialize({
       client_id: clientId,
       callback: (response: { credential: string }) => {
-        this.promptPending = false; // libère le verrou au retour du credential
+        this.promptPending = false;
         if (response.credential) onCredential(response.credential);
       },
+      use_fedcm_for_prompt: true,   // Chrome 120+ : utilise FedCM natif
       auto_select: false,
       cancel_on_tap_outside: true
     });

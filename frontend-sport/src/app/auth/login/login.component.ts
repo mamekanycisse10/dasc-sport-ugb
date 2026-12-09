@@ -6,6 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 import { LanguageService } from '../../core/services/language.service';
 import { GoogleAuthAngularService } from '../../core/services/google-auth.service';
+import { NativeAuthService } from '../../core/services/native-auth.service';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -23,6 +24,7 @@ export class LoginComponent implements AfterViewInit {
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
   private googleAuthService = inject(GoogleAuthAngularService);
+  private nativeAuthService = inject(NativeAuthService);
 
   loading = signal(false);
   showPassword = signal(false);
@@ -45,10 +47,24 @@ export class LoginComponent implements AfterViewInit {
     this.googleAvailable.set(!!isConfigured);
   }
 
-  // Déclenché par le clic : script GIS chargé uniquement ici, pas au chargement de page
+  // Déclenché par le clic — Android : Firebase Auth natif / Web : GIS
   async onGoogleClick(): Promise<void> {
     if (this.googleLoading()) return;
     this.googleLoading.set(true);
+
+    // --- Android / iOS : Firebase Auth natif ---
+    if (this.nativeAuthService.isNative()) {
+      try {
+        const idToken = await this.nativeAuthService.signInWithGoogle();
+        this.onGoogleCredential(idToken);
+      } catch {
+        this.googleLoading.set(false);
+        this.toastService.error(this.lang.t('login.google_err'));
+      }
+      return;
+    }
+
+    // --- Web : Google Identity Services (GIS) ---
     try {
       await this.googleAuthService.loadScript();
       if (!window.google) { this.googleLoading.set(false); return; }
@@ -57,7 +73,6 @@ export class LoginComponent implements AfterViewInit {
         (idToken) => this.onGoogleCredential(idToken)
       );
       const displayed = this.googleAuthService.showPrompt(() => {
-        // FedCM non disponible — l'utilisateur n'est pas connecté à Chrome avec Google
         this.googleLoading.set(false);
         this.toastService.error(this.lang.t('login.google_not_signed_in'));
       });

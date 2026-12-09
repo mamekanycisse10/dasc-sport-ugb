@@ -5,9 +5,13 @@ const config: CapacitorConfig = {
   appName: 'DASC',
   webDir: 'dist/frontend-sport/browser',
   server: {
-    // 'http' est requis pour le développement car Spring Boot tourne en HTTP.
-    // En production avec HTTPS, changer en 'https' et mettre à jour environment.production.ts.
     androidScheme: 'http'
+  },
+  plugins: {
+    FirebaseAuthentication: {
+      skipNativeAuth: false,
+      providers: ['google.com']
+    }
   }
 };
 

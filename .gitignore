@@ -77,3 +77,8 @@ uploads/
 # Configuration locale Claude
 # ==============================
 .claude/settings.local.json
+
+# Sensitive / local backups
+sauvegarde_projet.sql
+**/google-services.json
+
