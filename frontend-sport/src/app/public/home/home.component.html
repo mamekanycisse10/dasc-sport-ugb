@@ -8,19 +8,26 @@
     </div>
   }
 
-  <div class="slide-content">
+    <div class="slide-content">
     <div class="hero-badge"><app-icon name="building" [size]="18"></app-icon> {{ lang.t('home.hero.badge') }}</div>
     <h1 class="hero-title" [innerHTML]="lang.t(slides[currentSlide].titleKey)"></h1>
     <p class="hero-subtitle">{{ lang.t(slides[currentSlide].subtitleKey) }}</p>
     <div class="hero-actions">
-      <a routerLink="/activites" class="btn btn-secondary btn-lg">
+      <a routerLink="/activites" class="btn btn-secondary btn-lg hero-cta-primary">
         <span><app-icon name="dumbbell" [size]="18"></app-icon></span> {{ lang.t('nav.activities') }}
+      </a>
+      <a routerLink="/auth/register" class="btn btn-outline btn-lg hero-cta-secondary">
+        <span><app-icon name="user" [size]="18"></app-icon></span> {{ lang.t('home.hero.cta_register') }}
       </a>
     </div>
   </div>
 
-  <button class="slider-arrow slider-prev" (click)="prevSlide()" aria-label="Précédent">‹</button>
-  <button class="slider-arrow slider-next" (click)="nextSlide()" aria-label="Suivant">›</button>
+  <button class="slider-arrow slider-prev" (click)="prevSlide()" aria-label="Precedent">
+    <app-icon name="chevron-left" [size]="22"></app-icon>
+  </button>
+  <button class="slider-arrow slider-next" (click)="nextSlide()" aria-label="Suivant">
+    <app-icon name="chevron-right" [size]="22"></app-icon>
+  </button>
 
   <div class="slider-dots">
     @for (slide of slides; track slide.id) {
@@ -31,7 +38,7 @@
   <div class="hero-scroll">
     <div class="scroll-indicator">
       <span class="scroll-text">{{ lang.t('home.scroll') }}</span>
-      <div class="scroll-arrow">↓</div>
+      <div class="scroll-arrow"><app-icon name="arrow-right" [size]="16"></app-icon></div>
     </div>
   </div>
 </section>
@@ -513,6 +520,21 @@
   </div>
 </section>
 
+<!-- CTA INSCRIPTION -->
+<section class="home-cta-banner">
+  <div class="container home-cta-inner">
+    <div>
+      <p class="home-cta-eyebrow">DASC · UGB</p>
+      <h2 class="home-cta-title">{{ lang.t('home.cta.title') }}</h2>
+      <p class="home-cta-desc">{{ lang.t('home.cta.desc') }}</p>
+    </div>
+    <a routerLink="/auth/register" class="btn btn-secondary btn-lg home-cta-btn">
+      <app-icon name="user" [size]="18"></app-icon>
+      <span>{{ lang.t('home.cta.btn') }}</span>
+    </a>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
@@ -522,15 +544,16 @@
           <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
           <span>Salle de Sport DASC</span>
         </div>
+        <p class="footer-eyebrow">{{ lang.t('footer.about_title') }}</p>
         <p>{{ lang.t('footer.desc') }}</p>
         <div class="footer-social">
           <a href="#" class="social-link" aria-label="Facebook"><app-icon name="globe" [size]="18"></app-icon></a>
-          <a href="#" class="social-link"><app-icon name="camera" [size]="18"></app-icon></a>
+          <a href="#" class="social-link" aria-label="Instagram"><app-icon name="camera" [size]="18"></app-icon></a>
           <a href="#" class="social-link" aria-label="X"><app-icon name="external-link" [size]="18"></app-icon></a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>{{ lang.t('footer.nav') }}</h4>
+        <h4>{{ lang.t('footer.quick_links') }}</h4>
         <ul>
           <li><a routerLink="/home">{{ lang.t('footer.home') }}</a></li>
           <li><a routerLink="/activites">{{ lang.t('footer.activities') }}</a></li>
@@ -541,20 +564,20 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>{{ lang.t('footer.account') }}</h4>
-        <ul>
-          <li><a routerLink="/auth/login">{{ lang.t('footer.login') }}</a></li>
-          <li><a routerLink="/auth/register">{{ lang.t('footer.register') }}</a></li>
-          <li><a routerLink="/espace-etudiant">{{ lang.t('footer.student_space') }}</a></li>
+        <h4>{{ lang.t('footer.hours_title') }}</h4>
+        <ul class="footer-list-plain">
+          <li><span class="footer-line"><app-icon name="clock" [size]="15"></app-icon> {{ lang.t('footer.hours_week') }}</span></li>
+          <li><span class="footer-line"><app-icon name="clock" [size]="15"></app-icon> {{ lang.t('footer.hours_weekend') }}</span></li>
+          <li><span class="footer-line"><app-icon name="clock" [size]="15"></app-icon> {{ lang.t('footer.hours_sun') }}</span></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>{{ lang.t('footer.contact') }}</h4>
-        <ul>
-          <li><app-icon name="map-pin" [size]="16"></app-icon> UGB, Saint-Louis</li>
-          <li>{{ lang.t('footer.phone') }}</li>
-          <li>{{ lang.t('footer.email') }}</li>
-          <li>{{ lang.t('footer.hours') }}</li>
+        <h4>{{ lang.t('footer.location_title') }}</h4>
+        <ul class="footer-list-plain">
+          <li><span class="footer-line"><app-icon name="map-pin" [size]="15"></app-icon> {{ lang.t('footer.location_campus') }}</span></li>
+          <li><span class="footer-line"><app-icon name="map-pin" [size]="15"></app-icon> {{ lang.t('footer.location_city') }}</span></li>
+          <li><span class="footer-line"><app-icon name="mail" [size]="15"></app-icon> {{ lang.t('footer.email') }}</span></li>
+          <li><span class="footer-line"><app-icon name="phone" [size]="15"></app-icon> {{ lang.t('footer.phone') }}</span></li>
         </ul>
       </div>
     </div>

@@ -69,3 +69,25 @@
   padding: 20px;
   background: #F8FAFC;
 }
+
+.user-footer {
+  background: var(--ugb-navy-900, #0B2545);
+  color: rgba(255,255,255,0.8);
+  border-top: 3px solid var(--ugb-gold-500, #C59B27);
+  padding: 20px 24px;
+}
+.user-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.user-footer-brand { color: #fff; font-weight: 700; margin: 0 0 4px; font-family: 'Poppins', sans-serif; }
+.user-footer-text { margin: 0; font-size: 0.85rem; }
+.user-footer-meta { display:flex; flex-direction:column; gap:6px; font-size:0.8rem; text-align:right; }
+.user-footer-meta span { display:inline-flex; align-items:center; gap:6px; justify-content:flex-end; }
+.user-footer-meta app-icon { color: var(--ugb-gold-400, #E0B43B); }
+@media (max-width: 768px) { .user-footer-meta { text-align:left; align-items:flex-start; } .user-footer-meta span{justify-content:flex-start;} }

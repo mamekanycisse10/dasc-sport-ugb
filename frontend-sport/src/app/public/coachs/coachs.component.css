@@ -285,3 +285,29 @@
 
 .coach-specialty { color: var(--ugb-gold-700); font-weight: 600; }
 .coach-card { border-top: 3px solid var(--ugb-gold-500); }
+
+/* Footer institutionnel UGB */
+.footer { background: var(--ugb-navy-900, #0B2545); color: rgba(255,255,255,0.78); padding: 56px 0 0; border-top: 3px solid var(--ugb-gold-500, #C59B27); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+.footer-logo { display:flex; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-size:1.2rem; font-weight:700; color:#fff; margin-bottom:14px; }
+.footer-logo .logo-ugb { height:56px; width:auto; object-fit:contain; border-radius:4px; }
+.footer-brand p { font-size:0.85rem; line-height:1.7; margin-bottom:12px; }
+.footer-eyebrow { display:inline-block; color: var(--ugb-gold-400,#E0B43B); font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; }
+.footer-col h4 { font-family:'Poppins',sans-serif; font-size:0.9rem; font-weight:600; color:#fff; margin-bottom:16px; }
+.footer-col ul { display:flex; flex-direction:column; gap:10px; list-style:none; padding:0; margin:0; }
+.footer-col ul li, .footer-col ul li a { font-size:0.85rem; color:rgba(255,255,255,0.68); text-decoration:none; }
+.footer-col ul li a:hover { color: var(--ugb-gold-300,#EBCB6A); }
+.footer-line { display:inline-flex; align-items:flex-start; gap:8px; line-height:1.6; }
+.footer-line app-icon { color: var(--ugb-gold-400,#E0B43B); flex-shrink:0; margin-top:2px; }
+.footer-bottom { border-top: 1px solid rgba(197,155,39,0.22); padding: 18px 0; text-align:center; font-size:0.8rem; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+@media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* UGB refinements */
+.coach-avatar, .coach-photo, .avatar-circle img, .coach-card img {
+  border: 3px solid var(--ugb-gold-500, #C59B27);
+}
+.coach-specialty, .specialty-badge, .badge {
+  background: var(--ugb-gold-100, #F3E7C3);
+  color: var(--ugb-gold-700, #8C6614);
+}

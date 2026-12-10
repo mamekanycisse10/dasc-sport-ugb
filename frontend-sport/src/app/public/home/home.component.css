@@ -749,9 +749,10 @@
 
 /* FOOTER */
 .footer {
-  background: var(--primary-dark);
-  color: rgba(255,255,255,0.75);
+  background: var(--ugb-navy-900, #0B2545);
+  color: rgba(255,255,255,0.78);
   padding: 60px 0 0;
+  border-top: 3px solid var(--ugb-gold-500, #C59B27);
 }
 
 .footer-grid {
@@ -838,8 +839,21 @@
   color: var(--secondary-light);
 }
 
+.footer-eyebrow {
+  display: inline-block;
+  color: var(--ugb-gold-400, #E0B43B);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.footer-list-plain li { margin-bottom: 10px; }
+.footer-line { display: inline-flex; align-items: flex-start; gap: 8px; line-height: 1.6; }
+.footer-line app-icon { color: var(--ugb-gold-400, #E0B43B); flex-shrink: 0; margin-top: 2px; }
+
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
+  border-top: 1px solid rgba(197,155,39,0.22);
   padding: 20px 0;
   text-align: center;
   font-size: 0.8rem;
@@ -1224,3 +1238,58 @@
 }
 
 
+
+/* ===== HOME UX REFINEMENTS (UGB) ===== */
+.hero-slider { min-height: 88vh; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(197,155,39,0.16); color: var(--ugb-gold-300, #EBCB6A);
+  border: 1px solid rgba(197,155,39,0.35); padding: 8px 14px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 18px;
+}
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.hero-cta-primary.btn-secondary { background: var(--ugb-gold-500,#C59B27); color: var(--ugb-navy-900,#0B2545); border-color: var(--ugb-gold-500,#C59B27); font-weight:700; }
+.hero-cta-primary.btn-secondary:hover { background: var(--ugb-gold-400,#E0B43B); color: var(--ugb-navy-900,#0B2545); }
+.hero-cta-secondary.btn-outline { border-color: rgba(255,255,255,0.85); color:#fff; background: transparent; }
+.hero-cta-secondary.btn-outline:hover { background: rgba(255,255,255,0.12); color:#fff; }
+
+.stats-item .stats-icon, .stats-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--ugb-gold-050,#FBF6E8); color: var(--ugb-gold-700,#8C6614);
+  border: 1px solid rgba(197,155,39,0.35);
+  display:flex; align-items:center; justify-content:center;
+}
+.stats-value { color: var(--ugb-navy-900,#0B2545) !important; font-size: 2rem; font-weight: 800; line-height:1; }
+.stats-label { color: #475569; }
+
+.section-label, .section-tag, .eyebrow {
+  color: var(--ugb-gold-700,#8C6614) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.section-header h2, .section-title { color: var(--ugb-navy-900,#0B2545); }
+
+.ugb-card, .discipline-card, .coach-card-home, .annonce-card, .activity-card {
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ugb-card:hover, .discipline-card:hover, .coach-card-home:hover, .annonce-card:hover, .activity-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(11,37,69,0.10);
+}
+
+.home-cta-banner {
+  background: var(--ugb-hero-gradient, linear-gradient(135deg, #0B2545 0%, #183E6B 55%, #0B2545 100%));
+  color: #fff;
+  padding: 56px 0;
+  border-top: 1px solid rgba(197,155,39,0.25);
+  border-bottom: 1px solid rgba(197,155,39,0.25);
+}
+.home-cta-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.home-cta-eyebrow { color: var(--ugb-gold-300,#EBCB6A); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin:0 0 8px; font-size:0.78rem; }
+.home-cta-title { margin:0 0 10px; font-family:'Poppins',sans-serif; font-size:clamp(1.5rem,3vw,2.2rem); color:#fff; }
+.home-cta-desc { margin:0; color: rgba(255,255,255,0.84); max-width: 720px; line-height:1.7; }
+.home-cta-btn { background: var(--ugb-gold-500,#C59B27) !important; color: var(--ugb-navy-900,#0B2545) !important; border-color: var(--ugb-gold-500,#C59B27) !important; font-weight:700; }
+.home-cta-btn:hover { background: var(--ugb-gold-400,#E0B43B) !important; }
+@media (max-width: 768px) { .hero-slider { min-height: 76vh; } .home-cta-inner { flex-direction:column; align-items:flex-start; } }

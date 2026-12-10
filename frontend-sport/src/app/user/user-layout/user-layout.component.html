@@ -6,13 +6,25 @@
         <h1>Salle de Sport DASC</h1>
       </div>
       <nav class="user-nav">
-        <a routerLink="/user" routerLinkActive="active">Accueil</a>
-        <a routerLink="/user/activites" routerLinkActive="active">Activités</a>
-        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        <a routerLink="/user" routerLinkActive="active">{{ lang.t('nav.home') }}</a>
+        <a routerLink="/user/activites" routerLinkActive="active">{{ lang.t('nav.activities') }}</a>
+        <a routerLink="/admin" routerLinkActive="active">{{ lang.t('nav.admin') }}</a>
       </nav>
     </div>
   </header>
   <main class="user-content">
     <router-outlet></router-outlet>
   </main>
+  <footer class="user-footer">
+    <div class="user-footer-inner">
+      <div>
+        <p class="user-footer-brand">Salle de Sport DASC — UGB</p>
+        <p class="user-footer-text">{{ lang.t('footer.location_campus') }} · {{ lang.t('footer.location_city') }}</p>
+      </div>
+      <div class="user-footer-meta">
+        <span><app-icon name="clock" [size]="14"></app-icon> {{ lang.t('footer.hours_week') }}</span>
+        <span>{{ lang.t('footer.rights') }}</span>
+      </div>
+    </div>
+  </footer>
 </div>

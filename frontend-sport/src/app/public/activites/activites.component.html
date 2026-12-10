@@ -171,6 +171,42 @@
 
 <footer class="footer">
   <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
+          <span>Salle de Sport DASC</span>
+        </div>
+        <p class="footer-eyebrow">{{ lang.t('footer.about_title') }}</p>
+        <p>{{ lang.t('footer.desc') }}</p>
+      </div>
+      <div class="footer-col">
+        <h4>{{ lang.t('footer.quick_links') }}</h4>
+        <ul>
+          <li><a routerLink="/home">{{ lang.t('footer.home') }}</a></li>
+          <li><a routerLink="/activites">{{ lang.t('footer.activities') }}</a></li>
+          <li><a routerLink="/coachs">{{ lang.t('footer.coaches') }}</a></li>
+          <li><a routerLink="/annonces">{{ lang.t('footer.announcements') }}</a></li>
+          <li><a routerLink="/contact">{{ lang.t('footer.contact_link') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{{ lang.t('footer.hours_title') }}</h4>
+        <ul class="footer-list-plain">
+          <li><span class="footer-line"><app-icon name="clock" [size]="15"></app-icon> {{ lang.t('footer.hours_week') }}</span></li>
+          <li><span class="footer-line"><app-icon name="clock" [size]="15"></app-icon> {{ lang.t('footer.hours_weekend') }}</span></li>
+          <li><span class="footer-line"><app-icon name="clock" [size]="15"></app-icon> {{ lang.t('footer.hours_sun') }}</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{{ lang.t('footer.location_title') }}</h4>
+        <ul class="footer-list-plain">
+          <li><span class="footer-line"><app-icon name="map-pin" [size]="15"></app-icon> {{ lang.t('footer.location_campus') }}</span></li>
+          <li><span class="footer-line"><app-icon name="map-pin" [size]="15"></app-icon> {{ lang.t('footer.location_city') }}</span></li>
+          <li><span class="footer-line"><app-icon name="mail" [size]="15"></app-icon> {{ lang.t('footer.email') }}</span></li>
+        </ul>
+      </div>
+    </div>
     <div class="footer-bottom">
       <p>{{ lang.t('footer.rights') }}</p>
     </div>

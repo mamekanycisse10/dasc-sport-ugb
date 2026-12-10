@@ -21,6 +21,12 @@
     </div>
 
     <div class="navbar-actions">
+      <div class="navbar-lang" aria-label="Language switcher">
+        <button type="button" class="nav-lang-btn" [class.active]="lang.currentLang() === 'fr'" (click)="lang.setLang('fr')">FR</button>
+        <span class="nav-lang-sep">|</span>
+        <button type="button" class="nav-lang-btn" [class.active]="lang.currentLang() === 'en'" (click)="lang.setLang('en')">EN</button>
+      </div>
+
       @if (authService.isLoggedIn()) {
         <div class="user-dropdown">
           <button class="user-btn" (click)="toggleUserDropdown()">
