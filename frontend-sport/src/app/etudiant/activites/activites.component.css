@@ -127,3 +127,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Bento UGB */
+.activite-card,.ugb-card,.card{border-radius:16px !important; box-shadow:0 4px 20px -2px rgba(11,37,69,.06) !important; border:1px solid #E8EDF3; overflow:hidden;}
+.activite-card:hover{transform:translateY(-4px); box-shadow:0 12px 28px -4px rgba(11,37,69,.12) !important;}
+.activite-card-body{padding:18px;}
+.activite-name{color:#0B2545; font-family:'Poppins',sans-serif;}
+.activite-prix{color:#8C6614; font-weight:700;}
+.badge,.act-badge{border-radius:999px;}
+.toolbar .search-box, .toolbar .form-control{border-radius:12px;}
+.btn-primary,.btn.btn-primary{background:#C59B27 !important; color:#0B2545 !important; border-color:#C59B27 !important; font-weight:700;}

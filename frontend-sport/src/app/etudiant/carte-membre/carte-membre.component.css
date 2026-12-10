@@ -86,3 +86,16 @@
     align-items: flex-start;
   }
 }
+
+/* Bento UGB highlight */
+.carte-page-title { color: #0B2545; font-family: 'Poppins', sans-serif; }
+.carte-page-sub { color: #64748B; }
+.carte-wrapper {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F0 100%);
+  border: 1px solid rgba(197,155,39,0.35);
+  box-shadow: 0 0 0 1px rgba(197,155,39,0.18), 0 12px 28px -6px rgba(11,37,69,.12);
+  border-radius: 16px;
+  padding: 28px;
+}
+.carte-notice { color: #475569; }
+.carte-notice strong { color: #8C6614; }

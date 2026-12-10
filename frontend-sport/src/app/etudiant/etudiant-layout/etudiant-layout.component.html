@@ -12,9 +12,7 @@
     </a>
 
     <div class="sidebar-user">
-      <div class="avatar" style="background:rgba(197,155,39,0.22);color:#F2D98A;flex-shrink:0;">
-        {{ getInitials() }}
-      </div>
+      <div class="avatar sidebar-avatar">{{ getInitials() }}</div>
       <div class="sidebar-user-info">
         <p>{{ getFullName() }}</p>
         <span>{{ lang.t('etudiant.student') }}</span>
@@ -76,6 +74,11 @@
       </button>
       <div class="topbar-title">{{ lang.t('etudiant.title') }}</div>
       <div class="topbar-right">
+        <div class="topbar-lang" aria-label="Language switcher">
+          <button type="button" class="topbar-lang-btn" [class.active]="lang.currentLang() === 'fr'" (click)="lang.setLang('fr')">FR</button>
+          <span class="topbar-lang-sep">|</span>
+          <button type="button" class="topbar-lang-btn" [class.active]="lang.currentLang() === 'en'" (click)="lang.setLang('en')">EN</button>
+        </div>
 
         <div class="notif-wrapper">
           <button class="notif-btn" (click)="toggleNotif()" aria-label="Notifications">
@@ -128,8 +131,13 @@
           }
         </div>
 
-        <div class="topbar-avatar">{{ getInitials() }}</div>
-        <span class="topbar-name">{{ getFullName() }}</span>
+        <div class="topbar-profile">
+          <div class="topbar-avatar">{{ getInitials() }}</div>
+          <div class="topbar-info">
+            <span class="topbar-name">{{ getFullName() }}</span>
+            <span class="topbar-role">{{ lang.t('etudiant.student') }}</span>
+          </div>
+        </div>
       </div>
     </header>
     <main class="etudiant-content">

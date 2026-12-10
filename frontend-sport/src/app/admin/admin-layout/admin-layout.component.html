@@ -14,9 +14,7 @@
     </div>
 
     <div class="sidebar-user" (click)="reloadPage()" style="cursor:pointer">
-      <div class="avatar" style="background:rgba(37,99,235,0.3);color:#93C5FD;flex-shrink:0;">
-        {{ getInitials() }}
-      </div>
+      <div class="avatar sidebar-avatar">{{ getInitials() }}</div>
       <div class="sidebar-user-info">
         <p>{{ getFullName() }}</p>
         <span>{{ lang.t('admin.role') }}</span>
@@ -110,7 +108,11 @@
         <input type="text" [placeholder]="lang.t('admin.search_ph')">
       </div>
       <div class="topbar-right">
-
+        <div class="topbar-lang" aria-label="Language switcher">
+          <button type="button" class="topbar-lang-btn" [class.active]="lang.currentLang() === 'fr'" (click)="lang.setLang('fr')">FR</button>
+          <span class="topbar-lang-sep">|</span>
+          <button type="button" class="topbar-lang-btn" [class.active]="lang.currentLang() === 'en'" (click)="lang.setLang('en')">EN</button>
+        </div>
 
         <!-- Cloche notifications -->
         <div class="notif-wrapper">
@@ -149,9 +151,12 @@
           }
         </div>
 
-        <div class="topbar-avatar" (click)="reloadPage()" style="cursor:pointer">{{ getInitials() }}</div>
-        <div class="topbar-info" (click)="reloadPage()" style="cursor:pointer">
-          <span class="topbar-name">{{ getFullName() }}</span>
+        <div class="topbar-profile" (click)="reloadPage()" style="cursor:pointer">
+          <div class="topbar-avatar">{{ getInitials() }}</div>
+          <div class="topbar-info">
+            <span class="topbar-name">{{ getFullName() }}</span>
+            <span class="topbar-role">{{ lang.t('admin.role') }}</span>
+          </div>
         </div>
       </div>
     </header>
