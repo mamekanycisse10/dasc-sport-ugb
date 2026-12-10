@@ -87,7 +87,7 @@
 }
 
 .pay-table thead tr {
-  background: #f8fafc;
+  background: var(--ugb-navy-050, #F0F5FA);
 }
 
 .pay-table th {
@@ -95,10 +95,10 @@
   padding: 12px 16px;
   font-size: .75rem;
   font-weight: 700;
-  color: var(--gray-500, #64748b);
+  color: var(--ugb-navy-900, #0B2545);
   text-transform: uppercase;
   letter-spacing: .05em;
-  border-bottom: 1px solid var(--gray-200, #e2e8f0);
+  border-bottom: 2px solid var(--ugb-gold-500, #C59B27);
   white-space: nowrap;
 }
 
@@ -152,8 +152,8 @@
   transition: opacity .2s;
 }
 .icon-btn:hover { opacity: .75; }
-.icon-btn.blue   { background: #dbeafe; }
-.icon-btn.red    { background: #fee2e2; }
+.icon-btn.blue   { background: var(--ugb-navy-100, #D6E4F5); color: var(--ugb-navy-900, #0B2545); }
+.icon-btn.red    { background: #fee2e2; color: #b91c1c; }
 
 /* ── Vide ── */
 .empty-cell {

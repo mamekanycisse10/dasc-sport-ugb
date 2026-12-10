@@ -92,6 +92,7 @@
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--ugb-gold-500, #C59B27);
   border-radius: var(--radius);
   padding: 20px;
   display: flex;
@@ -107,16 +108,17 @@
 .icon-wrapper {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
+  border: 1px solid transparent;
 }
-.icon-wrapper.color-blue   { background: #dbeafe; }
-.icon-wrapper.color-orange { background: #f1f5f9; }
-.icon-wrapper.color-green  { background: #dcfce7; }
-.icon-wrapper.color-purple { background: #dbeafe; }
+.icon-wrapper.color-blue   { background: var(--ugb-navy-100, #D6E4F5); color: var(--ugb-navy-900, #0B2545); border-color: rgba(11,37,69,0.08); }
+.icon-wrapper.color-orange { background: var(--ugb-gold-100, #F3E7C3); color: var(--ugb-gold-700, #8C6614); border-color: rgba(197,155,39,0.2); }
+.icon-wrapper.color-green  { background: var(--ugb-navy-100, #D6E4F5); color: var(--ugb-navy-900, #0B2545); border-color: rgba(11,37,69,0.08); }
+.icon-wrapper.color-purple { background: var(--ugb-gold-100, #F3E7C3); color: var(--ugb-gold-700, #8C6614); border-color: rgba(197,155,39,0.2); }
 
 .stat-info {
   display: flex;
@@ -153,6 +155,7 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--ugb-gold-500, #C59B27);
   border-radius: var(--radius);
   padding: 24px;
 }
@@ -260,10 +263,10 @@
 .reservations-table th {
   text-align: left;
   padding: 10px 12px;
-  background: #f8fafc;
-  color: var(--muted);
-  font-weight: 600;
-  border-bottom: 1px solid var(--border);
+  background: var(--ugb-navy-050, #F0F5FA);
+  color: var(--ugb-navy-900, #0B2545);
+  font-weight: 700;
+  border-bottom: 2px solid var(--ugb-gold-500, #C59B27);
   font-size: .78rem;
   text-transform: uppercase;
   letter-spacing: .04em;

@@ -132,7 +132,7 @@
 .etudiant-topbar {
   height: 64px;
   background: var(--white);
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 2px solid rgba(197, 155, 39, 0.35);
   padding: 0 24px;
   display: flex;
   align-items: center;

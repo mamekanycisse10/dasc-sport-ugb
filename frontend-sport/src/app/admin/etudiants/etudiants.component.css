@@ -139,12 +139,12 @@
 }
 
 .ugb-table thead {
-  background: linear-gradient(135deg, rgba(30,58,95,.05), rgba(37,99,235,.05));
+  background: var(--ugb-navy-050, #F0F5FA);
 }
 
 .ugb-table thead th {
-  color: var(--ugb-navy-900);
-  border-bottom-color: rgba(37,99,235,.2);
+  color: var(--ugb-navy-900, #0B2545);
+  border-bottom: 2px solid var(--ugb-gold-500, #C59B27);
 }
 
 .ugb-table tbody tr:hover {

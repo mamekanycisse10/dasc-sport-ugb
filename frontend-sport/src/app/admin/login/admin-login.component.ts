@@ -30,6 +30,7 @@ export class AdminLoginComponent {
   });
 
   onSubmit(): void {
+    if (this.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -47,8 +48,12 @@ export class AdminLoginComponent {
           this.toastService.error(this.lang.t('adm.login.toast_admin_only'));
         }
       },
-      error: () => {
+      error: (err) => {
         this.loading.set(false);
+        if (err?.status === 0) {
+          this.toastService.error(this.lang.t('auth.error.network'));
+          return;
+        }
         this.toastService.error(this.lang.t('adm.login.toast_err'));
       }
     });

@@ -112,6 +112,7 @@ export class LoginComponent implements AfterViewInit {
   }
 
   onSubmit(): void {
+    if (this.loading()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -131,8 +132,12 @@ export class LoginComponent implements AfterViewInit {
           this.router.navigateByUrl(returnUrl && returnUrl.startsWith('/') ? returnUrl : '/home');
         }
       },
-      error: () => {
+      error: (err) => {
         this.loading.set(false);
+        if (err?.status === 0) {
+          this.toastService.error(this.lang.t('auth.error.network'));
+          return;
+        }
         this.toastService.error(this.lang.t('login.toast_err'));
       }
     });
