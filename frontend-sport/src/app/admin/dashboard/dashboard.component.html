@@ -86,15 +86,6 @@
     <div class="bento-mini-grid">
       <div class="mini-kpi-card">
         <div class="mini-kpi-top">
-          <span class="mini-kpi-label">{{ lang.t('adm.dash.pending_res') }}</span>
-          <span class="mini-kpi-icon"><app-icon name="calendar" [size]="16"></app-icon></span>
-        </div>
-        <div class="mini-kpi-value">{{ stats()?.reservationsEnAttente ?? '—' }}</div>
-        <a routerLink="/admin/reservations" class="mini-kpi-link">{{ lang.t('adm.dash.manage_res') }}</a>
-      </div>
-
-      <div class="mini-kpi-card">
-        <div class="mini-kpi-top">
           <span class="mini-kpi-label">{{ lang.t('adm.dash.unread_msg') }}</span>
           <span class="mini-kpi-icon"><app-icon name="message-square" [size]="16"></app-icon></span>
         </div>
@@ -113,11 +104,20 @@
 
       <div class="mini-kpi-card">
         <div class="mini-kpi-top">
-          <span class="mini-kpi-label">{{ lang.t('adm.dash.active_members') }}</span>
-          <span class="mini-kpi-icon"><app-icon name="users" [size]="16"></app-icon></span>
+          <span class="mini-kpi-label">{{ lang.t('admin.nav.activities') }}</span>
+          <span class="mini-kpi-icon"><app-icon name="dumbbell" [size]="16"></app-icon></span>
         </div>
-        <div class="mini-kpi-value">{{ stats()?.totalEtudiants ?? '—' }}</div>
-        <a routerLink="/admin/etudiants" class="mini-kpi-link">{{ lang.t('adm.dash.add_member') }}</a>
+        <div class="mini-kpi-value">{{ stats()?.totalActivites ?? '—' }}</div>
+        <a routerLink="/admin/activites" class="mini-kpi-link">{{ lang.t('adm.dash.see') }}</a>
+      </div>
+
+      <div class="mini-kpi-card">
+        <div class="mini-kpi-top">
+          <span class="mini-kpi-label">{{ lang.t('admin.nav.coaches') }}</span>
+          <span class="mini-kpi-icon"><app-icon name="user" [size]="16"></app-icon></span>
+        </div>
+        <div class="mini-kpi-value">{{ stats()?.totalCoachs ?? '—' }}</div>
+        <a routerLink="/admin/coachs" class="mini-kpi-link">{{ lang.t('adm.dash.see') }}</a>
       </div>
     </div>
   </div>

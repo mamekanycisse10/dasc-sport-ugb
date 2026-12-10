@@ -12,7 +12,9 @@ import { PushService } from './core/services/push.service';
   template: `
     <router-outlet></router-outlet>
     <app-toast></app-toast>
-    <app-lang-bar></app-lang-bar>
+    @if (showLangBar()) {
+      <app-lang-bar></app-lang-bar>
+    }
   `
 })
 export class AppComponent implements OnInit {
@@ -20,6 +22,11 @@ export class AppComponent implements OnInit {
   private authService = inject(AuthService);
   private router = inject(Router);
   private pushService = inject(PushService);
+
+  showLangBar(): boolean {
+    const url = this.router.url || '';
+    return url.startsWith('/auth') || url === '/admin/login';
+  }
 
   ngOnInit(): void {
     const token = this.authService.getToken();
