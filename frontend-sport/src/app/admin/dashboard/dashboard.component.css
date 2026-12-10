@@ -38,7 +38,7 @@
 /* Hero row */
 .bento-hero-row { display:grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-bottom: 18px; }
 .hero-kpi-card {
-  border-radius: var(--ugb-card-radius, 16px); padding: 24px; min-height: 190px;
+  border-radius: var(--ugb-card-radius, 16px); padding: 16px 20px; min-height: 145px;
   display:flex; flex-direction:column; justify-content:space-between;
   box-shadow: var(--ugb-card-shadow);
 }
@@ -55,7 +55,7 @@
 .hero-kpi-gold-glow {
   background:#fff; border: 1px solid rgba(197,155,39,0.25); box-shadow: var(--ugb-glow-gold);
 }
-.hero-kpi-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 18px; }
+.hero-kpi-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 10px; }
 .hero-kpi-icon {
   width: 48px; height:48px; border-radius: 14px; display:flex; align-items:center; justify-content:center;
   background: rgba(255,255,255,0.12); color: #F2D98A; border: 1px solid rgba(255,255,255,0.14);
@@ -66,11 +66,11 @@
   background: rgba(197,155,39,0.95); color: #0B2545; font-size:0.72rem; font-weight:800; letter-spacing:0.02em;
 }
 .hero-kpi-pill-soft { background: var(--ugb-gold-100,#F3E7C3); color: var(--ugb-gold-700,#8C6614); }
-.hero-kpi-value { font-size: 3rem; line-height:1; font-weight: 800; font-family:'Poppins',sans-serif; color:#fff; margin-bottom: 8px; }
+.hero-kpi-value { font-size: 2.4rem; line-height:1; font-weight: 800; font-family:'Poppins',sans-serif; color:#fff; margin-bottom: 6px; }
 .hero-kpi-value.navy { color: var(--ugb-navy-900,#0B2545); }
 .hero-kpi-label { margin:0; color: rgba(255,255,255,0.82); font-size:0.95rem; font-weight:500; }
 .hero-kpi-label.navy-muted, .navy-muted { color:#64748B; }
-.hero-kpi-footer { margin-top: 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.hero-kpi-footer { margin-top: 10px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
 .hero-kpi-meta { font-size:0.78rem; color: rgba(255,255,255,0.68); }
 .hero-kpi-link { color:#F2D98A; font-weight:700; font-size:0.82rem; text-decoration:none; }
 .hero-kpi-link.gold { color: var(--ugb-gold-700,#8C6614); }

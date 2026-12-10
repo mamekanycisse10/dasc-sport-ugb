@@ -29,16 +29,18 @@
     <app-icon name="chevron-right" [size]="22"></app-icon>
   </button>
 
-  <div class="slider-dots">
-    @for (slide of slides; track slide.id) {
-      <button class="slider-dot" [class.active]="currentSlide === slide.id - 1" (click)="goToSlide(slide.id - 1)"></button>
-    }
-  </div>
+  <div class="hero-bottom-ui">
+    <div class="slider-dots">
+      @for (slide of slides; track slide.id) {
+        <button class="slider-dot" [class.active]="currentSlide === slide.id - 1" (click)="goToSlide(slide.id - 1)"></button>
+      }
+    </div>
 
-  <div class="hero-scroll">
-    <div class="scroll-indicator">
-      <span class="scroll-text">{{ lang.t('home.scroll') }}</span>
-      <div class="scroll-arrow"><app-icon name="arrow-right" [size]="16"></app-icon></div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator">
+        <span class="scroll-text">{{ lang.t('home.scroll') }}</span>
+        <div class="scroll-arrow"><app-icon name="arrow-right" [size]="16"></app-icon></div>
+      </div>
     </div>
   </div>
 </section>

@@ -13,13 +13,7 @@
       </div>
     </div>
 
-    <div class="sidebar-user" (click)="reloadPage()" style="cursor:pointer">
-      <div class="avatar sidebar-avatar">{{ getInitials() }}</div>
-      <div class="sidebar-user-info">
-        <p>{{ getFullName() }}</p>
-        <span>{{ lang.t('admin.role') }}</span>
-      </div>
-    </div>
+
 
     <nav class="sidebar-nav">
       <a routerLink="/admin/dashboard" routerLinkActive="active" class="sidebar-nav-item" (click)="closeSidebar()">
