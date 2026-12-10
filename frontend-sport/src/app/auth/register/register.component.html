@@ -35,19 +35,28 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.nom') }} *</label>
-            <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" type="text" formControlName="nom" placeholder="Diallo">
+            <div class="input-with-icon">
+              <span class="input-icon"><app-icon name="user" [size]="18"></app-icon></span>
+              <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" type="text" formControlName="nom" placeholder="Diallo">
+            </div>
             @if (f('nom').touched && f('nom').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
           <div class="form-group">
             <label class="form-label">{{ lang.t('register.prenom') }} *</label>
-            <input class="form-control" [class.error]="f('prenom').touched && f('prenom').invalid" type="text" formControlName="prenom" placeholder="Mamadou">
+            <div class="input-with-icon">
+              <span class="input-icon"><app-icon name="user" [size]="18"></app-icon></span>
+              <input class="form-control" [class.error]="f('prenom').touched && f('prenom').invalid" type="text" formControlName="prenom" placeholder="Mamadou">
+            </div>
             @if (f('prenom').touched && f('prenom').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label">{{ lang.t('register.email') }} *</label>
-          <input class="form-control" [class.error]="f('email').touched && f('email').invalid" type="email" formControlName="email" placeholder="mamadou@ugb.edu.sn">
+          <div class="input-with-icon">
+            <span class="input-icon"><app-icon name="mail" [size]="18"></app-icon></span>
+            <input class="form-control" [class.error]="f('email').touched && f('email').invalid" type="email" formControlName="email" placeholder="mamadou@ugb.edu.sn">
+          </div>
           @if (f('email').touched && f('email').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.email_req') }}</span> }
           @if (f('email').touched && f('email').errors?.['email']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.email_invalid') }}</span> }
         </div>
@@ -133,7 +142,7 @@
 
       <div class="auth-footer">
         <p>{{ lang.t('register.have_account') }} <a routerLink="/auth/login" class="auth-link">{{ lang.t('register.login') }}</a></p>
-        <a routerLink="/home" class="back-home">{{ lang.t('register.back') }}</a>
+        <a routerLink="/home" class="back-home"><app-icon name="arrow-left" [size]="16"></app-icon> {{ lang.t('register.back') }}</a>
       </div>
     </div>
   </div>

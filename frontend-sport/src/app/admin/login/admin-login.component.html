@@ -22,14 +22,17 @@
       <form [formGroup]="form" (ngSubmit)="onSubmit()" class="admin-form">
         <div class="form-group">
           <label class="form-label">{{ lang.t('adm.login.email') }}</label>
-          <input
-            class="form-control"
-            [class.error]="emailCtrl.touched && emailCtrl.invalid"
-            type="email"
-            formControlName="email"
-            placeholder="admin@ugb.edu.sn"
-            autocomplete="email"
-          >
+          <div class="input-with-icon">
+            <span class="input-icon"><app-icon name="mail" [size]="18"></app-icon></span>
+            <input
+              class="form-control"
+              [class.error]="emailCtrl.touched && emailCtrl.invalid"
+              type="email"
+              formControlName="email"
+              placeholder="admin@ugb.edu.sn"
+              autocomplete="email"
+            >
+          </div>
           @if (emailCtrl.touched && emailCtrl.errors?.['required']) {
             <span class="form-error">{{ lang.t('adm.login.email_req') }}</span>
           }
@@ -70,7 +73,7 @@
 
       <div class="admin-footer">
         <a routerLink="/auth/login" class="student-link">{{ lang.t('adm.login.student_link') }}</a>
-        <a routerLink="/home" class="back-home">{{ lang.t('adm.login.back') }}</a>
+        <a routerLink="/home" class="back-home"><app-icon name="arrow-left" [size]="16"></app-icon> {{ lang.t('adm.login.back') }}</a>
       </div>
     </div>
   </div>

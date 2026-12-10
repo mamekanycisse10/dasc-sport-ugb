@@ -37,14 +37,17 @@
             {{ lang.t('login.email') }}
           </label>
 
-          <input
-            class="form-control"
-            [class.error]="emailCtrl.touched && emailCtrl.invalid"
-            type="email"
-            formControlName="email"
-            placeholder="votre@email.com"
-            autocomplete="email"
-          >
+          <div class="input-with-icon">
+            <span class="input-icon"><app-icon name="mail" [size]="18"></app-icon></span>
+            <input
+              class="form-control"
+              [class.error]="emailCtrl.touched && emailCtrl.invalid"
+              type="email"
+              formControlName="email"
+              placeholder="votre@email.com"
+              autocomplete="email"
+            >
+          </div>
 
           @if (emailCtrl.touched && emailCtrl.errors?.['required']) {
             <span class="form-error">
@@ -64,14 +67,15 @@
             {{ lang.t('login.password') }}
           </label>
 
-          <div class="password-input">
+          <div class="password-input input-with-icon">
+            <span class="input-icon"><app-icon name="lock" [size]="18"></app-icon></span>
 
             <input
               class="form-control"
               [class.error]="passwordCtrl.touched && passwordCtrl.invalid"
               [type]="showPassword() ? 'text' : 'password'"
               formControlName="password"
-              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+              placeholder="••••••••"
               autocomplete="current-password"
             >
 
@@ -185,7 +189,7 @@
           routerLink="/home"
           class="back-home"
         >
-          {{ lang.t('login.back') }}
+          <app-icon name="arrow-left" [size]="16"></app-icon> {{ lang.t('login.back') }}
         </a>
 
       </div>
