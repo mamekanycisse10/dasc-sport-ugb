@@ -236,7 +236,7 @@
 }
 .connectes-avatar {
   width: 38px; height: 38px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--ugb-navy-900), #3b82f6);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-size: .85rem; font-weight: 700;
 }
@@ -266,7 +266,7 @@
   font-size: 1.1rem; color: #cbd5e1; font-weight: 300;
   transition: color .15s;
 }
-.connectes-item:hover .connectes-arrow { color: #3b82f6; }
+.connectes-item:hover .connectes-arrow { color: var(--ugb-navy-700); }
 
 /* Footer */
 .connectes-footer {

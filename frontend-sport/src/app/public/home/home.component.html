@@ -19,8 +19,8 @@
     </div>
   </div>
 
-  <button class="slider-arrow slider-prev" (click)="prevSlide()">&#8249;</button>
-  <button class="slider-arrow slider-next" (click)="nextSlide()">&#8250;</button>
+  <button class="slider-arrow slider-prev" (click)="prevSlide()" aria-label="Précédent">‹</button>
+  <button class="slider-arrow slider-next" (click)="nextSlide()" aria-label="Suivant">›</button>
 
   <div class="slider-dots">
     @for (slide of slides; track slide.id) {

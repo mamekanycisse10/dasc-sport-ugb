@@ -97,7 +97,7 @@
 }
 
 .msg-bubble-etudiant p {
-  color: #1e40af;
+  color: var(--ugb-navy-900);
 }
 
 .msg-bubble-admin {

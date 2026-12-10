@@ -95,14 +95,16 @@ input, textarea, select {
 }
 
 .btn-secondary {
-  background: var(--secondary);
-  color: var(--white);
-  border-color: var(--secondary);
+  background: var(--ugb-gold-500);
+  color: var(--ugb-navy-900);
+  border-color: var(--ugb-gold-500);
+  font-weight: 700;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--success-dark);
-  border-color: var(--success-dark);
+  background: var(--ugb-gold-600);
+  border-color: var(--ugb-gold-600);
+  color: var(--ugb-navy-900);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }

@@ -1,6 +1,6 @@
 /* ===== PAGE HERO ===== */
 .page-hero {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  background: var(--ugb-hero-gradient);
   color: var(--white);
   padding: 80px 24px;
   text-align: center;

@@ -52,28 +52,28 @@ export class HomeComponent implements OnInit, OnDestroy {
     {
       id: 1,
       image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80',
-      overlay: 'linear-gradient(135deg, rgba(27,58,107,0.88) 0%, rgba(15,35,71,0.92) 100%)',
+      overlay: 'linear-gradient(135deg, rgba(11,37,69,0.88) 0%, rgba(19,64,116,0.90) 100%)',
       titleKey: 'home.hero1.title',
       subtitleKey: 'home.hero1.sub'
     },
     {
       id: 2,
       image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1920&q=80',
-      overlay: 'linear-gradient(135deg, rgba(5,150,105,0.85) 0%, rgba(15,35,71,0.92) 100%)',
+      overlay: 'linear-gradient(135deg, rgba(16,52,95,0.86) 0%, rgba(11,37,69,0.92) 100%)',
       titleKey: 'home.hero2.title',
       subtitleKey: 'home.hero2.sub'
     },
     {
       id: 3,
       image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&q=80',
-      overlay: 'linear-gradient(135deg, rgba(37,99,235,0.82) 0%, rgba(15,35,71,0.92) 100%)',
+      overlay: 'linear-gradient(135deg, rgba(11,37,69,0.84) 0%, rgba(140,102,20,0.45) 100%)',
       titleKey: 'home.hero3.title',
       subtitleKey: 'home.hero3.sub'
     },
     {
       id: 4,
       image: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1920&q=80',
-      overlay: 'linear-gradient(135deg, rgba(30,58,95,0.85) 0%, rgba(15,35,71,0.92) 100%)',
+      overlay: 'linear-gradient(135deg, rgba(19,64,116,0.86) 0%, rgba(11,37,69,0.94) 100%)',
       titleKey: 'home.hero4.title',
       subtitleKey: 'home.hero4.sub'
     }

@@ -1,6 +1,6 @@
 /* ===== PAGE HERO ===== */
 .page-hero {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+  background: var(--ugb-hero-gradient);
   color: var(--white);
   padding: 80px 24px;
   text-align: center;
@@ -97,6 +97,7 @@
 }
 
 .coach-avatar {
+  border: 3px solid var(--ugb-gold-500);
   width: 110px;
   height: 110px;
   border-radius: 50%;
@@ -281,3 +282,6 @@
   transition: background .15s;
 }
 .lightbox-close:hover { background: rgba(255, 255, 255, .28); }
+
+.coach-specialty { color: var(--ugb-gold-700); font-weight: 600; }
+.coach-card { border-top: 3px solid var(--ugb-gold-500); }

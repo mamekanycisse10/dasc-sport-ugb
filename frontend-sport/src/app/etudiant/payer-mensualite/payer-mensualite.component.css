@@ -36,7 +36,7 @@
   font-size: 14px;
   color: #64748b;
 }
-.mois-badge strong { color: #1e40af; }
+.mois-badge strong { color: var(--ugb-navy-900); }
 
 /* ── Barre Wave ── */
 .wave-bar {
@@ -48,7 +48,7 @@
   border-radius: 10px;
   padding: 10px 16px;
   font-size: 14px;
-  color: #1e40af;
+  color: var(--ugb-navy-900);
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
@@ -76,7 +76,7 @@
 .spinner {
   width: 36px; height: 36px;
   border: 3px solid #e2e8f0;
-  border-top-color: #3b82f6;
+  border-top-color: var(--ugb-navy-700);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -147,7 +147,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  background: linear-gradient(135deg, var(--ugb-navy-900), var(--ugb-navy-700));
   color: #fff;
   padding: 16px;
 }
@@ -195,7 +195,7 @@
 .wave-num-display {
   font-size: 15px;
   font-weight: 700;
-  color: #1e40af;
+  color: var(--ugb-navy-900);
   text-align: center;
   margin: 0 0 16px;
 }
@@ -231,7 +231,7 @@
 }
 .confirm-input:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: var(--ugb-navy-700);
   box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
 }
 .confirm-input:disabled { background: #f8fafc; color: #94a3b8; }

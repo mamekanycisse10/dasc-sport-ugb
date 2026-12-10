@@ -1,6 +1,6 @@
 /* ===== HERO ===== */
 .culture-hero {
-  background: linear-gradient(145deg, #081C34 0%, var(--ugb-navy-900) 42%, var(--ugb-navy-700) 100%);
+  background: var(--ugb-hero-gradient);
   color: var(--white);
   padding: 80px 24px;
   text-align: center;

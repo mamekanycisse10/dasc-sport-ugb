@@ -1,10 +1,21 @@
-// Palette inspirée du planning papier de la salle : une couleur stable par activité (basée sur son id).
+// Palette institutionnelle UGB : couleurs sobres et cohérentes par activité (basée sur son id).
 const PALETTE_ACTIVITES: string[] = [
-  '#fbbc6b', '#9fc5e8', '#93c47d', '#4fc3e8', '#fff98a', '#ea6b6b',
-  '#bdbdbd', '#bcd9ea', '#f6c9a3', '#c8e0b4', '#d0d0d0', '#d9cdf0', '#cfe2f3'
+  '#0B2545', // Bleu marine UGB
+  '#C59B27', // Or académique
+  '#134074', // Bleu marine clair
+  '#1E40AF', // Bleu ardoise
+  '#15803D', // Vert émeraude sobre
+  '#881337', // Bordeaux académique
+  '#334155', // Ardoise
+  '#8C6614', // Or profond
+  '#10345F', // Marine moyen
+  '#1D4ED8', // Bleu institutionnel (accent)
+  '#475569', // Gris ardoise
+  '#B8891E', // Or moyen
+  '#0F766E'  // Sarcelle sobre
 ];
 
 export function getCouleurActivite(id: number | undefined | null): string {
-  if (!id) return '#ffffff';
+  if (!id) return '#E8EEF5';
   return PALETTE_ACTIVITES[id % PALETTE_ACTIVITES.length];
 }

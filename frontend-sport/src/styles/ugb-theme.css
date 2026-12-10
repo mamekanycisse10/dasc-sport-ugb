@@ -9,12 +9,15 @@
   --ugb-navy-050: #F2F6FA;
 
   /* Or Académique UGB */
-  --ugb-gold-700: #9A7418;
+  --ugb-gold-700: #8C6614;
   --ugb-gold-600: #B8891E;
   --ugb-gold-500: #C59B27;
-  --ugb-gold-400: #D4AE45;
+  --ugb-gold-400: #E0B43B;
   --ugb-gold-100: #FBF6E8;
-  --ugb-gold-050: #FDFBF2;
+  --ugb-gold-050: #FDFBF3;
+
+  /* Dégradé héro institutionnel */
+  --ugb-hero-gradient: linear-gradient(135deg, #0B2545 0%, #134074 100%);
 
   /* Surfaces / neutres */
   --white: #FFFFFF;
@@ -51,7 +54,7 @@
   --accent: var(--ugb-gold-500);
   --accent-light: var(--ugb-gold-100);
 
-  /* Statuts */
+  /* Statuts (noms existants + alias harmonisés) */
   --success: #16A34A;
   --success-dark: #15803D;
   --success-bg: #F0FDF4;
@@ -64,6 +67,14 @@
   --info: #2563EB;
   --info-dark: #1D4ED8;
   --info-bg: #EFF6FF;
+  --status-success: var(--success);
+  --status-success-bg: var(--success-bg);
+  --status-warning: var(--warning);
+  --status-warning-bg: var(--warning-bg);
+  --status-danger: var(--danger);
+  --status-danger-bg: var(--danger-bg);
+  --status-info: var(--info);
+  --status-info-bg: var(--info-bg);
 
   /* Mise en avant / focus */
   --focus-ring: rgba(19, 64, 116, 0.18);

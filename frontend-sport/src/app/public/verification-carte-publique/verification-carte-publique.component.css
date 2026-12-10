@@ -7,7 +7,7 @@
 
 .verif-pub-page {
   min-height: 100vh;
-  background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(160deg, var(--ugb-navy-900) 0%, var(--ugb-navy-800) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -34,13 +34,13 @@
 .verif-pub-title {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: #F8FAFC;
   margin: 0 0 2px;
 }
 
 .verif-pub-sub {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: rgba(255,255,255,0.72);
   margin: 0;
 }
 
@@ -55,7 +55,7 @@
 }
 
 .center-card {
-  background: #1e293b;
+  background: rgba(255,255,255,0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -68,8 +68,8 @@
 .pub-spinner {
   width: 52px;
   height: 52px;
-  border: 4px solid #334155;
-  border-top-color: #22c55e;
+  border: 4px solid rgba(255,255,255,0.18);
+  border-top-color: var(--ugb-gold-500);
   border-radius: 50%;
   animation: pubSpin 0.75s linear infinite;
   margin-bottom: 8px;
@@ -79,12 +79,12 @@
 .pub-loading-text {
   font-size: 1rem;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #F8FAFC;
   margin: 0;
 }
 .pub-loading-sub {
   font-size: 0.82rem;
-  color: #64748b;
+  color: rgba(255,255,255,0.65);
   margin: 0;
 }
 
@@ -100,18 +100,18 @@
   letter-spacing: 0.06em;
   margin: 0 0 8px;
 }
-.pub-titre.invalide { color: #f87171; }
-.pub-titre.reseau   { color: #fbbf24; }
+.pub-titre.invalide { color: #FCA5A5; }
+.pub-titre.reseau   { color: var(--ugb-gold-400); }
 
 .pub-motif {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: rgba(255,255,255,0.72);
   margin: 0 0 8px;
   line-height: 1.6;
 }
 .pub-hint {
   font-size: 0.8rem;
-  color: #64748b;
+  color: rgba(255,255,255,0.65);
   margin: 0;
 }
 
@@ -119,9 +119,9 @@
 
 .pub-btn-retry {
   margin-top: 12px;
-  background: #1e293b;
-  border: 1.5px solid #475569;
-  color: #f8fafc;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.35);
+  color: #F8FAFC;
   border-radius: 8px;
   padding: 10px 24px;
   font-size: 0.88rem;
@@ -130,13 +130,13 @@
   font-family: inherit;
   transition: background 0.15s;
 }
-.pub-btn-retry:hover { background: #334155; }
+.pub-btn-retry:hover { background: rgba(255,255,255,0.14); }
 
 /* ─── BANNIÈRE VALIDE FEMME — vert ──────────────────────── */
 
 .banner-valide-femme {
   background: linear-gradient(160deg, #14532d 0%, #166534 100%);
-  border: 2px solid #22c55e;
+  border: 2px solid #4ADE80;
 }
 
 /* ─── BANNIÈRE VALIDE HOMME — bleu ──────────────────────── */
@@ -148,14 +148,14 @@
 
 .banner-valide-homme .pub-badge-success {
   background: rgba(255, 255, 255, 0.2);
-  color: #bfdbfe;
+  color: #FDE68A;
 }
 
 /* ─── BANNIÈRE INVALIDE ───────────────────────────────────── */
 
 .banner-invalide {
-  background: linear-gradient(160deg, #7f1d1d 0%, #991b1b 100%);
-  border: 2px solid #ef4444;
+  background: linear-gradient(160deg, #7F1D1D 0%, #991B1B 100%);
+  border: 2px solid #EF4444;
 }
 
 /* ─── Haut de bannière ────────────────────────────────────── */
