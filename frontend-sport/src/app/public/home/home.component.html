@@ -16,8 +16,8 @@
       <a routerLink="/activites" class="btn btn-secondary btn-lg hero-cta-primary">
         <span><app-icon name="dumbbell" [size]="18"></app-icon></span> {{ lang.t('nav.activities') }}
       </a>
-      <a routerLink="/auth/register" class="btn btn-outline btn-lg hero-cta-secondary">
-        <span><app-icon name="user" [size]="18"></app-icon></span> {{ lang.t('home.hero.cta_register') }}
+      <a [routerLink]="getReserveLink()" class="btn btn-outline btn-lg hero-cta-secondary">
+        <span><app-icon name="calendar" [size]="18"></app-icon></span> {{ lang.t('nav.reservation') }}
       </a>
     </div>
   </div>

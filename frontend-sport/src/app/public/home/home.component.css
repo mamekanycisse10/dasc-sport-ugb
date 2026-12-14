@@ -855,8 +855,8 @@
   margin-bottom: 8px;
 }
 .footer-list-plain li { margin-bottom: 10px; }
-.footer-line { display: inline-flex; align-items: flex-start; gap: 8px; line-height: 1.6; }
-.footer-line app-icon { color: var(--ugb-gold-400, #E0B43B); flex-shrink: 0; margin-top: 2px; }
+.footer-line { display: inline-flex; align-items: center; gap: 8px; line-height: 1.6; }
+.footer-line app-icon { color: var(--ugb-gold-400, #E0B43B); flex-shrink: 0; margin-top: 0; }
 
 .footer-bottom {
   border-top: 1px solid rgba(197,155,39,0.22);
