@@ -35,11 +35,11 @@ export class EtudiantReservationsComponent implements OnInit {
   detailReservation = signal<Reservation | null>(null);
 
   tabs = [
-    { key: 'EN_ATTENTE', label: 'En Attente' },
-    { key: 'VALIDEE',    label: 'Validées' },
-    { key: 'REFUSEE',    label: 'Refusées' },
-    { key: 'ANNULEE',    label: 'Annulées' },
-    { key: 'TOUTES',     label: 'Toutes' }
+    { key: 'EN_ATTENTE' },
+    { key: 'VALIDEE' },
+    { key: 'REFUSEE' },
+    { key: 'ANNULEE' },
+    { key: 'TOUTES' }
   ];
 
   typesEspace = ['La Salle', 'Le Terrain Complexe'];

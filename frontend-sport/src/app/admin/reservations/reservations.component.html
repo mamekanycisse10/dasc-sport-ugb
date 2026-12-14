@@ -105,19 +105,19 @@
               <td>
                 <button class="details-link" (click)="openDetail(r)">
                   <span>{{ notesDe(r).typeEvenement || lang.t('adm.res.event_default') }}</span>
-                  <span title="Voir les détails"><app-icon name="eye" [size]="16"></app-icon></span>
+                  <span [attr.title]="lang.t('common.details')"><app-icon name="eye" [size]="16"></app-icon></span>
                 </button>
               </td>
               <td><span class="badge" [ngClass]="getStatutClass(r.statut || '')">{{ getStatutLabel(r.statut || '') }}</span></td>
               <td>
                 <div class="actions-cell">
-                  <button class="btn btn-primary btn-sm" (click)="openDetail(r)" title="Voir"><app-icon name="eye" [size]="16"></app-icon></button>
+                  <button class="btn btn-primary btn-sm" (click)="openDetail(r)" [attr.title]="lang.t('common.view')"><app-icon name="eye" [size]="16"></app-icon></button>
                   @if (r.statut === 'EN_ATTENTE') {
-                    <button class="btn btn-gray btn-sm" (click)="openEdit(r)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
-                    <button class="btn btn-secondary btn-sm" (click)="valider(r.id!)" title="Valider"><app-icon name="check-circle" [size]="18"></app-icon></button>
-                    <button class="btn btn-danger btn-sm" (click)="refuser(r.id!)" title="Refuser"><app-icon name="x-circle" [size]="18"></app-icon></button>
+                    <button class="btn btn-gray btn-sm" (click)="openEdit(r)" [attr.title]="lang.t('adm.edit')"><app-icon name="pencil" [size]="16"></app-icon></button>
+                    <button class="btn btn-secondary btn-sm" (click)="valider(r.id!)" [attr.title]="lang.t('common.validate')"><app-icon name="check-circle" [size]="18"></app-icon></button>
+                    <button class="btn btn-danger btn-sm" (click)="refuser(r.id!)" [attr.title]="lang.t('common.refuse')"><app-icon name="x-circle" [size]="18"></app-icon></button>
                   }
-                  <button class="btn btn-dark-red btn-sm" (click)="requestDelete(r)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
+                  <button class="btn btn-dark-red btn-sm" (click)="requestDelete(r)" [attr.title]="lang.t('adm.delete')"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
             </tr>

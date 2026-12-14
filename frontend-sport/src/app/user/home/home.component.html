@@ -10,8 +10,8 @@
           </div>
         </div>
       </div>
-      <button class="slider-btn prev" (click)="prevSlide()">&#10094;</button>
-      <button class="slider-btn next" (click)="nextSlide()">&#10095;</button>
+      <button class="slider-btn prev" (click)="prevSlide()" [attr.aria-label]="lang.t('common.prev')">&#10094;</button>
+      <button class="slider-btn next" (click)="nextSlide()" [attr.aria-label]="lang.t('common.next')">&#10095;</button>
       <div class="slider-dots">
         <span *ngFor="let slide of slides; let i = index" class="dot" [class.active]="i === currentSlide" (click)="goToSlide(i)"></span>
       </div>
@@ -19,26 +19,26 @@
   </div>
 
   <div class="hero-section">
-    <h1>Bienvenue à notre Salle de Sport DASC</h1>
-    <p>Découvrez nos activités et rejoignez-nous pour une vie saine et active</p>
-    <button class="btn-cta" (click)="navigateToActivites()">Voir les Activités</button>
+    <h1>{{ lang.t('user.home.welcome') }}</h1>
+    <p>{{ lang.t('user.home.subtitle') }}</p>
+    <button class="btn-cta" (click)="navigateToActivites()">{{ lang.t('user.home.cta') }}</button>
   </div>
 
   <div class="features-section">
     <div class="feature-card">
       <div class="feature-icon"><app-icon name="dumbbell" [size]="18"></app-icon></div>
-      <h3>Équipement Moderne</h3>
-      <p>Salles entièrement équipées avec le matériel le plus récent</p>
+      <h3>{{ lang.t('user.home.equip_title') }}</h3>
+      <p>{{ lang.t('user.home.equip_desc') }}</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><app-icon name="user" [size]="18"></app-icon></div>
-      <h3>Coachs Professionnels</h3>
-      <p>Des instructeurs qualifiés pour vous accompagner</p>
+      <h3>{{ lang.t('user.home.coach_title') }}</h3>
+      <p>{{ lang.t('user.home.coach_desc') }}</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon"><app-icon name="clock" [size]="16"></app-icon></div>
-      <h3>Horaires Flexibles</h3>
-      <p>Ouvert tous les jours avec des horaires adaptés à votre emploi du temps</p>
+      <h3>{{ lang.t('user.home.hours_title') }}</h3>
+      <p>{{ lang.t('user.home.hours_desc') }}</p>
     </div>
   </div>
 </div>

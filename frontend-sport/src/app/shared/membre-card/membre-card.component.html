@@ -39,7 +39,7 @@
           <div class="info-col">
             <p class="member-name">{{ carte.prenom }} {{ carte.nom }}</p>
             <p class="member-numero">{{ carte.numeroMembre }}</p>
-            <span class="member-badge">{{ carte.typePratiquant || 'Membre' }}</span>
+            <span class="member-badge">{{ carte.typePratiquant || lang.t('adm.etu.type_student') }}</span>
 
             @if (carte.activitePrincipale) {
               <div class="info-row">

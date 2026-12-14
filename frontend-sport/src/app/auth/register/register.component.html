@@ -5,7 +5,7 @@
       <div class="auth-logo">
         <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
         <div>
-          <h2>Salle de Sport DASC</h2>
+          <h2>{{ lang.t('app.name') }}</h2>
           <p>Université Gaston Berger</p>
         </div>
       </div>
@@ -90,7 +90,7 @@
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">{{ lang.t('register.faculty') }} *</label>
-              <input class="form-control" [class.error]="f('faculte').touched && f('faculte').invalid" type="text" formControlName="faculte" placeholder="UFR Sciences Appliquées">
+              <input class="form-control" [class.error]="f('faculte').touched && f('faculte').invalid" type="text" formControlName="faculte" [placeholder]="lang.t('common.ph.ufr')">
               @if (f('faculte').touched && f('faculte').errors?.['required']) { <span class="form-error"><app-icon name="alert-triangle" [size]="18"></app-icon> {{ lang.t('register.required') }}</span> }
             </div>
             <div class="form-group">

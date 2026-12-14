@@ -55,8 +55,8 @@
           <div class="act-card-top">
             <h3 class="act-nom">{{ a.nom }}</h3>
             <div class="act-card-actions">
-              <button class="act-btn edit" (click)="openEdit(a)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
-              <button class="act-btn del" (click)="openDeleteConfirm(a)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
+              <button class="act-btn edit" (click)="openEdit(a)" [attr.title]="lang.t('adm.edit')"><app-icon name="pencil" [size]="16"></app-icon></button>
+              <button class="act-btn del" (click)="openDeleteConfirm(a)" [attr.title]="lang.t('adm.delete')"><app-icon name="trash-2" [size]="16"></app-icon></button>
             </div>
           </div>
 

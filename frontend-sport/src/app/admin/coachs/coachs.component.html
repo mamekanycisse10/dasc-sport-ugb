@@ -103,8 +103,8 @@
               {{ c.statut === 'ACTIF' ? lang.t('adm.active') : lang.t('adm.inactive') }}
             </span>
             <div class="foot-actions">
-              <button class="icon-btn icon-btn--edit" (click)="openEdit(c)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
-              <button class="icon-btn icon-btn--del" (click)="openDeleteConfirm(c)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
+              <button class="icon-btn icon-btn--edit" (click)="openEdit(c)" [attr.title]="lang.t('adm.edit')"><app-icon name="pencil" [size]="16"></app-icon></button>
+              <button class="icon-btn icon-btn--del" (click)="openDeleteConfirm(c)" [attr.title]="lang.t('adm.delete')"><app-icon name="trash-2" [size]="16"></app-icon></button>
             </div>
           </div>
           <!-- Publication -->

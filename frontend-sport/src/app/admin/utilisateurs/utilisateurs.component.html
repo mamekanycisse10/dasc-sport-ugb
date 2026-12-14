@@ -169,7 +169,7 @@
                   <!-- ACTIONS -->
                   <td>
                     <div class="action-wrap">
-                      <button class="act-btn act-view" (click)="ouvrirProfil(u)" title="Voir le profil"><app-icon name="eye" [size]="16"></app-icon></button>
+                      <button class="act-btn act-view" (click)="ouvrirProfil(u)" [attr.title]="lang.t('common.view')"><app-icon name="eye" [size]="16"></app-icon></button>
                       <button class="act-btn"
                         [class.act-lock]="u.actif"
                         [class.act-unlock]="!u.actif"

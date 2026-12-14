@@ -22,10 +22,10 @@
     </div>
   </div>
 
-  <button class="slider-arrow slider-prev" (click)="prevSlide()" aria-label="Precedent">
+  <button class="slider-arrow slider-prev" (click)="prevSlide()" [attr.aria-label]="lang.t('common.prev')">
     <app-icon name="chevron-left" [size]="22"></app-icon>
   </button>
-  <button class="slider-arrow slider-next" (click)="nextSlide()" aria-label="Suivant">
+  <button class="slider-arrow slider-next" (click)="nextSlide()" [attr.aria-label]="lang.t('common.next')">
     <app-icon name="chevron-right" [size]="22"></app-icon>
   </button>
 
@@ -544,7 +544,7 @@
       <div class="footer-brand">
         <div class="footer-logo" (click)="reloadPage()" style="cursor:pointer">
           <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
-          <span>Salle de Sport DASC</span>
+          <span>{{ lang.t('app.name') }}</span>
         </div>
         <p class="footer-eyebrow">{{ lang.t('footer.about_title') }}</p>
         <p>{{ lang.t('footer.desc') }}</p>

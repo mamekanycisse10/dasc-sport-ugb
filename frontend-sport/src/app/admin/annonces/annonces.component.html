@@ -73,8 +73,8 @@
             }
           </div>
           <div class="ann-actions">
-            <button class="ann-btn edit" (click)="openEdit(a)" title="Modifier"><app-icon name="pencil" [size]="16"></app-icon></button>
-            <button class="ann-btn del" (click)="delete(a.id!)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
+            <button class="ann-btn edit" (click)="openEdit(a)" [attr.title]="lang.t('adm.edit')"><app-icon name="pencil" [size]="16"></app-icon></button>
+            <button class="ann-btn del" (click)="delete(a.id!)" [attr.title]="lang.t('adm.delete')"><app-icon name="trash-2" [size]="16"></app-icon></button>
           </div>
         </div>
 

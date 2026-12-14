@@ -3,7 +3,7 @@
     <div class="header-content">
       <div class="logo-section">
         <img src="assets/ugb-logo.png" alt="UGB Logo" class="ugb-logo" onerror="this.style.display='none'">
-        <h1>Salle de Sport DASC</h1>
+        <h1>{{ lang.t('app.name') }}</h1>
       </div>
       <nav class="user-nav">
         <a routerLink="/user" routerLinkActive="active">{{ lang.t('nav.home') }}</a>
@@ -18,7 +18,7 @@
   <footer class="user-footer">
     <div class="user-footer-inner">
       <div>
-        <p class="user-footer-brand">Salle de Sport DASC — UGB</p>
+        <p class="user-footer-brand">{{ lang.t('app.name') }} — UGB</p>
         <p class="user-footer-text">{{ lang.t('footer.location_campus') }} · {{ lang.t('footer.location_city') }}</p>
       </div>
       <div class="user-footer-meta">

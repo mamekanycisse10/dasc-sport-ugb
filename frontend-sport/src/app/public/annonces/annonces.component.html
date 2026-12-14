@@ -106,7 +106,7 @@
                 }
               </div>
               <div class="annonce-card-footer evenement-footer">
-                <a [routerLink]="['/culture']" class="btn-voir-culture"><span>Voir tous les événements culturels</span><app-icon name="arrow-right" [size]="16"></app-icon></a>
+                <a [routerLink]="['/culture']" class="btn-voir-culture"><span>{{ lang.t('pub.annonces.see_culture') }}</span><app-icon name="arrow-right" [size]="16"></app-icon></a>
               </div>
             </div>
           }
@@ -123,7 +123,7 @@
       <div class="footer-brand">
         <div class="footer-logo">
           <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
-          <span>Salle de Sport DASC</span>
+          <span>{{ lang.t('app.name') }}</span>
         </div>
         <p class="footer-eyebrow">{{ lang.t('footer.about_title') }}</p>
         <p>{{ lang.t('footer.desc') }}</p>

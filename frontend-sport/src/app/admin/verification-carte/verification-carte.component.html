@@ -234,7 +234,7 @@
     <div class="historique-section">
       <div class="historique-header">
         <h2>{{ lang.t('verif.hist_title') }}</h2>
-        <button class="btn-refresh" (click)="rafraichirHistorique()" title="Rafraîchir">↻</button>
+        <button class="btn-refresh" (click)="rafraichirHistorique()" [attr.title]="lang.t('common.refresh')">↻</button>
       </div>
 
       @if (loadingHistorique()) {

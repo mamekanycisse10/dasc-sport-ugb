@@ -136,7 +136,7 @@
             <td><span class="badge" [ngClass]="getStatutClass(e.statut || 'ACTIF')">{{ lang.t('etu.stat.' + (e.statut || 'ACTIF')) }}</span></td>
             <td>
               <div style="display:flex;gap:6px;">
-                <button class="btn btn-outline btn-sm" title="Voir la carte" (click)="voirCarte(e)"><app-icon name="ticket" [size]="18"></app-icon></button>
+                <button class="btn btn-outline btn-sm" [attr.title]="lang.t('common.view')" (click)="voirCarte(e)"><app-icon name="ticket" [size]="18"></app-icon></button>
                 <button class="btn btn-outline btn-sm" (click)="openEdit(e)"><app-icon name="pencil" [size]="16"></app-icon></button>
                 <button class="btn btn-danger btn-sm" (click)="delete(e.id!)"><app-icon name="trash-2" [size]="16"></app-icon></button>
               </div>
@@ -173,7 +173,7 @@
       </div>
       <div class="modal-body" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;">
         @if (loadingCarte()) {
-          <div style="padding:40px;color:#64748b;">Chargement…</div>
+          <div style="padding:40px;color:#64748b;">{{ lang.t('common.loading') }}</div>
         } @else if (carteModalData()) {
           <app-membre-card [carte]="carteModalData()!" />
         } @else {
@@ -257,7 +257,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">{{ lang.t('adm.etu.form.faculty') }}</label>
-                <input class="form-control" formControlName="faculte" placeholder="UFR Sciences Appliquées">
+                <input class="form-control" formControlName="faculte" [placeholder]="lang.t('common.ph.ufr')">
               </div>
               <div class="form-group">
                 <label class="form-label">{{ lang.t('adm.etu.form.dept') }}</label>

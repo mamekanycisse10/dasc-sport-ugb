@@ -69,7 +69,7 @@
                 <span class="event-icon"><app-icon name="palette" [size]="18"></app-icon></span>
               }
               @if (isNouvel(ev)) {
-                <span class="event-nouveau-badge">🆕 Nouveau</span>
+                <span class="event-nouveau-badge">{{ lang.t('culture.new_badge') }}</span>
               }
               @if (ev.categorie) {
                 <span class="event-cat-badge">{{ ev.categorie }}</span>
@@ -226,7 +226,7 @@
       <div class="footer-brand">
         <div class="footer-logo">
           <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
-          <span>Salle de Sport DASC</span>
+          <span>{{ lang.t('app.name') }}</span>
         </div>
         <p class="footer-eyebrow">{{ lang.t('footer.about_title') }}</p>
         <p>{{ lang.t('footer.desc') }}</p>

@@ -103,7 +103,7 @@ export class MembresComponent implements OnInit {
         },
         error: (error) => {
           console.error('Erreur lors de la mise à jour:', error);
-          this.errorMessage.set('Erreur: ' + (error.error?.message || 'Mise à jour échouée'));
+          this.errorMessage.set(this.lang.t('adm.membres.err_create') + (error.error?.message ? ': ' + error.error.message : ''));
         }
       });
     } else {
@@ -118,7 +118,7 @@ export class MembresComponent implements OnInit {
         },
         error: (error) => {
           console.error('Erreur lors de la création:', error);
-          this.errorMessage.set('Erreur: ' + (error.error?.message || 'Création échouée'));
+          this.errorMessage.set(this.lang.t('adm.membres.err_create') + (error.error?.message ? ': ' + error.error.message : ''));
         }
       });
     }

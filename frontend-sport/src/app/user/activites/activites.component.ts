@@ -1,10 +1,11 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ActiviteService, Activite } from '../../admin/shared/services/activite.service';
 import { MembreService, Membre } from '../../admin/shared/services/membre.service';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-user-activites',
@@ -28,6 +29,7 @@ export class UserActivitesComponent implements OnInit {
     statut: 'ACTIF'
   });
   protected inscriptionErrorMessage = signal('');
+  public lang = inject(LanguageService);
 
   constructor(private activiteService: ActiviteService, private router: Router, private membreService: MembreService) {}
 
@@ -46,7 +48,7 @@ export class UserActivitesComponent implements OnInit {
       },
       error: (error) => {
         console.error('Erreur lors du chargement des activités:', error);
-        this.errorMessage.set('Erreur lors du chargement des activités');
+        this.errorMessage.set(this.lang.t('user.activities.err_load'));
         this.isLoading.set(false);
       }
     });
@@ -95,7 +97,7 @@ export class UserActivitesComponent implements OnInit {
     const data = this.inscriptionFormData();
 
     if (!data.nom.trim() || !data.prenom.trim() || !data.telephone.trim() || !data.email.trim()) {
-      this.inscriptionErrorMessage.set('Tous les champs sont obligatoires');
+      this.inscriptionErrorMessage.set(this.lang.t('user.activities.err_required'));
       return;
     }
 
@@ -111,11 +113,11 @@ export class UserActivitesComponent implements OnInit {
       next: (newMembre) => {
         console.log('Membre créé:', newMembre);
         this.closeInscriptionForm();
-        alert('Inscription réussie !');
+        alert(this.lang.t('user.activities.success'));
       },
       error: (error) => {
         console.error('Erreur lors de l\'inscription:', error);
-        this.inscriptionErrorMessage.set('Erreur: ' + (error.error?.message || 'Inscription échouée'));
+        this.inscriptionErrorMessage.set('Erreur: ' + (error.error?.message || this.lang.t('user.activities.err_register')));
       }
     });
   }

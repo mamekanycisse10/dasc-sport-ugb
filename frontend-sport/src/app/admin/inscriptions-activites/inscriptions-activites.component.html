@@ -75,7 +75,7 @@
       type="month"
       class="form-control month-picker"
       [value]="selectedMoisAnnee()"
-      title="Sélectionner le mois et l'année"
+      [attr.title]="lang.t('adm.insc.act.month_label')"
       (change)="onMoisAnneeChange($any($event.target).value)">
     <div class="search-box">
       <span class="search-icon"><app-icon name="search" [size]="18"></app-icon></span>
@@ -103,7 +103,7 @@
           <th [attr.colspan]="memberTypeTab() === 'ETUDIANT' ? 3 : 2" class="th-group th-group-membre">{{ lang.t('adm.insc.act.col_member') }}</th>
           <th colspan="4" class="th-group th-group-inscription">{{ lang.t('adm.insc.act.col_inscription') }}</th>
           <th colspan="12" class="th-group th-group-mensualites">
-            <app-icon name="calendar" [size]="18"></app-icon> Mensualités {{ suiviAnnee() }}
+            <app-icon name="calendar" [size]="18"></app-icon> {{ lang.t('adm.insc.act.monthly_title') }} {{ suiviAnnee() }}
             @if (loadingSuivi()) { <span class="loading-dot">…</span> }
           </th>
           <th class="th-group th-group-actions"><app-icon name="settings" [size]="18"></app-icon> Actions</th>
@@ -124,7 +124,7 @@
           @for (moisN of [1,2,3,4,5,6,7,8,9,10,11,12]; track moisN) {
             <th class="col-mois">{{ getMoisLabel(moisN) }}</th>
           }
-          <th class="col-actions">Actions</th>
+          <th class="col-actions">{{ lang.t('common.actions') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -210,7 +210,7 @@
                       <span class="dot" [ngClass]="getDotClass(mois.statut)"></span>
                     </button>
                   } @else {
-                    <span class="dot-empty" title="Aucune échéance"></span>
+                    <span class="dot-empty" [attr.title]="lang.t('adm.insc.act.no_due')"></span>
                   }
                 </td>
               }
@@ -222,32 +222,32 @@
                     <button class="btn btn-success btn-xs"
                       (click)="valider(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
-                      title="Valider">
+                      [attr.title]="lang.t('common.validate')">
                       @if (updatingId() === row.inscription.id) { ⏳ } @else { <app-icon name="check" [size]="16"></app-icon> }
                     </button>
                     <button class="btn btn-danger btn-xs"
                       (click)="refuser(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
-                      title="Refuser">
+                      [attr.title]="lang.t('common.refuse')">
                       @if (updatingId() === row.inscription.id) { <app-icon name="refresh-cw" [size]="14"></app-icon> } @else { <app-icon name="x" [size]="14"></app-icon> }
                     </button>
                   } @else if (row.inscription.statut === 'VALIDEE') {
                     <button class="btn btn-outline btn-xs btn-warning-outline"
                       (click)="refuser(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
-                      title="Révoquer">
+                      [attr.title]="lang.t('adm.insc.act.revoke')">
                       <app-icon name="arrow-left" [size]="16"></app-icon>
                     </button>
                   } @else if (row.inscription.statut === 'REFUSEE') {
                     <button class="btn btn-outline btn-xs btn-success-outline"
                       (click)="valider(row.inscription)"
                       [disabled]="updatingId() === row.inscription.id"
-                      title="Valider quand même">
+                      [attr.title]="lang.t('common.validate')">
                       <app-icon name="check" [size]="16"></app-icon>
                     </button>
                   }
-                  <button class="btn-icon-hist" (click)="openHistoriqueFromRow(row)" title="Historique mensualités"><app-icon name="file-text" [size]="18"></app-icon></button>
-                  <button class="btn-icon-del"  (click)="requestDelete(row.inscription)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
+                  <button class="btn-icon-hist" (click)="openHistoriqueFromRow(row)" [attr.title]="lang.t('common.history')"><app-icon name="file-text" [size]="18"></app-icon></button>
+                  <button class="btn-icon-del"  (click)="requestDelete(row.inscription)" [attr.title]="lang.t('adm.delete')"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
 

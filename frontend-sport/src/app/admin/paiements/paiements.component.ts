@@ -271,7 +271,7 @@ export class PaiementsComponent implements OnInit {
 
   supprimerQrCode(qr: QrCodeWave): void {
     if (!qr.id) return;
-    if (!confirm(`Supprimer le QR Code pour ${qr.montant} FCFA ?`)) return;
+    if (!confirm(this.lang.t('adm.pay.confirm_delete_qr').replace('{montant}', String(qr.montant)))) return;
     this.service.supprimerQrCodeWave(qr.id).subscribe({
       next: () => {
         this.qrCodesWave.update(list => list.filter(q => q.id !== qr.id));

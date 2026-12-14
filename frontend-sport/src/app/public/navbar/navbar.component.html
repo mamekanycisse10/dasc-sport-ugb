@@ -2,7 +2,7 @@
   <div class="navbar-inner">
     <a routerLink="/home" class="navbar-logo" (click)="reloadPage()">
       <img src="logo-ugb.png" class="logo-ugb" alt="Logo UGB">
-      <span>Salle de Sport DASC</span>
+      <span>{{ lang.t('app.name') }}</span>
     </a>
 
     <div class="navbar-nav" [ngClass]="{ 'open': mobileMenuOpen() }">

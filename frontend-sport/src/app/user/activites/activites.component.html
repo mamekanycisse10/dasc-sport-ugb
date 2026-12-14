@@ -1,11 +1,11 @@
 <div class="user-activites-container">
   <div class="header">
-    <h1>Nos Activités</h1>
-    <p>Découvrez toutes nos activités disponibles</p>
+    <h1>{{ lang.t('user.activities.title') }}</h1>
+    <p>{{ lang.t('user.activities.subtitle') }}</p>
   </div>
 
   <div *ngIf="isLoading()" class="loading">
-    <p>Chargement des activités...</p>
+    <p>{{ lang.t('user.activities.loading') }}</p>
   </div>
 
   <div *ngIf="errorMessage()" class="error">
@@ -19,20 +19,20 @@
         <!-- <span class="publication-badge publie">Publié</span> -->
       </div>
       <div class="activite-body">
-        <p class="description">{{ activite.description || 'Aucune description disponible' }}</p>
+        <p class="description">{{ activite.description || lang.t('user.activities.no_desc') }}</p>
         <p class="lieu" *ngIf="activite.lieu">
-          <strong>Lieu :</strong> {{ activite.lieu }}
+          <strong>{{ lang.t('user.activities.place') }}</strong> {{ activite.lieu }}
         </p>
         <div class="activite-actions">
-          <button class="btn-detail" (click)="showDetail(activite)">Détail</button>
-          <button class="btn-inscription" (click)="goToInscription(activite)">Inscription</button>
+          <button class="btn-detail" (click)="showDetail(activite)">{{ lang.t('user.activities.detail') }}</button>
+          <button class="btn-inscription" (click)="goToInscription(activite)">{{ lang.t('user.activities.register') }}</button>
         </div>
       </div>
     </div>
   </div>
 
   <div *ngIf="!isLoading() && activites().length === 0" class="empty-state">
-    <p>Aucune activité publiée pour le moment</p>
+    <p>{{ lang.t('user.activities.empty') }}</p>
   </div>
 
   @if (showDetailModal() && selectedActivite()) {
@@ -43,18 +43,18 @@
           <button class="btn-close" (click)="closeDetail()">&times;</button>
         </div>
         <div class="modal-body">
-          <p class="detail-description">{{ selectedActivite()!.description || 'Aucune description disponible' }}</p>
+          <p class="detail-description">{{ selectedActivite()!.description || lang.t('user.activities.no_desc') }}</p>
           @if (selectedActivite()!.lieu) {
             <p class="detail-lieu">
-              <strong>Lieu :</strong> {{ selectedActivite()!.lieu }}
+              <strong>{{ lang.t('user.activities.place') }}</strong> {{ selectedActivite()!.lieu }}
             </p>
           }
           <p class="detail-statut">
-            <strong>Statut :</strong> {{ selectedActivite()!.publie ? 'Publié' : 'Non publié' }}
+            <strong>{{ lang.t('user.activities.status') }}</strong> {{ selectedActivite()!.publie ? lang.t('user.activities.published') : lang.t('user.activities.not_published') }}
           </p>
         </div>
         <div class="modal-footer">
-          <button class="btn-inscription" (click)="openInscriptionForm(); closeDetail()">S'inscrire</button>
+          <button class="btn-inscription" (click)="openInscriptionForm(); closeDetail()">{{ lang.t('user.activities.submit') }}</button>
         </div>
       </div>
     </div>
@@ -64,7 +64,7 @@
     <div class="modal-overlay" (click)="closeInscriptionForm()">
       <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="modal-header">
-          <h2>Formulaire d'inscription</h2>
+          <h2>{{ lang.t('user.activities.form_title') }}</h2>
           <button class="btn-close" (click)="closeInscriptionForm()">&times;</button>
         </div>
         <div class="modal-body">
@@ -73,23 +73,23 @@
           }
           <form (ngSubmit)="saveInscription()">
             <div class="form-group">
-              <label>Nom *</label>
+              <label>{{ lang.t('user.activities.lastname') }}</label>
               <input type="text" name="nom" [(ngModel)]="inscriptionFormData().nom" (ngModelChange)="updateInscriptionFormField('nom', $event)" required>
             </div>
             <div class="form-group">
-              <label>Prénom *</label>
+              <label>{{ lang.t('user.activities.firstname') }}</label>
               <input type="text" name="prenom" [(ngModel)]="inscriptionFormData().prenom" (ngModelChange)="updateInscriptionFormField('prenom', $event)" required>
             </div>
             <div class="form-group">
-              <label>Téléphone *</label>
+              <label>{{ lang.t('user.activities.phone') }}</label>
               <input type="tel" name="telephone" [(ngModel)]="inscriptionFormData().telephone" (ngModelChange)="updateInscriptionFormField('telephone', $event)" required>
             </div>
             <div class="form-group">
-              <label>Email *</label>
+              <label>{{ lang.t('user.activities.email') }}</label>
               <input type="email" name="email" [(ngModel)]="inscriptionFormData().email" (ngModelChange)="updateInscriptionFormField('email', $event)" required>
             </div>
             <div class="form-group">
-              <label>Statut</label>
+              <label>{{ lang.t('user.activities.status_label') }}</label>
               <select name="statut" [(ngModel)]="inscriptionFormData().statut" (ngModelChange)="updateInscriptionFormField('statut', $event)">
                 <option value="ACTIF">ACTIF</option>
                 <option value="INACTIF">INACTIF</option>
@@ -97,8 +97,8 @@
               </select>
             </div>
             <div class="form-actions">
-              <button type="button" class="btn-cancel" (click)="closeInscriptionForm()">Annuler</button>
-              <button type="submit" class="btn-save">S'inscrire</button>
+              <button type="button" class="btn-cancel" (click)="closeInscriptionForm()">{{ lang.t('user.activities.cancel') }}</button>
+              <button type="submit" class="btn-save">{{ lang.t('user.activities.submit') }}</button>
             </div>
           </form>
         </div>

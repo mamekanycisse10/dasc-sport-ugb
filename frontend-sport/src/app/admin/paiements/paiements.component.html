@@ -92,8 +92,8 @@
               <td><span class="badge" [ngClass]="getStatutClass(p.statut)">{{ getStatutLabel(p.statut) }}</span></td>
               <td>
                 <div class="row-actions">
-                  <button class="icon-btn blue" (click)="openDetail(p)" title="Voir le détail"><app-icon name="eye" [size]="16"></app-icon></button>
-                  <button class="icon-btn red" (click)="requestDelete(p)" title="Supprimer"><app-icon name="trash-2" [size]="16"></app-icon></button>
+                  <button class="icon-btn blue" (click)="openDetail(p)" [attr.title]="lang.t('common.details')"><app-icon name="eye" [size]="16"></app-icon></button>
+                  <button class="icon-btn red" (click)="requestDelete(p)" [attr.title]="lang.t('adm.delete')"><app-icon name="trash-2" [size]="16"></app-icon></button>
                 </div>
               </td>
             </tr>
