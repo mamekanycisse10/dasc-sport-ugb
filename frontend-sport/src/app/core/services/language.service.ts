@@ -497,6 +497,10 @@ const T: Record<Lang, Record<string, string>> = {
     'messages.from_admin': 'Administration',
     'messages.replied': 'Répondu',
     'messages.waiting': 'En attente',
+    'msg.sys.res_approved': "Bonne nouvelle ! Votre réservation \"{name}\" a été validée par l'administration. Vous pouvez profiter de l'espace réservé aux horaires convenus.",
+    'msg.sys.res_refused': "Votre réservation \"{name}\" a été refusée par l'administration. Contactez-nous pour plus d'informations.",
+    'msg.sys.res_request': "Demande de réservation d'espace pour {space}, du {start} au {end}.",
+
     // Etudiant Annonces
     'etu.annonces.title': 'Annonces de la Salle',
     'etu.annonces.sub': 'Restez informé des dernières actualités',
@@ -1714,6 +1718,10 @@ const T: Record<Lang, Record<string, string>> = {
     'messages.from_admin': 'Administration',
     'messages.replied': 'Replied',
     'messages.waiting': 'Pending',
+    'msg.sys.res_approved': "Good news! Your reservation \"{name}\" has been approved by the administration. You can enjoy the reserved space during the agreed hours.",
+    'msg.sys.res_refused': "Your reservation \"{name}\" has been declined by the administration. Please contact us for more information.",
+    'msg.sys.res_request': "Space reservation request for {space}, from {start} to {end}.",
+
     // Etudiant Annonces
     'etu.annonces.title': 'Gym Announcements',
     'etu.annonces.sub': 'Stay informed about the latest news',

@@ -9,6 +9,7 @@ import com.salle.backend_salle_sport.repository.ActiviteRepository;
 import com.salle.backend_salle_sport.repository.EtudiantRepository;
 import com.salle.backend_salle_sport.repository.MessageRepository;
 import com.salle.backend_salle_sport.repository.ReservationRepository;
+import com.salle.backend_salle_sport.util.LangUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +46,9 @@ public class ReservationService {
     @Transactional(readOnly = true)
     public ReservationDTO findById(Long id) {
         Reservation r = reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Réservation non trouvée avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Réservation non trouvée avec l'id: " + id,
+                        "Reservation not found with id: " + id)));
         return toDTO(r);
     }
 
@@ -54,7 +57,9 @@ public class ReservationService {
         Etudiant etudiant = null;
         if (dto.getEtudiantId() != null) {
             etudiant = etudiantRepository.findById(dto.getEtudiantId())
-                    .orElseThrow(() -> new RuntimeException("Etudiant non trouvé avec l'id: " + dto.getEtudiantId()));
+                    .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                            "Étudiant non trouvé avec l'id: " + dto.getEtudiantId(),
+                            "Student not found with id: " + dto.getEtudiantId())));
         }
 
         Activite activite = null;
@@ -82,7 +87,9 @@ public class ReservationService {
     @Transactional
     public ReservationDTO update(Long id, ReservationDTO dto) {
         Reservation reservation = reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Réservation non trouvée avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Réservation non trouvée avec l'id: " + id,
+                        "Reservation not found with id: " + id)));
 
         if (dto.getOrganisation() != null) reservation.setOrganisation(dto.getOrganisation());
         if (dto.getTypeEspace() != null) reservation.setTypeEspace(dto.getTypeEspace());
@@ -103,7 +110,9 @@ public class ReservationService {
     @Transactional
     public ReservationDTO annuler(Long id) {
         Reservation reservation = reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Réservation non trouvée avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Réservation non trouvée avec l'id: " + id,
+                        "Reservation not found with id: " + id)));
         reservation.setStatut("ANNULEE");
         Reservation saved = reservationRepository.save(reservation);
         String acteur = reservation.getEtudiant() != null ? reservation.getEtudiant().getEmail() : "admin";
@@ -118,11 +127,17 @@ public class ReservationService {
     @Transactional
     public ReservationDTO valider(Long id) {
         Reservation reservation = reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Réservation non trouvée avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Réservation non trouvée avec l'id: " + id,
+                        "Reservation not found with id: " + id)));
         reservation.setStatut("VALIDEE");
         Reservation saved = reservationRepository.save(reservation);
-        notifierEtudiant(saved, "Bonne nouvelle ! Votre réservation \"" + libelle(saved) +
-                "\" a été validée par l'administration. Vous pouvez profiter de l'espace réservé aux horaires convenus.");
+        String name = libelle(saved);
+        String decision = LangUtil.pick(
+                "Bonne nouvelle ! Votre réservation \"" + name + "\" a été validée par l'administration. Vous pouvez profiter de l'espace réservé aux horaires convenus.",
+                "Good news! Your reservation \"" + name + "\" has been approved by the administration. You can enjoy the reserved space during the agreed hours."
+        );
+        notifierEtudiant(saved, decision);
         historiqueService.enregistrer("admin", "MODIFICATION", "RESERVATION", id, "Réservation validée");
         return toDTO(saved);
     }
@@ -134,11 +149,17 @@ public class ReservationService {
     @Transactional
     public ReservationDTO refuser(Long id) {
         Reservation reservation = reservationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Réservation non trouvée avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Réservation non trouvée avec l'id: " + id,
+                        "Reservation not found with id: " + id)));
         reservation.setStatut("REFUSEE");
         Reservation saved = reservationRepository.save(reservation);
-        notifierEtudiant(saved, "Votre réservation \"" + libelle(saved) +
-                "\" a été refusée par l'administration. Contactez-nous pour plus d'informations.");
+        String name = libelle(saved);
+        String decision = LangUtil.pick(
+                "Votre réservation \"" + name + "\" a été refusée par l'administration. Contactez-nous pour plus d'informations.",
+                "Your reservation \"" + name + "\" has been declined by the administration. Please contact us for more information."
+        );
+        notifierEtudiant(saved, decision);
         historiqueService.enregistrer("admin", "MODIFICATION", "RESERVATION", id, "Réservation refusée");
         return toDTO(saved);
     }
@@ -155,9 +176,10 @@ public class ReservationService {
         message.setEtudiant(r.getEtudiant());
         message.setNomExpediteur((r.getEtudiant().getNom() + " " + r.getEtudiant().getPrenom()).trim());
         message.setEmailExpediteur(r.getEtudiant().getEmail());
-        message.setSujet("Réservation d'espace — " + libelle(r));
-        message.setContenu("Demande de réservation pour " + (r.getTypeEspace() != null ? r.getTypeEspace() : "un espace") +
-                (r.getDateDebut() != null ? ", du " + r.getDateDebut() + " au " + r.getDateFin() : "") + ".");
+        String espace = r.getTypeEspace() != null ? r.getTypeEspace() : LangUtil.pick("un espace", "a space");
+        String dates = (r.getDateDebut() != null ? LangUtil.pick(", du ", ", from ") + r.getDateDebut() + LangUtil.pick(" au ", " to ") + r.getDateFin() : "");
+        message.setSujet(LangUtil.pick("Réservation d'espace — ", "Space reservation — ") + libelle(r));
+        message.setContenu(LangUtil.pick("Demande de réservation pour ", "Space reservation request for ") + espace + dates + ".");
         message.setReponse(texteDecision);
         message.setDateReponse(LocalDateTime.now());
         message.setLu(true);
@@ -172,7 +194,9 @@ public class ReservationService {
     @Transactional
     public void delete(Long id) {
         if (!reservationRepository.existsById(id)) {
-            throw new RuntimeException("Réservation non trouvée avec l'id: " + id);
+            throw new RuntimeException(LangUtil.pick(
+                    "Réservation non trouvée avec l'id: " + id,
+                    "Reservation not found with id: " + id));
         }
         reservationRepository.deleteById(id);
     }

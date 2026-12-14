@@ -34,39 +34,41 @@ export class EtudiantMessagesComponent implements OnInit, OnDestroy {
     this.lang.getLang(); // track language signal for reactivity
     return this.messages().map(m => ({
       ...m,
-      _sujet: this.translateSujet(m.sujet || ''),
-      _contenu: this.translateContenu(m.contenu || ''),
-      _reponse: m.reponse || '' // admin reply = user content, keep as-is
+      _sujet: this.formatSystemContent(m.sujet || ''),
+      _contenu: this.formatSystemContent(m.contenu || ''),
+      _reponse: this.formatSystemContent(m.reponse || '')
     }));
   });
 
-  private translateSujet(sujet: string): string {
-    const FR_PREFIX = "Réservation d'espace — ";
-    if (sujet.startsWith(FR_PREFIX)) {
-      return this.lang.t('messages.sys_reserv_subject') + sujet.slice(FR_PREFIX.length);
-    }
-    return sujet;
-  }
+  formatSystemContent(content: string): string {
+    if (!content) return content;
+    const t = (key: string) => this.lang.t(key);
 
-  private translateContenu(contenu: string): string {
-    const FR_FOR = 'Demande de réservation pour ';
-    const FR_FROM = ', du ';
-    const FR_TO = ' au ';
-    if (contenu.startsWith(FR_FOR) && contenu.includes(FR_FROM) && contenu.endsWith('.')) {
-      const afterFor = contenu.slice(FR_FOR.length);
-      const fromIdx = afterFor.indexOf(FR_FROM);
-      if (fromIdx === -1) return contenu;
-      const espace = afterFor.slice(0, fromIdx);
-      const datesPart = afterFor.slice(fromIdx + FR_FROM.length, -1);
-      const toIdx = datesPart.indexOf(FR_TO);
-      if (toIdx === -1) return contenu;
-      const dateDebut = datesPart.slice(0, toIdx);
-      const dateFin = datesPart.slice(toIdx + FR_TO.length);
-      return this.lang.t('messages.sys_reserv_for') + espace
-           + this.lang.t('messages.sys_reserv_from') + dateDebut
-           + this.lang.t('messages.sys_reserv_to') + dateFin + '.';
-    }
-    return contenu;
+    // Reservation request subject (FR/EN)
+    let m = content.match(/^R[ée]servation d'espace\s+[—-]\s+(.+)$/);
+    if (m) return t('messages.sys_reserv_subject') + m[1];
+    m = content.match(/^Space reservation\s+[—-]\s+(.+)$/);
+    if (m) return t('messages.sys_reserv_subject') + m[1];
+
+    // Reservation request content (FR/EN), with or without "d'espace"
+    m = content.match(/^Demande de r[ée]servation(?: d'espace)? pour (.+), du (.+) au (.+)\.?$/);
+    if (m) return t('messages.sys_reserv_for') + m[1] + t('messages.sys_reserv_from') + m[2] + t('messages.sys_reserv_to') + m[3] + '.';
+    m = content.match(/^Space reservation request for (.+), from (.+) to (.+)\.?$/);
+    if (m) return t('messages.sys_reserv_for') + m[1] + t('messages.sys_reserv_from') + m[2] + t('messages.sys_reserv_to') + m[3] + '.';
+
+    // Approval (FR/EN)
+    m = content.match(/^Bonne nouvelle ! Votre r[ée]servation "(.+)" a [ée]t[ée] valid[ée]e par l'administration\.[\s\S]*$/);
+    if (m) return t('msg.sys.res_approved').replace('{name}', m[1]);
+    m = content.match(/^Good news! Your reservation "(.+)" has been approved by the administration\.[\s\S]*$/);
+    if (m) return t('msg.sys.res_approved').replace('{name}', m[1]);
+
+    // Refusal (FR/EN)
+    m = content.match(/^Votre r[ée]servation "(.+)" a [ée]t[ée] refus[ée]e par l'administration\.[\s\S]*$/);
+    if (m) return t('msg.sys.res_refused').replace('{name}', m[1]);
+    m = content.match(/^Your reservation "(.+)" has been declined by the administration\.[\s\S]*$/);
+    if (m) return t('msg.sys.res_refused').replace('{name}', m[1]);
+
+    return content;
   }
 
   form = this.fb.group({

@@ -7,6 +7,7 @@ import com.salle.backend_salle_sport.entity.Utilisateur;
 import com.salle.backend_salle_sport.repository.EtudiantRepository;
 import com.salle.backend_salle_sport.repository.MessageRepository;
 import com.salle.backend_salle_sport.repository.UtilisateurRepository;
+import com.salle.backend_salle_sport.util.LangUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,7 +43,9 @@ public class MessageService {
     @Transactional(readOnly = true)
     public MessageDTO findById(Long id) {
         Message m = messageRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Message non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Message non trouvé avec l'id: " + id,
+                        "Message not found with id: " + id)));
         return toDTO(m);
     }
 
@@ -107,7 +110,9 @@ public class MessageService {
     @Transactional
     public MessageDTO repondre(Long id, String reponse) {
         Message message = messageRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Message non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Message non trouvé avec l'id: " + id,
+                        "Message not found with id: " + id)));
         log.info("[REPONDRE] messageId={} etudiantId={} emailExpediteur={} nomExpediteur={}",
                 id,
                 message.getEtudiant() != null ? message.getEtudiant().getId() : "NULL",
@@ -123,7 +128,9 @@ public class MessageService {
     @Transactional
     public MessageDTO markAsLu(Long id) {
         Message message = messageRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Message non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Message non trouvé avec l'id: " + id,
+                        "Message not found with id: " + id)));
         message.setLu(true);
         return toDTO(messageRepository.save(message));
     }
@@ -131,7 +138,9 @@ public class MessageService {
     @Transactional
     public MessageDTO markAsLuParEtudiant(Long id) {
         Message message = messageRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Message non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new RuntimeException(LangUtil.pick(
+                        "Message non trouvé avec l'id: " + id,
+                        "Message not found with id: " + id)));
         message.setLuParEtudiant(true);
         return toDTO(messageRepository.save(message));
     }
@@ -139,7 +148,9 @@ public class MessageService {
     @Transactional
     public void delete(Long id) {
         if (!messageRepository.existsById(id)) {
-            throw new RuntimeException("Message non trouvé avec l'id: " + id);
+            throw new RuntimeException(LangUtil.pick(
+                    "Message non trouvé avec l'id: " + id,
+                    "Message not found with id: " + id));
         }
         messageRepository.deleteById(id);
     }
@@ -200,7 +211,7 @@ public class MessageService {
                 .collect(Collectors.toList());
     }
 
-    // ── helpers ────────────────────────────────────────────────────────────────
+    // ── helpers ─────────────────────────────────────────────────────────────────
 
     /**
      * Résout l'entité Etudiant liée à un utilisateur connecté.
