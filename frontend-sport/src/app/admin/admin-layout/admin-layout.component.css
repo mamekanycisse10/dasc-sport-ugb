@@ -384,3 +384,44 @@
 
 @media (max-width: 900px) { .topbar-search { display:none; } }
 @media (max-width: 768px) { .topbar-info { display:none; } .topbar-lang { padding:6px 8px; } }
+
+
+/* Admin global search */
+.topbar-search { position: relative; }
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  z-index: 1200;
+  overflow: hidden;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid #F1F5F9;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+}
+.search-item:last-child { border-bottom: none; }
+.search-item:hover { background: #F8FAFC; }
+.search-item-label { font-size: 0.85rem; color: #0F172A; font-weight: 600; }
+.search-item-route { font-size: 0.72rem; color: #64748B; white-space: nowrap; }
+.search-empty {
+  padding: 12px;
+  font-size: 0.83rem;
+  color: #64748B;
+}

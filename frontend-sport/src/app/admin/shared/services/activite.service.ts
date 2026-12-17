@@ -9,6 +9,7 @@ export interface Activite {
   description?: string;
   lieu?: string;
   publie?: boolean;
+  photo?: string;
 }
 
 @Injectable({

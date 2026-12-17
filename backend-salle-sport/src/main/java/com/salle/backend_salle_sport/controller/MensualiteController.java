@@ -9,6 +9,7 @@ import com.salle.backend_salle_sport.dto.MesMensualitesDTO;
 import com.salle.backend_salle_sport.dto.PaiementScanInfoDTO;
 import com.salle.backend_salle_sport.entity.Utilisateur;
 import com.salle.backend_salle_sport.service.MensualiteService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -128,7 +129,7 @@ public class MensualiteController {
      */
     @PostMapping("/payer-par-scan")
     public ResponseEntity<PaiementDTO> payerParScan(
-            @RequestBody ConfirmerPaiementScanDTO dto,
+            @Valid @RequestBody ConfirmerPaiementScanDTO dto,
             @AuthenticationPrincipal UserDetails userDetails) {
         if (userDetails == null) return ResponseEntity.status(401).build();
         Long utilisateurId = (userDetails instanceof Utilisateur u) ? u.getId() : null;

@@ -15,14 +15,14 @@ export class EtudiantCarteMembreComponent implements OnInit {
   private carteService = inject(CarteMembreService);
   readonly lang = inject(LanguageService);
 
-  carte   = signal<CarteMembre | null>(null);
-  loading = signal(true);
-  error   = signal('');
+  carte    = signal<CarteMembre | null>(null);
+  loading  = signal(true);
+  hasError = signal(false);
 
   ngOnInit(): void {
     this.carteService.getMaCarte().subscribe({
       next:  c  => { this.carte.set(c);  this.loading.set(false); },
-      error: () => { this.error.set(this.lang.t('carte.err_load')); this.loading.set(false); }
+      error: () => { this.hasError.set(true); this.loading.set(false); }
     });
   }
 

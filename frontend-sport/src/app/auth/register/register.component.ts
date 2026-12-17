@@ -21,8 +21,8 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
 const TYPES = [
   { value: 'ETUDIANT',               icon: '🎓', labelKey: 'register.type.ETUDIANT',               descKey: 'register.type_desc.ETUDIANT' },
   { value: 'ENSEIGNANT',             icon: '📚', labelKey: 'register.type.ENSEIGNANT',             descKey: 'register.type_desc.ENSEIGNANT' },
-  { value: 'PERSONNEL_ADMINISTRATIF', icon: '🏛️', labelKey: 'register.type.PERSONNEL_ADMINISTRATIF', descKey: 'register.type_desc.PERSONNEL_ADMINISTRATIF' },
-  { value: 'EXTERNE',                icon: '🌍', labelKey: 'register.type.EXTERNE',                descKey: 'register.type_desc.EXTERNE' },
+  { value: 'PERSONNEL_ADMINISTRATIF', icon: '🏢', labelKey: 'register.type.PERSONNEL_ADMINISTRATIF', descKey: 'register.type_desc.PERSONNEL_ADMINISTRATIF' },
+  { value: 'EXTERNE',                icon: '🌐', labelKey: 'register.type.EXTERNE',                descKey: 'register.type_desc.EXTERNE' },
 ];
 
 @Component({

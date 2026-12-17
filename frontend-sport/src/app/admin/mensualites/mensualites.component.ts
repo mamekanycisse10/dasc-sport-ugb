@@ -140,7 +140,9 @@ export class MensualitesAdminComponent implements OnInit {
 
   supprimerQrCode(qr: QrCodeWave): void {
     if (!qr.id) return;
-    if (!confirm(this.lang.t('adm.pay.confirm_delete_qr').replace('{montant}', String(qr.montant)))) return;
+    const locale = this.lang.currentLang() === 'en' ? 'en-US' : 'fr-FR';
+    const montantFmt = (qr.montant ?? 0).toLocaleString(locale);
+    if (!confirm(this.lang.t('adm.pay.confirm_delete_qr').replace('{montant}', montantFmt))) return;
     this.paiementService.supprimerQrCodeWave(qr.id).subscribe({
       next: () => {
         this.qrCodesWave.update(list => list.filter(q => q.id !== qr.id));

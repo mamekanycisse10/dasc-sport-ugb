@@ -6,6 +6,7 @@ import { ActiviteService, Activite } from '../../admin/shared/services/activite.
 import { MembreService, Membre } from '../../admin/shared/services/membre.service';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
 import { LanguageService } from '../../core/services/language.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-user-activites',
@@ -30,6 +31,25 @@ export class UserActivitesComponent implements OnInit {
   });
   protected inscriptionErrorMessage = signal('');
   public lang = inject(LanguageService);
+
+  imgFailed = signal<Set<number>>(new Set());
+
+  getImageUrl(photo: string | null | undefined): string | null {
+    if (!photo) return null;
+    if (photo.startsWith('http://') || photo.startsWith('https://')) return photo;
+    const base = environment.apiBase.replace(/\/$/, '');
+    const path = photo.startsWith('/') ? photo : `/${photo}`;
+    return `${base}${path}`;
+  }
+
+  hasPhoto(a: Activite): boolean {
+    return !!this.getImageUrl(a.photo) && !this.imgFailed().has(a.id!);
+  }
+
+  onImgError(id: number | undefined): void {
+    if (id == null) return;
+    this.imgFailed.update(s => new Set(s).add(id));
+  }
 
   constructor(private activiteService: ActiviteService, private router: Router, private membreService: MembreService) {}
 

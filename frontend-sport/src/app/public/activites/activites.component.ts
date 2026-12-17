@@ -10,6 +10,7 @@ import { ToastService } from '../../core/services/toast.service';
 import { Activite } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-activites-public',
@@ -88,6 +89,18 @@ export class ActivitesPublicComponent implements OnInit {
   onImgError(id: number | undefined): void {
     if (id == null) return;
     this.activityImgFailed.update(s => new Set(s).add(id));
+  }
+
+  getImageUrl(photo: string | null | undefined): string | null {
+    if (!photo) return null;
+    if (photo.startsWith('http://') || photo.startsWith('https://')) return photo;
+    const base = environment.apiBase.replace(/\/$/, '');
+    const path = photo.startsWith('/') ? photo : `/${photo}`;
+    return `${base}${path}`;
+  }
+
+  hasPhoto(activite: Activite): boolean {
+    return !!this.getImageUrl(activite.photo) && !this.activityImgFailed().has(activite.id!);
   }
 
   getActivityData(nom: string): { imgUrl: string; gradient: string; emoji: string } {

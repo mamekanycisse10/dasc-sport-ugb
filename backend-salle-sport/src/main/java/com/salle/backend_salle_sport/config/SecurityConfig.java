@@ -1,7 +1,9 @@
 package com.salle.backend_salle_sport.config;
 
 import com.salle.backend_salle_sport.security.JwtAuthFilter;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,6 +24,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -35,10 +38,10 @@ public class SecurityConfig {
     private UserDetailsService userDetailsService;
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, CorsConfigurationSource corsConfigurationSource) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .headers(headers -> headers
                         .crossOriginOpenerPolicy(coop -> coop
                                 .policy(CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy.SAME_ORIGIN_ALLOW_POPUPS)
@@ -46,14 +49,20 @@ public class SecurityConfig {
                 )
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
-                            response.setStatus(401);
-                            response.setContentType("application/json");
-                            response.getWriter().write("{\"error\":\"Non authentifié\"}");
+                            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                            response.setContentType("application/json;charset=UTF-8");
+                            response.getWriter().write("{\"message\":\"Non authentifié\"}");
+                        })
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                            response.setContentType("application/json;charset=UTF-8");
+                            response.getWriter().write("{\"message\":\"Accès refusé.\"}");
                         })
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/files/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/activites/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/annonces/actives").permitAll()
@@ -156,38 +165,56 @@ public class SecurityConfig {
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+    public CorsConfigurationSource corsConfigurationSource(
+            @Value("${spring.profiles.active:dev}") String activeProfile,
+            @Value("${app.cors.allowed-origins:https://salle-dasc.ugb.edu.sn,capacitor://localhost}") String prodOrigins) {
+
         CorsConfiguration config = new CorsConfiguration();
-        // localhost pour le développement PC, + plages IP locales pour les téléphones sur le même Wi-Fi
-        config.setAllowedOriginPatterns(List.of(
-            "http://localhost:*",
-            "http://localhost",          // Capacitor Android (http scheme)
-            "capacitor://localhost",     // Capacitor iOS (capacitor scheme)
-            "ionic://localhost",         // compatibilité Ionic/Capacitor iOS
-            "https://localhost",         // Capacitor iOS HTTPS
-            "http://127.0.0.1:*",
-            "http://192.168.*:*",
-            "http://10.*:*",
-            "http://172.16.*:*",
-            "http://172.17.*:*",
-            "http://172.18.*:*",
-            "http://172.19.*:*",
-            "http://172.20.*:*",
-            "http://172.21.*:*",
-            "http://172.22.*:*",
-            "http://172.23.*:*",
-            "http://172.24.*:*",
-            "http://172.25.*:*",
-            "http://172.26.*:*",
-            "http://172.27.*:*",
-            "http://172.28.*:*",
-            "http://172.29.*:*",
-            "http://172.30.*:*",
-            "http://172.31.*:*"
-        ));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-        config.setAllowedHeaders(List.of("*"));
+        boolean isProd = Arrays.stream(activeProfile.split(","))
+                .map(String::trim)
+                .anyMatch("prod"::equalsIgnoreCase);
+
+        if (isProd) {
+            // Production : origines exactes uniquement, pas de joker avec allowCredentials(true).
+            List<String> origins = Arrays.stream(prodOrigins.split(","))
+                    .map(String::trim)
+                    .filter(s -> !s.isEmpty())
+                    .toList();
+            config.setAllowedOrigins(origins);
+        } else {
+            // Développement : localhost pour le PC, + plages IP locales pour les téléphones sur le même Wi-Fi
+            config.setAllowedOriginPatterns(List.of(
+                "http://localhost:*",
+                "http://localhost",          // Capacitor Android (http scheme)
+                "capacitor://localhost",     // Capacitor iOS (capacitor scheme)
+                "ionic://localhost",         // compatibilité Ionic/Capacitor iOS
+                "https://localhost",         // Capacitor iOS HTTPS
+                "http://127.0.0.1:*",
+                "http://192.168.*:*",
+                "http://10.*:*",
+                "http://172.16.*:*",
+                "http://172.17.*:*",
+                "http://172.18.*:*",
+                "http://172.19.*:*",
+                "http://172.20.*:*",
+                "http://172.21.*:*",
+                "http://172.22.*:*",
+                "http://172.23.*:*",
+                "http://172.24.*:*",
+                "http://172.25.*:*",
+                "http://172.26.*:*",
+                "http://172.27.*:*",
+                "http://172.28.*:*",
+                "http://172.29.*:*",
+                "http://172.30.*:*",
+                "http://172.31.*:*"
+            ));
+        }
+
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With"));
         config.setAllowCredentials(true);
+        config.setMaxAge(3600L);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;

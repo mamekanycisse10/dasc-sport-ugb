@@ -40,4 +40,10 @@ export class ActiviteService {
   findPubliees(): Observable<Activite[]> {
     return this.http.get<Activite[]>(`${this.apiUrl}/publiees`);
   }
+
+  uploadImage(id: number, file: File): Observable<Activite> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<Activite>(`${this.apiUrl}/${id}/image`, formData);
+  }
 }

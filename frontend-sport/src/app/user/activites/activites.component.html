@@ -14,6 +14,13 @@
 
   <div *ngIf="!isLoading() && activites().length > 0" class="activites-grid">
     <div class="activite-card" *ngFor="let activite of activites()">
+      <div class="activite-photo">
+        <img *ngIf="hasPhoto(activite)" class="activite-photo-img" [src]="getImageUrl(activite.photo)!" [alt]="activite.nom" loading="lazy" (error)="onImgError(activite.id)">
+        <div *ngIf="!hasPhoto(activite)" class="activite-photo-placeholder">
+          <app-icon name="dumbbell" [size]="36"></app-icon>
+          <span>{{ lang.t('adm.act.no_photo') }}</span>
+        </div>
+      </div>
       <div class="activite-header">
         <h3>{{ activite.nom }}</h3>
         <!-- <span class="publication-badge publie">Publié</span> -->

@@ -99,7 +99,28 @@
       </button>
       <div class="topbar-search">
         <span><app-icon name="search" [size]="18"></app-icon></span>
-        <input type="text" [placeholder]="lang.t('admin.search_ph')">
+        <input
+          type="text"
+          [placeholder]="lang.t('admin.search_ph')"
+          [value]="searchQuery()"
+          (focus)="searchOpen.set(searchQuery().trim().length > 0)"
+          (input)="onSearchInput($any($event.target).value)"
+          (keydown)="onSearchKeydown($event)">
+
+        @if (searchOpen() && searchQuery().trim().length > 0) {
+          <div class="search-dropdown">
+            @if (searchResults().length === 0) {
+              <div class="search-empty">{{ lang.t('admin.search_empty') }}</div>
+            } @else {
+              @for (item of searchResults(); track item.route) {
+                <button type="button" class="search-item" (click)="selectSearchItem(item)">
+                  <span class="search-item-label">{{ lang.t(item.labelKey) }}</span>
+                  <small class="search-item-route">{{ item.route }}</small>
+                </button>
+              }
+            }
+          </div>
+        }
       </div>
       <div class="topbar-right">
         <div class="topbar-lang" aria-label="Language switcher">

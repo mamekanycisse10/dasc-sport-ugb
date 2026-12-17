@@ -7,6 +7,7 @@ import { ToastService } from '../../core/services/toast.service';
 import { Activite, Coach } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-activites-admin',
@@ -33,6 +34,12 @@ export class ActivitesAdminComponent implements OnInit {
   publishingId = signal<number | null>(null);
   showDeleteConfirm = signal(false);
   deleteTarget = signal<Activite | null>(null);
+
+  selectedImageFile = signal<File | null>(null);
+  imagePreviewUrl = signal<string | null>(null);
+  uploadingImage = signal(false);
+  imageError = signal('');
+  imageSuccess = signal('');
 
   get jours() {
     return [
@@ -88,17 +95,88 @@ export class ActivitesAdminComponent implements OnInit {
     this.coachService.findAll().subscribe({ next: data => this.coachs.set(data), error: () => {} });
   }
 
+  getImageUrl(photo: string | null | undefined): string | null {
+    if (!photo) return null;
+    if (photo.startsWith('http://') || photo.startsWith('https://')) return photo;
+    const base = environment.apiBase.replace(/\/$/, '');
+    const path = photo.startsWith('/') ? photo : `/${photo}`;
+    return `${base}${path}`;
+  }
+
+  onImageFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    this.imageError.set('');
+    this.imageSuccess.set('');
+    if (!file) {
+      this.selectedImageFile.set(null);
+      this.imagePreviewUrl.set(null);
+      return;
+    }
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      this.selectedImageFile.set(null);
+      this.imagePreviewUrl.set(null);
+      this.imageError.set(this.lang.t('adm.act.image_error_type'));
+      input.value = '';
+      return;
+    }
+    this.selectedImageFile.set(file);
+    const reader = new FileReader();
+    reader.onload = () => this.imagePreviewUrl.set(reader.result as string);
+    reader.readAsDataURL(file);
+  }
+
+  clearSelectedImage(fileInput?: HTMLInputElement): void {
+    this.selectedImageFile.set(null);
+    this.imagePreviewUrl.set(null);
+    this.imageError.set('');
+    this.imageSuccess.set('');
+    if (fileInput) fileInput.value = '';
+  }
+
+  uploadImageForActivite(fileInput?: HTMLInputElement): void {
+    const id = this.editId();
+    const file = this.selectedImageFile();
+    if (!id || !file) return;
+    this.uploadingImage.set(true);
+    this.imageError.set('');
+    this.imageSuccess.set('');
+    this.service.uploadImage(id, file).subscribe({
+      next: (updated) => {
+        this.uploadingImage.set(false);
+        this.imageSuccess.set(this.lang.t('adm.act.image_success'));
+        this.selectedImageFile.set(null);
+        this.imagePreviewUrl.set(null);
+        if (fileInput) fileInput.value = '';
+        this.activites.update(list => list.map(a => a.id === updated.id ? { ...a, photo: updated.photo } : a));
+      },
+      error: (err) => {
+        this.uploadingImage.set(false);
+        this.imageError.set(err?.error?.message || this.lang.t('adm.act.image_error'));
+      }
+    });
+  }
+
   openAdd(): void {
     this.isEditing.set(false);
     this.editId.set(null);
     this.form.reset({ niveau: 'TOUS_NIVEAUX', coachId: null, duree: null, prix: null });
     this.horaireForm.reset({ lundi: '', mardi: '', mercredi: '', jeudi: '', vendredi: '', samedi: '' });
+    this.selectedImageFile.set(null);
+    this.imagePreviewUrl.set(null);
+    this.imageError.set('');
+    this.imageSuccess.set('');
     this.showModal.set(true);
   }
 
   openEdit(a: Activite): void {
     this.isEditing.set(true);
     this.editId.set(a.id!);
+    this.selectedImageFile.set(null);
+    this.imagePreviewUrl.set(this.getImageUrl(a.photo));
+    this.imageError.set('');
+    this.imageSuccess.set('');
     this.form.patchValue({
       nom: a.nom,
       niveau: a.niveau || 'TOUS_NIVEAUX',
@@ -112,7 +190,14 @@ export class ActivitesAdminComponent implements OnInit {
     this.showModal.set(true);
   }
 
-  closeModal(): void { this.showModal.set(false); }
+  closeModal(): void {
+    this.showModal.set(false);
+    this.selectedImageFile.set(null);
+    this.imagePreviewUrl.set(null);
+    this.imageError.set('');
+    this.imageSuccess.set('');
+    this.uploadingImage.set(false);
+  }
 
   submit(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
@@ -122,7 +207,22 @@ export class ActivitesAdminComponent implements OnInit {
       ? this.service.update(this.editId()!, data)
       : this.service.create(data);
     obs.subscribe({
-      next: () => {
+      next: (saved) => {
+        const pendingFile = this.selectedImageFile();
+        if (!this.isEditing() && pendingFile && saved?.id) {
+          this.service.uploadImage(saved.id, pendingFile).subscribe({
+            next: () => {
+              this.toastService.success(this.lang.t('adm.act.toast_added'));
+              this.closeModal(); this.submitting.set(false); this.load();
+            },
+            error: (err) => {
+              this.toastService.success(this.lang.t('adm.act.toast_added'));
+              this.toastService.error(err?.error?.message || this.lang.t('adm.act.image_error'));
+              this.closeModal(); this.submitting.set(false); this.load();
+            }
+          });
+          return;
+        }
         this.toastService.success(this.isEditing() ? this.lang.t('adm.act.toast_edited') : this.lang.t('adm.act.toast_added'));
         this.closeModal(); this.submitting.set(false); this.load();
       },

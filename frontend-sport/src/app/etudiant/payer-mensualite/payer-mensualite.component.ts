@@ -27,18 +27,13 @@ export class PayerMensualiteComponent implements OnInit {
   qrCodes = signal<QrCodeWave[]>([]);
   waveConfig = signal<WaveConfig | null>(null);
   loading = signal(true);
-  erreur = signal('');
+  hasError = signal(false);
 
   moisConcerne = signal('');  // "2026-08" depuis le param ?mois
 
   // Référence Wave par id de QR code (l'étudiant choisit le QR qu'il a scanné)
   references: Record<number, string> = {};
   submitting = signal<number | null>(null);  // id du QR en cours de soumission
-
-  private readonly MOIS_NOMS = [
-    '', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-    'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
-  ];
 
   ngOnInit(): void {
     const mois = this.route.snapshot.queryParamMap.get('mois') || '';
@@ -48,7 +43,7 @@ export class PayerMensualiteComponent implements OnInit {
 
   charger(): void {
     this.loading.set(true);
-    this.erreur.set('');
+    this.hasError.set(false);
 
     this.paiementService.getQrCodesWave().subscribe({
       next: data => {
@@ -56,7 +51,7 @@ export class PayerMensualiteComponent implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.erreur.set(this.lang.t('etu.payer.error_load'));
+        this.hasError.set(true);
         this.loading.set(false);
       }
     });
@@ -101,9 +96,14 @@ export class PayerMensualiteComponent implements OnInit {
   getMoisLabel(): string {
     const mois = this.moisConcerne();
     if (!mois) return '';
-    const parts = mois.split('-');
-    if (parts.length !== 2) return mois;
-    return `${this.MOIS_NOMS[parseInt(parts[1], 10)] ?? ''} ${parts[0]}`;
+    const m = mois.trim();
+    const ym = m.match(/^(\d{4})-(\d{2})$/);
+    if (ym) {
+      const d = new Date(Number(ym[1]), Number(ym[2]) - 1, 1);
+      const locale = this.lang.currentLang() === 'en' ? 'en-US' : 'fr-FR';
+      return d.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+    }
+    return m;
   }
 
   retour(): void {

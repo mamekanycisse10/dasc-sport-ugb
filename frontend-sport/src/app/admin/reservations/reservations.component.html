@@ -97,7 +97,7 @@
               <td><strong>{{ r.organisation || '—' }}</strong></td>
               <td>
                 @if (r.typeEspace) {
-                  <span class="badge badge-info">{{ r.typeEspace }}</span>
+                  <span class="badge badge-info">{{ getSpaceLabel(r.typeEspace) }}</span>
                 } @else { <span>—</span> }
               </td>
               <td>{{ r.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
@@ -204,8 +204,8 @@
               <select class="form-control" [class.error]="f('typeEspace').touched && f('typeEspace').invalid"
                 formControlName="typeEspace">
                 <option value="">{{ lang.t('adm.res.form.space_opt') }}</option>
-                @for (e of typesEspace; track e) {
-                  <option [value]="e">{{ e }}</option>
+                @for (e of typesEspace; track e.value) {
+                  <option [value]="e.value">{{ lang.t(e.labelKey) }}</option>
                 }
               </select>
               @if (f('typeEspace').touched && f('typeEspace').errors?.['required']) {
@@ -292,7 +292,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">{{ lang.t('adm.res.detail.space') }}</label>
-            <p>{{ detailReservation()!.typeEspace || '—' }}</p>
+            <p>{{ getSpaceLabel(detailReservation()!.typeEspace) }}</p>
           </div>
           <div class="form-group">
             <label class="form-label">{{ lang.t('adm.res.detail.start') }}</label>

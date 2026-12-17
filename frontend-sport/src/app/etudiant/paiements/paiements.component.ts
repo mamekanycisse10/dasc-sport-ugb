@@ -112,10 +112,24 @@ export class EtudiantPaiementsComponent implements OnInit {
     return this.lang.t('paiement.type.' + t) || t;
   }
 
+  formatMois(mois?: string): string {
+    if (!mois) return '-';
+    const m = String(mois).trim();
+    // Format YYYY-MM -> nom de mois localise selon la langue active
+    const ym = m.match(/^(\d{4})-(\d{2})$/);
+    if (ym) {
+      const d = new Date(Number(ym[1]), Number(ym[2]) - 1, 1);
+      const locale = this.lang.currentLang() === 'en' ? 'en-US' : 'fr-FR';
+      return d.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+    }
+    return m;
+  }
+
   telechargerRecu(p: Paiement): void {
     if (p.statut !== 'PAYE') return;
     const e   = this.etudiant();
     const doc = new jsPDF();
+    const locale = this.lang.currentLang() === 'en' ? 'en-US' : 'fr-FR';
 
     doc.setFillColor(...PRIMARY_RGB);
     doc.rect(0, 0, 210, 28, 'F');
@@ -126,7 +140,7 @@ export class EtudiantPaiementsComponent implements OnInit {
     doc.setTextColor(30, 30, 30);
     doc.setFontSize(10);
     doc.text(`${this.lang.t('paiement.pdf.receipt_no')} REF-${p.id}`, 14, 36);
-    doc.text(`${this.lang.t('paiement.pdf.issued_on')} ${new Date().toLocaleDateString('fr-FR')}`, 14, 42);
+    doc.text(`${this.lang.t('paiement.pdf.issued_on')} ${new Date().toLocaleDateString(locale)}`, 14, 42);
 
     doc.setFontSize(11);
     doc.text(this.lang.t('paiement.pdf.student'), 14, 53);
@@ -141,9 +155,9 @@ export class EtudiantPaiementsComponent implements OnInit {
       body: [
         [this.lang.t('paiement.pdf.row_type'),     this.getTypeLabel(p.typePaiement)],
         [this.lang.t('paiement.pdf.row_activity'),  p.activiteNom ?? '—'],
-        [this.lang.t('paiement.pdf.row_month'),     p.moisConcerne ?? '—'],
-        [this.lang.t('paiement.pdf.row_amount'),    `${(p.montant ?? 0).toLocaleString('fr-FR')} FCFA`],
-        [this.lang.t('paiement.pdf.row_date'),      p.datePaiement ? new Date(p.datePaiement).toLocaleDateString('fr-FR') : '—'],
+        [this.lang.t('paiement.pdf.row_month'),     this.formatMois(p.moisConcerne)],
+        [this.lang.t('paiement.pdf.row_amount'),    `${(p.montant ?? 0).toLocaleString(locale)} FCFA`],
+        [this.lang.t('paiement.pdf.row_date'),      p.datePaiement ? new Date(p.datePaiement).toLocaleDateString(locale) : '—'],
         [this.lang.t('paiement.pdf.row_ref'),       p.reference ?? '—'],
         [this.lang.t('paiement.pdf.row_mode'),      p.modePaiement ?? 'WAVE'],
         [this.lang.t('paiement.pdf.row_status'),    this.lang.t('paiement.pdf.paid_stamp')],
@@ -159,7 +173,7 @@ export class EtudiantPaiementsComponent implements OnInit {
     doc.setTextColor(140, 140, 140);
     doc.setFontSize(8);
     doc.text(this.lang.t('paiement.pdf.footer'), 14, finalY + 24);
-    doc.text(`${this.lang.t('paiement.pdf.generated_on')} ${new Date().toLocaleString('fr-FR')}`, 14, finalY + 29);
+    doc.text(`${this.lang.t('paiement.pdf.generated_on')} ${new Date().toLocaleString(locale)}`, 14, finalY + 29);
 
     doc.save(`recu-paiement-${p.id}.pdf`);
   }

@@ -12,11 +12,11 @@
     </div>
   }
 
-  @if (error()) {
-    <div class="carte-error">{{ error() }}</div>
+  @if (hasError()) {
+    <div class="carte-error">{{ lang.t('carte.err_load') }}</div>
   }
 
-  @if (!loading() && !error() && carte()) {
+  @if (!loading() && !hasError() && carte()) {
     <div class="carte-wrapper">
       <app-membre-card [carte]="carte()!" />
 

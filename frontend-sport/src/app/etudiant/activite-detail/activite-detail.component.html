@@ -15,8 +15,11 @@
   <div class="activite-detail">
 
     <!-- HERO -->
-    <div class="detail-hero" [style.background-image]="'url(' + photo() + ')'">
+    <div class="detail-hero" [class.no-photo]="!photo()" [style.background-image]="photo() ? 'url(' + photo() + ')' : 'none'">
       <div class="detail-hero-overlay"></div>
+      @if (!photo()) {
+        <div class="detail-hero-placeholder"><app-icon name="dumbbell" [size]="64"></app-icon></div>
+      }
       <div class="detail-hero-content">
         <span class="badge" [ngClass]="getNiveauClass(activite()!.niveau)">{{ getNiveauLabel(activite()!.niveau) }}</span>
         <h1 class="detail-hero-title">{{ activite()!.nom }}</h1>

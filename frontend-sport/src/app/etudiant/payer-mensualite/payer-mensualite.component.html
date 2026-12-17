@@ -24,7 +24,7 @@
   }
 
   <!-- ── INSTRUCTION ── -->
-  @if (!loading() && !erreur()) {
+  @if (!loading() && !hasError()) {
     <p class="page-intro">{{ lang.t('etu.payer.intro') }}</p>
   }
 
@@ -37,19 +37,19 @@
   }
 
   <!-- ── ERREUR ── -->
-  @if (!loading() && erreur()) {
+  @if (!loading() && hasError()) {
     <div class="erreur-card">
       <span class="err-icon"><app-icon name="alert-triangle" [size]="18"></app-icon></span>
       <div>
         <strong>{{ lang.t('etu.payer.error_title') }}</strong>
-        <p>{{ erreur() }}</p>
+        <p>{{ lang.t('etu.payer.error_load') }}</p>
       </div>
       <button class="btn-retry" (click)="charger()">{{ lang.t('etu.payer.retry') }}</button>
     </div>
   }
 
   <!-- ── GRILLE DES QR ── -->
-  @if (!loading() && !erreur()) {
+  @if (!loading() && !hasError()) {
     @if (qrCodes().length === 0) {
       <div class="empty-state">
         <span class="empty-icon"><app-icon name="camera" [size]="18"></app-icon></span>
@@ -92,7 +92,7 @@
                 <input
                   type="text"
                   class="confirm-input"
-                  placeholder="Ex : WV-2026XXXXXXX"
+                  [placeholder]="lang.t('etu.payer.ref_placeholder')"
                   [(ngModel)]="references[qr.id!]"
                   [disabled]="submitting() === qr.id" />
                 <button

@@ -10,6 +10,12 @@ import { LanguageService } from '../../core/services/language.service';
 import { InscriptionService } from '../../core/services/inscription.service';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
 
+export interface AdminSearchItem {
+  route: string;
+  labelKey: string;
+  keywords: string;
+}
+
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
@@ -40,6 +46,37 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
   // Dérivé du signal partagé MessageService.messagesNonLus, mis à jour instantanément
   // dès que l'admin ouvre/lit un message (pas seulement au prochain rafraîchissement).
   messagesNonLus = computed(() => this.messageService.messagesNonLus().length);
+
+  private readonly searchCatalog: AdminSearchItem[] = [
+    { route: '/admin/dashboard', labelKey: 'admin.nav.dashboard', keywords: 'dashboard accueil stats kpi tableau bord' },
+    { route: '/admin/etudiants', labelKey: 'admin.nav.students', keywords: 'etudiants students membres members' },
+    { route: '/admin/activites', labelKey: 'admin.nav.activities', keywords: 'activites activities sport' },
+    { route: '/admin/inscriptions-activites', labelKey: 'admin.nav.inscriptions', keywords: 'inscriptions demandes pending activites' },
+    { route: '/admin/coachs', labelKey: 'admin.nav.coaches', keywords: 'coachs coaches entraineurs trainers' },
+    { route: '/admin/reservations', labelKey: 'admin.nav.reservations', keywords: 'reservations bookings salle terrain espace' },
+    { route: '/admin/mensualites', labelKey: 'admin.nav.mensualites', keywords: 'mensualites paiements payments wave qr' },
+    { route: '/admin/messages', labelKey: 'admin.nav.messages', keywords: 'messages chat support' },
+    { route: '/admin/annonces', labelKey: 'admin.nav.announcements', keywords: 'annonces announcements news' },
+    { route: '/admin/temoignages', labelKey: 'admin.nav.temoignages', keywords: 'temoignages testimonials avis reviews' },
+    { route: '/admin/evenements-culturels', labelKey: 'admin.nav.evenements_culturels', keywords: 'culture evenements events culturel' },
+    { route: '/admin/verification-carte', labelKey: 'admin.nav.verification_carte', keywords: 'carte card qr verification scan membre' },
+    { route: '/admin/historique', labelKey: 'admin.nav.history', keywords: 'historique history logs audit' },
+    { route: '/admin/utilisateurs', labelKey: 'admin.nav.users', keywords: 'utilisateurs users comptes roles accounts' }
+  ];
+
+  searchQuery = signal('');
+  searchOpen = signal(false);
+
+  searchResults = computed(() => {
+    // Dépendance explicite sur la langue pour recalculer les libellés au switch FR/EN
+    this.lang.currentLang();
+    const q = this.searchQuery().trim().toLowerCase();
+    if (!q) return [];
+    return this.searchCatalog.filter(item => {
+      const label = this.lang.t(item.labelKey).toLowerCase();
+      return label.includes(q) || item.keywords.toLowerCase().includes(q) || item.route.toLowerCase().includes(q);
+    });
+  });
 
   ngOnInit(): void {
     this.messageService.refreshMessagesNonLus();
@@ -111,6 +148,34 @@ export class AdminLayoutComponent implements OnInit, OnDestroy {
     if (!target.closest('.notif-wrapper')) {
       this.notifOpen.set(false);
     }
+    if (!target.closest('.topbar-search')) {
+      this.searchOpen.set(false);
+    }
+  }
+
+  onSearchInput(value: string): void {
+    this.searchQuery.set(value);
+    this.searchOpen.set(value.trim().length > 0);
+  }
+
+  onSearchKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.searchOpen.set(false);
+      return;
+    }
+    if (event.key === 'Enter') {
+      const first = this.searchResults()[0];
+      if (first) {
+        event.preventDefault();
+        this.selectSearchItem(first);
+      }
+    }
+  }
+
+  selectSearchItem(item: AdminSearchItem): void {
+    this.router.navigate([item.route]);
+    this.searchQuery.set('');
+    this.searchOpen.set(false);
   }
 
   getNotifIcon(type: string): string {

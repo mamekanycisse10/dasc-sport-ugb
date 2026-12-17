@@ -51,6 +51,16 @@
     @for (a of filteredForDisplay(); track a.id) {
       <div class="act-card">
         <div class="act-color-bar"></div>
+        <div class="act-photo-wrap">
+          @if (getImageUrl(a.photo)) {
+            <img class="act-photo" [src]="getImageUrl(a.photo)!" [alt]="a.nom" loading="lazy">
+          } @else {
+            <div class="act-photo-placeholder">
+              <app-icon name="dumbbell" [size]="28"></app-icon>
+              <span>{{ lang.t('adm.act.no_photo') }}</span>
+            </div>
+          }
+        </div>
         <div class="act-card-body">
           <div class="act-card-top">
             <h3 class="act-nom">{{ a.nom }}</h3>
@@ -141,6 +151,44 @@
       </div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">{{ lang.t('adm.act.image') }}</label>
+            <div class="act-photo-upload">
+              <div class="act-photo-preview">
+                @if (imagePreviewUrl()) {
+                  <img [src]="imagePreviewUrl()!" [alt]="lang.t('adm.act.image_preview')" class="act-photo-preview-img">
+                } @else {
+                  <div class="act-photo-preview-empty">
+                    <app-icon name="dumbbell" [size]="28"></app-icon>
+                    <span>{{ lang.t('adm.act.no_photo') }}</span>
+                  </div>
+                }
+              </div>
+              <div class="act-photo-controls">
+                <input #activityImageInput type="file" accept="image/png,image/jpeg,image/webp" class="act-photo-input" (change)="onImageFileSelected($event)">
+                <p class="act-photo-hint">{{ lang.t('adm.act.image_hint') }}</p>
+                <div class="act-photo-actions">
+                  @if (isEditing()) {
+                    <button type="button" class="btn btn-outline btn-sm" (click)="uploadImageForActivite(activityImageInput)" [disabled]="!selectedImageFile() || uploadingImage()">
+                      {{ uploadingImage() ? lang.t('adm.act.image_uploading') : lang.t('adm.act.image_upload') }}
+                    </button>
+                  } @else if (selectedImageFile()) {
+                    <span class="act-photo-pending">{{ lang.t('adm.act.image_pending') }}</span>
+                  }
+                  @if (selectedImageFile() || imagePreviewUrl()) {
+                    <button type="button" class="btn btn-ghost btn-sm" (click)="clearSelectedImage(activityImageInput)">{{ lang.t('adm.act.image_clear') }}</button>
+                  }
+                </div>
+                @if (imageError()) {
+                  <p class="act-photo-msg error">{{ imageError() }}</p>
+                }
+                @if (imageSuccess()) {
+                  <p class="act-photo-msg success">{{ imageSuccess() }}</p>
+                }
+              </div>
+            </div>
+          </div>
+
           <div class="form-group">
             <label class="form-label">{{ lang.t('adm.act.form.name') }}</label>
             <input class="form-control" [class.error]="f('nom').touched && f('nom').invalid" formControlName="nom" [placeholder]="lang.t('adm.act.form.name_ph')">

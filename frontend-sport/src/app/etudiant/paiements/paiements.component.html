@@ -1,4 +1,4 @@
-<!-- ── EN-TÊTE ── -->
+<!-- â”€â”€ EN-TÃŠTE â”€â”€ -->
 <div class="hist-header">
   <div class="hist-header-left">
     <h1 class="hist-title"><app-icon name="history" [size]="18"></app-icon> {{ lang.t('etu.pay.title') }}</h1>
@@ -18,7 +18,7 @@
   }
 </div>
 
-<!-- ── ACCÈS PAIEMENT QR ── -->
+<!-- â”€â”€ ACCÃˆS PAIEMENT QR â”€â”€ -->
 <div class="qr-access-bar">
   <span class="qr-access-icon"><app-icon name="phone" [size]="16"></app-icon></span>
   <div class="qr-access-body">
@@ -32,7 +32,7 @@
   </div>
 </div>
 
-<!-- ── CHARGEMENT ── -->
+<!-- â”€â”€ CHARGEMENT â”€â”€ -->
 @if (loading()) {
   <div class="loading-state">
     <div class="spinner"></div>
@@ -40,11 +40,11 @@
   </div>
 }
 
-<!-- ── CONTENU ── -->
+<!-- â”€â”€ CONTENU â”€â”€ -->
 @if (!loading()) {
 
   @if (paiements().length === 0) {
-    <!-- État vide -->
+    <!-- Ã‰tat vide -->
     <div class="empty-hist">
       <span class="empty-icon"><app-icon name="history" [size]="18"></app-icon></span>
       <h3>{{ lang.t('etu.pay.empty') }}</h3>
@@ -73,10 +73,10 @@
                 <td class="td-date">
                   {{ (p.datePaiement || p.createdAt) | date:'dd/MM/yyyy' }}
                 </td>
-                <td>{{ p.moisConcerne || '—' }}</td>
+                <td>{{ p.moisConcerne || 'â€”' }}</td>
                 <td><strong>{{ p.montant | number:'1.0-0' }} FCFA</strong></td>
-                <td>{{ p.modePaiement || '—' }}</td>
-                <td class="td-ref">{{ p.reference || '—' }}</td>
+                <td>{{ p.modePaiement || 'â€”' }}</td>
+                <td class="td-ref">{{ p.reference || 'â€”' }}</td>
                 <td>
                   <span class="badge" [ngClass]="getStatutClass(p)">
                     {{ getStatutLabel(p) }}
@@ -103,7 +103,7 @@
 
 }
 
-<!-- ── MODAL DÉTAIL ── -->
+<!-- â”€â”€ MODAL DÃ‰TAIL â”€â”€ -->
 @if (recuAffiche()) {
   <div class="modal-overlay" (click)="fermerRecu()">
     <div class="modal modal-lg" (click)="$event.stopPropagation()">
@@ -121,7 +121,7 @@
           </div>
           <div class="detail-row">
             <span class="detail-label">{{ lang.t('etu.pay.detail_month') }}</span>
-            <span>{{ recuAffiche()!.moisConcerne || '—' }}</span>
+            <span>{{ recuAffiche()!.moisConcerne || 'â€”' }}</span>
           </div>
           <div class="detail-row">
             <span class="detail-label">{{ lang.t('etu.pay.detail_amount') }}</span>
@@ -129,15 +129,15 @@
           </div>
           <div class="detail-row">
             <span class="detail-label">{{ lang.t('etu.pay.detail_mode') }}</span>
-            <span>{{ recuAffiche()!.modePaiement || '—' }}</span>
+            <span>{{ recuAffiche()!.modePaiement || 'â€”' }}</span>
           </div>
           <div class="detail-row">
             <span class="detail-label">{{ lang.t('etu.pay.detail_ref') }}</span>
-            <span class="td-ref">{{ recuAffiche()!.reference || '—' }}</span>
+            <span class="td-ref">{{ recuAffiche()!.reference || 'â€”' }}</span>
           </div>
           <div class="detail-row">
             <span class="detail-label">{{ lang.t('etu.pay.detail_date') }}</span>
-            <span>{{ recuAffiche()!.datePaiement ? (recuAffiche()!.datePaiement | date:'dd/MM/yyyy HH:mm') : '—' }}</span>
+            <span>{{ recuAffiche()!.datePaiement ? (recuAffiche()!.datePaiement | date:'dd/MM/yyyy HH:mm') : 'â€”' }}</span>
           </div>
           <div class="detail-row">
             <span class="detail-label">{{ lang.t('etu.pay.detail_status') }}</span>

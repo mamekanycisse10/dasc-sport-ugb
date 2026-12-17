@@ -458,3 +458,20 @@
   color: var(--ugb-gold-700, #8C6614);
 }
 .activity-card, .activite-card { border-top: 4px solid var(--ugb-gold-500, #C59B27); }
+
+/* Photo activite (backend) / placeholder neutre */
+.act-photo-placeholder-public {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0B2545 0%, #143a66 100%);
+  color: #C59B27;
+}
+.act-photo-placeholder-public app-icon {
+  color: #C59B27;
+}
+.activite-card-header.no-photo {
+  background: linear-gradient(135deg, #0B2545 0%, #143a66 100%);
+}

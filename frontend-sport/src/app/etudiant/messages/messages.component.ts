@@ -6,6 +6,7 @@ import { MessageService } from '../../core/services/message.service';
 import { ToastService } from '../../core/services/toast.service';
 import { Message } from '../../core/models/models';
 import { LanguageService } from '../../core/services/language.service';
+import { formatSystemMessageContent } from '../../core/utils/system-message.util';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
 
 @Component({
@@ -41,34 +42,7 @@ export class EtudiantMessagesComponent implements OnInit, OnDestroy {
   });
 
   formatSystemContent(content: string): string {
-    if (!content) return content;
-    const t = (key: string) => this.lang.t(key);
-
-    // Reservation request subject (FR/EN)
-    let m = content.match(/^R[ée]servation d'espace\s+[—-]\s+(.+)$/);
-    if (m) return t('messages.sys_reserv_subject') + m[1];
-    m = content.match(/^Space reservation\s+[—-]\s+(.+)$/);
-    if (m) return t('messages.sys_reserv_subject') + m[1];
-
-    // Reservation request content (FR/EN), with or without "d'espace"
-    m = content.match(/^Demande de r[ée]servation(?: d'espace)? pour (.+), du (.+) au (.+)\.?$/);
-    if (m) return t('messages.sys_reserv_for') + m[1] + t('messages.sys_reserv_from') + m[2] + t('messages.sys_reserv_to') + m[3] + '.';
-    m = content.match(/^Space reservation request for (.+), from (.+) to (.+)\.?$/);
-    if (m) return t('messages.sys_reserv_for') + m[1] + t('messages.sys_reserv_from') + m[2] + t('messages.sys_reserv_to') + m[3] + '.';
-
-    // Approval (FR/EN)
-    m = content.match(/^Bonne nouvelle ! Votre r[ée]servation "(.+)" a [ée]t[ée] valid[ée]e par l'administration\.[\s\S]*$/);
-    if (m) return t('msg.sys.res_approved').replace('{name}', m[1]);
-    m = content.match(/^Good news! Your reservation "(.+)" has been approved by the administration\.[\s\S]*$/);
-    if (m) return t('msg.sys.res_approved').replace('{name}', m[1]);
-
-    // Refusal (FR/EN)
-    m = content.match(/^Votre r[ée]servation "(.+)" a [ée]t[ée] refus[ée]e par l'administration\.[\s\S]*$/);
-    if (m) return t('msg.sys.res_refused').replace('{name}', m[1]);
-    m = content.match(/^Your reservation "(.+)" has been declined by the administration\.[\s\S]*$/);
-    if (m) return t('msg.sys.res_refused').replace('{name}', m[1]);
-
-    return content;
+    return formatSystemMessageContent(content, (key) => this.lang.t(key));
   }
 
   form = this.fb.group({

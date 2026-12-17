@@ -3,18 +3,32 @@ package com.salle.backend_salle_sport.service;
 import com.salle.backend_salle_sport.dto.ActiviteDTO;
 import com.salle.backend_salle_sport.entity.Activite;
 import com.salle.backend_salle_sport.entity.Coach;
+import com.salle.backend_salle_sport.exception.BadRequestException;
+import com.salle.backend_salle_sport.exception.ResourceNotFoundException;
 import com.salle.backend_salle_sport.repository.ActiviteRepository;
 import com.salle.backend_salle_sport.repository.CoachRepository;
 import com.salle.backend_salle_sport.repository.InscriptionActiviteRepository;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
 public class ActiviteService {
+
+    private static final Set<String> ALLOWED_IMAGE_EXTENSIONS = Set.of(".jpg", ".jpeg", ".png", ".webp");
+    private static final Set<String> ALLOWED_IMAGE_CONTENT_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
 
     @Autowired
     private ActiviteRepository activiteRepository;
@@ -24,6 +38,19 @@ public class ActiviteService {
 
     @Autowired
     private InscriptionActiviteRepository inscriptionActiviteRepository;
+
+    @Value("${file.upload-dir}")
+    private String uploadDir;
+
+    private Path uploadsPath;
+    private Path activiteUploadsPath;
+
+    @PostConstruct
+    public void init() throws IOException {
+        this.uploadsPath = Paths.get(uploadDir).toAbsolutePath().normalize();
+        this.activiteUploadsPath = this.uploadsPath.resolve("activites").normalize();
+        Files.createDirectories(this.activiteUploadsPath);
+    }
 
     public List<ActiviteDTO> findAll() {
         return activiteRepository.findAll().stream()
@@ -78,6 +105,72 @@ public class ActiviteService {
             throw new RuntimeException("Activité non trouvée avec l'id: " + id);
         }
         activiteRepository.deleteById(id);
+    }
+
+    @Transactional
+    public ActiviteDTO uploadImage(Long id, MultipartFile file) throws IOException {
+        Activite activite = activiteRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Activité non trouvée avec l'id: " + id));
+
+        if (file == null || file.isEmpty()) {
+            throw new BadRequestException("Aucun fichier image fourni.");
+        }
+
+        String original = file.getOriginalFilename();
+        String ext = "";
+        if (original != null && original.contains(".")) {
+            ext = original.substring(original.lastIndexOf('.')).toLowerCase(Locale.ROOT);
+        }
+
+        String contentType = file.getContentType() != null ? file.getContentType().toLowerCase(Locale.ROOT) : "";
+        if (!ALLOWED_IMAGE_EXTENSIONS.contains(ext) || !ALLOWED_IMAGE_CONTENT_TYPES.contains(contentType)) {
+            throw new BadRequestException("Format d'image invalide. Formats acceptés : JPG, PNG, WEBP.");
+        }
+
+        deletePhotoFileIfExists(activite.getPhoto());
+
+        Files.createDirectories(this.activiteUploadsPath);
+        String filename = "act_" + id + "_" + System.currentTimeMillis() + ext;
+        Path target = this.activiteUploadsPath.resolve(filename).normalize();
+        if (!target.startsWith(this.activiteUploadsPath)) {
+            throw new IllegalArgumentException("Nom de fichier invalide.");
+        }
+        Files.write(target, file.getBytes());
+
+        activite.setPhoto("/api/files/activites/" + filename);
+        Activite saved = activiteRepository.save(activite);
+        return toDTO(saved);
+    }
+
+    private void deletePhotoFileIfExists(String photoUrl) {
+        if (photoUrl == null || photoUrl.isBlank()) {
+            return;
+        }
+        String relative = photoUrl.trim();
+        if (relative.startsWith("/api/files/")) {
+            relative = relative.substring("/api/files/".length());
+        } else if (relative.startsWith("/uploads/")) {
+            relative = relative.substring("/uploads/".length());
+        } else if (relative.contains("/api/files/")) {
+            relative = relative.substring(relative.indexOf("/api/files/") + "/api/files/".length());
+        } else if (relative.contains("/uploads/")) {
+            relative = relative.substring(relative.indexOf("/uploads/") + "/uploads/".length());
+        } else {
+            return;
+        }
+
+        if (relative.isBlank() || relative.contains("..")) {
+            return;
+        }
+
+        try {
+            Path filePath = this.uploadsPath.resolve(relative).normalize();
+            if (filePath.startsWith(this.uploadsPath)) {
+                Files.deleteIfExists(filePath);
+            }
+        } catch (IOException ignored) {
+            // Ne pas bloquer l'upload si l'ancien fichier ne peut pas être supprimé
+        }
     }
 
     public List<ActiviteDTO> findByStatut(String statut) {

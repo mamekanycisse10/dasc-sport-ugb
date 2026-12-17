@@ -135,3 +135,18 @@
   .detail-hero-title { font-size: 1.7rem; }
   .info-grid { grid-template-columns: 1fr; }
 }
+
+/* Photo activite (backend) / placeholder neutre */
+.detail-hero.no-photo {
+  background: linear-gradient(135deg, #0B2545 0%, #143a66 100%) !important;
+}
+.detail-hero-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C59B27;
+  z-index: 1;
+}
+.detail-hero-placeholder app-icon { color: #C59B27; }

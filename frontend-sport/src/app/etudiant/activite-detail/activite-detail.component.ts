@@ -4,9 +4,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ActiviteService } from '../../core/services/activite.service';
 import { Activite } from '../../core/models/models';
-import { getPhotoActivite, getDescriptionParDefaut } from '../../core/utils/activite-contenu';
+import { getDescriptionParDefaut } from '../../core/utils/activite-contenu';
 import { LanguageService } from '../../core/services/language.service';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-etudiant-activite-detail',
@@ -27,7 +28,18 @@ export class EtudiantActiviteDetailComponent implements OnInit, OnDestroy {
 
   private paramSub?: Subscription;
 
-  photo = computed(() => this.activite() ? getPhotoActivite(this.activite()!.nom) : '');
+  photo = computed(() => {
+    const a = this.activite();
+    if (!a) return '';
+    const p = a.photo;
+    if (p) {
+      if (p.startsWith('http://') || p.startsWith('https://')) return p;
+      const base = environment.apiBase.replace(/\/$/, '');
+      const path = p.startsWith('/') ? p : `/${p}`;
+      return `${base}${path}`;
+    }
+    return '';
+  });
   description = computed(() => {
     const a = this.activite();
     if (!a) return '';

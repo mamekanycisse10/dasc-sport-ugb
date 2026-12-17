@@ -42,7 +42,16 @@ export class EtudiantReservationsComponent implements OnInit {
     { key: 'TOUTES' }
   ];
 
-  typesEspace = ['La Salle', 'Le Terrain Complexe'];
+  typesEspace = [
+    { value: 'La Salle', labelKey: 'reserv.space.salle' },
+    { value: 'Le Terrain Complexe', labelKey: 'reserv.space.terrain' }
+  ];
+
+  getSpaceLabel(typeEspace?: string): string {
+    if (!typeEspace) return '—';
+    const found = this.typesEspace.find(t => t.value === typeEspace);
+    return found ? this.lang.t(found.labelKey) : typeEspace;
+  }
 
   form = this.fb.group({
     organisation:       ['', Validators.required],

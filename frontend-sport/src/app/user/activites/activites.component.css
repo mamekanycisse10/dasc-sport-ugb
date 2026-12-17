@@ -305,3 +305,32 @@
   margin-bottom: 18px;
   font-size: .875rem;
 }
+
+/* Photo activite (backend) / placeholder neutre */
+.activite-photo {
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(135deg, #0B2545 0%, #143a66 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.activite-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.activite-photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #C59B27;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.activite-photo-placeholder span { color: rgba(255,255,255,0.85); }
+.activite-photo-placeholder app-icon { color: #C59B27; }

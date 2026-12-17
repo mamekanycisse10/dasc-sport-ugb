@@ -47,13 +47,14 @@
   <div class="activites-grid">
     @for (activite of filteredForDisplay(); track activite.id) {
       <div class="activite-card activite-card-clickable" [style.border-left]="'5px solid ' + getCouleur(activite)" (click)="voirDetail(activite)">
-        <div class="activite-card-header"
-             [style.background]="activityImgFailed().has(activite.id!) ? getActivityData(activite.nom).gradient : ''">
-          @if (!activityImgFailed().has(activite.id!)) {
-            <img class="act-img" [src]="getActivityData(activite.nom).imgUrl" [alt]="activite.nom" (error)="onImgError(activite.id)">
+        <div class="activite-card-header" [class.no-photo]="!hasPhoto(activite)">
+          @if (hasPhoto(activite)) {
+            <img class="act-img" [src]="getImageUrl(activite.photo)!" [alt]="activite.nom" (error)="onImgError(activite.id)">
             <div class="act-scrim"></div>
           } @else {
-            <span class="activite-icon">{{ getActivityData(activite.nom).emoji }}</span>
+            <div class="act-photo-placeholder-public">
+              <app-icon name="dumbbell" [size]="44"></app-icon>
+            </div>
           }
           <span class="act-badge badge" [ngClass]="getNiveauClass(activite.niveau)">{{ getNiveauLabel(activite.niveau) }}</span>
         </div>

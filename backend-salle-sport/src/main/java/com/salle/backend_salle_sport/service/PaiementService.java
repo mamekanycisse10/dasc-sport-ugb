@@ -7,6 +7,10 @@ import com.salle.backend_salle_sport.entity.Message;
 import com.salle.backend_salle_sport.entity.Paiement;
 import com.salle.backend_salle_sport.entity.Reservation;
 import com.salle.backend_salle_sport.entity.Utilisateur;
+import com.salle.backend_salle_sport.exception.BadRequestException;
+import com.salle.backend_salle_sport.exception.ForbiddenException;
+import com.salle.backend_salle_sport.exception.ResourceNotFoundException;
+import com.salle.backend_salle_sport.exception.ConflictException;
 import com.salle.backend_salle_sport.repository.ActiviteRepository;
 import com.salle.backend_salle_sport.repository.EtudiantRepository;
 import com.salle.backend_salle_sport.repository.MessageRepository;
@@ -65,7 +69,7 @@ public class PaiementService {
 
     public PaiementDTO findById(Long id) {
         Paiement p = paiementRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Paiement non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Paiement non trouvé avec l'id: " + id));
         return toDTO(p);
     }
 
@@ -100,19 +104,19 @@ public class PaiementService {
                                         String reference, String commentaire, MultipartFile fichier) {
         Etudiant etudiant = resolveEtudiant(utilisateurId, email);
         if (etudiant == null) {
-            throw new RuntimeException("Étudiant introuvable pour l'utilisateur connecté.");
+            throw new ResourceNotFoundException("Étudiant introuvable pour l'utilisateur connecté.");
         }
 
         Paiement paiement = paiementRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Paiement non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Paiement non trouvé avec l'id: " + id));
 
         Etudiant proprietaire = resolveEtudiantDu(paiement);
         if (proprietaire == null || !proprietaire.getId().equals(etudiant.getId())) {
-            throw new SecurityException("Ce paiement ne vous appartient pas.");
+            throw new ForbiddenException("Ce paiement ne vous appartient pas.");
         }
 
         if (reference == null || reference.isBlank()) {
-            throw new RuntimeException("La référence du paiement Wave est obligatoire.");
+            throw new BadRequestException("La référence du paiement Wave est obligatoire.");
         }
         paiement.setReference(reference);
         if (commentaire != null && !commentaire.isBlank()) paiement.setCommentaire(commentaire);
@@ -187,7 +191,7 @@ public class PaiementService {
     public PaiementDTO create(PaiementDTO dto) {
         if ("INSCRIPTION".equalsIgnoreCase(dto.getTypePaiement()) && dto.getEtudiantId() != null
                 && paiementRepository.existsByEtudiantIdAndTypePaiement(dto.getEtudiantId(), "INSCRIPTION")) {
-            throw new RuntimeException("Cet étudiant a déjà des frais d'inscription enregistrés.");
+            throw new ConflictException("Cet étudiant a déjà des frais d'inscription enregistrés.");
         }
 
         Paiement paiement = new Paiement();
@@ -195,12 +199,12 @@ public class PaiementService {
 
         if (dto.getReservationId() != null) {
             Reservation reservation = reservationRepository.findById(dto.getReservationId())
-                    .orElseThrow(() -> new RuntimeException("Réservation non trouvée avec l'id: " + dto.getReservationId()));
+                    .orElseThrow(() -> new ResourceNotFoundException("Réservation non trouvée avec l'id: " + dto.getReservationId()));
             paiement.setReservation(reservation);
         }
         if (dto.getEtudiantId() != null) {
             Etudiant etudiant = etudiantRepository.findById(dto.getEtudiantId())
-                    .orElseThrow(() -> new RuntimeException("Étudiant non trouvé avec l'id: " + dto.getEtudiantId()));
+                    .orElseThrow(() -> new ResourceNotFoundException("Étudiant non trouvé avec l'id: " + dto.getEtudiantId()));
             paiement.setEtudiant(etudiant);
         }
         if (dto.getActiviteId() != null) {
@@ -215,7 +219,7 @@ public class PaiementService {
     @Transactional
     public PaiementDTO update(Long id, PaiementDTO dto) {
         Paiement existing = paiementRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Paiement non trouvé avec l'id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Paiement non trouvé avec l'id: " + id));
 
         applyCommonFields(existing, dto);
 
@@ -272,7 +276,7 @@ public class PaiementService {
     @Transactional
     public void delete(Long id) {
         if (!paiementRepository.existsById(id)) {
-            throw new RuntimeException("Paiement non trouvé avec l'id: " + id);
+            throw new ResourceNotFoundException("Paiement non trouvé avec l'id: " + id);
         }
         paiementRepository.deleteById(id);
     }

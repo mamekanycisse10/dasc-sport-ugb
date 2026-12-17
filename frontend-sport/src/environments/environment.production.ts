@@ -1,10 +1,8 @@
 export const environment = {
   production: true,
-  // DÉVELOPPEMENT MOBILE : mettre l'IP du PC sur le réseau Wi-Fi (change à chaque redémarrage si DHCP).
-  // Mettre à jour en même temps que app.qr.verification.base-url dans application.properties.
-  // Script rapide : .\update-ip.ps1 192.168.1.XX (à la racine du projet)
-  // PRODUCTION : mettre le domaine définitif, ex: 'https://api.salle-dasc.ugb.edu.sn'
-  apiBase: 'http://10.0.2.2:8080',
+  // Remplacer par l'URL HTTPS définitive de l'API (ex. 'https://salle-dasc.ugb.edu.sn'
+  // ou 'https://api.salle-dasc.ugb.edu.sn' selon votre reverse-proxy).
+  apiBase: 'https://salle-dasc.ugb.edu.sn',
   googleClientId: '541615514738-9fbs8lv1h2aots71ojdhctnk1d6l11ig.apps.googleusercontent.com',
   firebase: {
     apiKey: 'AIzaSyAKr2V1Pg6r5U3fmhOyUdjZfV9G9wPxeAg',

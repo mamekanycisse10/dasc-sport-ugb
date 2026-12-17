@@ -17,6 +17,9 @@ import com.salle.backend_salle_sport.entity.Etudiant;
 import com.salle.backend_salle_sport.entity.QrCodeWave;
 import com.salle.backend_salle_sport.entity.Paiement;
 import com.salle.backend_salle_sport.entity.Utilisateur;
+import com.salle.backend_salle_sport.exception.BadRequestException;
+import com.salle.backend_salle_sport.exception.ConflictException;
+import com.salle.backend_salle_sport.exception.ResourceNotFoundException;
 import com.salle.backend_salle_sport.repository.EtudiantRepository;
 import com.salle.backend_salle_sport.repository.PaiementRepository;
 import com.salle.backend_salle_sport.repository.QrCodeWaveRepository;
@@ -154,7 +157,7 @@ public class MensualiteService {
     public int genererPourMois(String moisConcerne, Double montantDefaut) {
         // Valider le format "YYYY-MM"
         String[] parts = moisConcerne.split("-");
-        if (parts.length != 2) throw new RuntimeException("Format mois invalide : attendu YYYY-MM");
+        if (parts.length != 2) throw new BadRequestException("Format mois invalide : attendu YYYY-MM");
         int annee = Integer.parseInt(parts[0]);
         int mois  = Integer.parseInt(parts[1]);
 
@@ -190,7 +193,7 @@ public class MensualiteService {
     @Transactional
     public PaiementDTO enregistrerPaiement(Long paiementId, EnregistrerPaiementDTO dto) {
         Paiement p = paiementRepository.findById(paiementId)
-                .orElseThrow(() -> new RuntimeException("Mensualité introuvable : " + paiementId));
+                .orElseThrow(() -> new ResourceNotFoundException("Mensualité introuvable : " + paiementId));
 
         if (dto.getMontant() != null) p.setMontant(dto.getMontant());
         if (dto.getModePaiement() != null) p.setModePaiement(dto.getModePaiement());
@@ -211,7 +214,7 @@ public class MensualiteService {
     @Transactional
     public PaiementDTO payerNouvel(EnregistrerPaiementDTO dto) {
         if (dto.getEtudiantId() == null || dto.getMoisConcerne() == null) {
-            throw new RuntimeException("etudiantId et moisConcerne sont obligatoires.");
+            throw new BadRequestException("etudiantId et moisConcerne sont obligatoires.");
         }
 
         // Upsert : récupère la ligne existante ou en crée une nouvelle
@@ -221,7 +224,7 @@ public class MensualiteService {
 
         Paiement p = existing.orElseGet(() -> {
             Etudiant etudiant = etudiantRepository.findById(dto.getEtudiantId())
-                    .orElseThrow(() -> new RuntimeException("Étudiant introuvable : " + dto.getEtudiantId()));
+                    .orElseThrow(() -> new ResourceNotFoundException("Étudiant introuvable : " + dto.getEtudiantId()));
             String[] parts = dto.getMoisConcerne().split("-");
             YearMonth ym = YearMonth.of(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
             Paiement nouveau = new Paiement();
@@ -319,7 +322,7 @@ public class MensualiteService {
     @Transactional(readOnly = true)
     public PaiementScanInfoDTO getPaiementScanInfo(String email, Long utilisateurId, String moisConcerne) {
         Etudiant etudiant = resolveEtudiant(utilisateurId, email);
-        if (etudiant == null) throw new RuntimeException("Étudiant introuvable pour l'utilisateur connecté.");
+        if (etudiant == null) throw new ResourceNotFoundException("Étudiant introuvable pour l'utilisateur connecté.");
 
         String[] parts = moisConcerne.split("-");
         int annee = Integer.parseInt(parts[0]);
@@ -379,21 +382,28 @@ public class MensualiteService {
     @Transactional
     public PaiementDTO payerParScan(String email, Long utilisateurId, ConfirmerPaiementScanDTO dto) {
         if (dto.getReference() == null || dto.getReference().isBlank()) {
-            throw new RuntimeException("La référence de transaction Wave est obligatoire.");
+            throw new BadRequestException("La référence de transaction Wave est obligatoire.");
         }
         if (dto.getMoisConcerne() == null || dto.getMoisConcerne().isBlank()) {
-            throw new RuntimeException("Le mois concerné est obligatoire.");
+            throw new BadRequestException("Le mois concerné est obligatoire.");
+        }
+        // Le montant doit correspondre à un QR Wave configuré : le client ne choisit pas un montant arbitraire.
+        if (dto.getMontant() == null) {
+            throw new BadRequestException("Le montant du paiement Wave est obligatoire.");
+        }
+        if (qrCodeWaveRepository.findFirstByMontant(dto.getMontant()).isEmpty()) {
+            throw new BadRequestException("Montant Wave non reconnu. Veuillez sélectionner un QR code valide.");
         }
 
         Etudiant etudiant = resolveEtudiant(utilisateurId, email);
-        if (etudiant == null) throw new RuntimeException("Étudiant introuvable pour l'utilisateur connecté.");
+        if (etudiant == null) throw new ResourceNotFoundException("Étudiant introuvable pour l'utilisateur connecté.");
 
         // Protection double paiement
         Optional<Paiement> existing = paiementRepository
                 .findByEtudiantIdAndTypePaiementAndMoisConcerne(etudiant.getId(), "MENSUALITE", dto.getMoisConcerne());
 
         if (existing.isPresent() && "PAYE".equals(existing.get().getStatut())) {
-            throw new RuntimeException("La mensualité de " + dto.getMoisConcerne() + " est déjà enregistrée comme payée.");
+            throw new ConflictException("La mensualité de " + dto.getMoisConcerne() + " est déjà enregistrée comme payée.");
         }
 
         Paiement p = existing.orElseGet(() -> {
@@ -435,7 +445,7 @@ public class MensualiteService {
     public MesMensualitesDTO getMesMensualites(String email, Long utilisateurId, int annee) {
         Etudiant etudiant = resolveEtudiant(utilisateurId, email);
         if (etudiant == null) {
-            throw new RuntimeException(
+            throw new ResourceNotFoundException(
                 "Aucun profil étudiant trouvé pour ce compte. Veuillez contacter l'administration.");
         }
 
