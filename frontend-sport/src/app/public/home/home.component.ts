@@ -141,8 +141,15 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.evenementCulturelService.findPublies().subscribe({
       next: data => {
-        const now = new Date();
-        const futurs = data.filter(e => !e.date || new Date(e.date) >= now);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const futurs = data.filter(e => {
+          if (!e.date) return true;
+          // e.date est un LocalDate ISO (yyyy-MM-dd). On compare en date locale
+          // (pas en UTC) pour ne pas exclure un evenement prevu aujourd'hui.
+          const d = new Date(e.date + 'T00:00:00');
+          return !isNaN(d.getTime()) && d >= today;
+        });
         this.evenementsCulturels.set(futurs.slice(0, 3));
       },
       error: () => {}
